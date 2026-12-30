@@ -7,14 +7,15 @@ import { render } from '../../src/render.js';
 import { TextInput } from '../../src/components/Field.js';
 import { DescriptionList } from '../../src/components/Display.js';
 import { propsOf } from '../../src/naming.js';
+import { putPhoto } from './photos.js';
 import { editorialKit, shell, stateTable, esc, chapter, quiet, kv, PLAYGROUND } from './kit.js';
 
 const SET = 'File upload', ITEM = '_parts / File item';
 
 // ---------- guidance (the only hand-written part; reference copy) ----------
-const ZONE = [['Click or drop', 'The whole zone opens the file picker; files can be dropped on it.'], ['Say what it takes', 'Types and size in the hint; the picker offers only those.']];
+const ZONE = [['A file dragged over', 'The zone lights up to say it will take the drop.'], ['At rest', 'The whole zone opens the picker; the hint says the types and size it takes.']];
 const EACH = [['Uploading', 'Sent as soon as it’s added. The bar follows.'], ['Complete', 'Removable until the form is sent.'], ['Error', 'Says why, with Retry.']];
-const COUNT = [['One file', 'multiple off: a new file replaces the old one.'], ['Several', 'Each file its own row, in the order added.']];
+const COUNT = [['One file', 'multiple off: once chosen, the file and its preview take the zone’s place.'], ['Several', 'Each file its own row, in the order added.']];
 const STATE_NOTE = { Default: 'At rest.', Hovered: 'Pointer, or a file dragged over.', Focused: 'Reached with Tab.', Disabled: 'Not in tab order.', Error: 'Files are needed, or one failed. Say so.' };
 const A11Y = [
   ['Zone', 'A <code>button</code> named “Receipts: choose files or drop them here”; Enter or Space opens the picker.'],
@@ -127,7 +128,7 @@ export function mountFileUploadPage(host) {
 
   function zone() {
     $('zone').style.setProperty('--n', 2);
-    put('zone', [still({ label: 'Receipts' }), still(RECEIPTS)]);
+    put('zone', [has('Hovered') ? still(Object.assign({}, RECEIPTS, { State: 'Hovered' })) : still({ label: 'Receipts' }), still(RECEIPTS)]);
     // the first shows Figma's own instruction alone; the second the hint
     caps('zoneCaps', ZONE);
   }
@@ -142,7 +143,12 @@ export function mountFileUploadPage(host) {
 
   function count() {
     $('count').style.setProperty('--n', 2);
-    put('count', [still({ label: 'Cover image', hint: 'JPG or PNG, at least 1600 px wide', multiple: false, files: [{ name: 'cover-q1.jpg', size: 2.1 * MB }] }),
+    // one file chosen: its preview and its row in place of the zone
+    const one = el('div'); one.style.cssText = 'display:grid;gap:var(--space-8);width:100%';
+    const pv = el('div'); pv.style.cssText = 'aspect-ratio:16/9;border-radius:var(--radius-card)'; putPhoto(pv, 'studio', 700);
+    const fr = fileRow({ name: 'cover-q1.jpg', size: 2.1 * MB }); [fr, fr.firstElementChild].forEach((x) => x && (x.style.width = '100%'));
+    one.append(el('div', 'text-label-md', 'Cover image'), pv, fr);
+    put('count', [hold(one),
       still(Object.assign({}, RECEIPTS, { files: [{ name: 'venue-deposit.pdf', size: 1.2 * MB }, { name: 'train-tickets.pdf', size: 0.3 * MB }, { name: 'catering.jpg', size: 0.9 * MB }] }))]);
     caps('countCaps', COUNT);
   }
@@ -151,7 +157,7 @@ export function mountFileUploadPage(host) {
     const c = comp(), T2 = [];
     T2.push(['Help text', 'When files are sent, or who sees them.', [live(Object.assign({}, RECEIPTS, { message: 'Only finance sees your receipts.' }))]]);
     if (has('Error')) T2.push(['Error', 'Say what’s missing.', [live(Object.assign({}, RECEIPTS, { State: 'Error', message: 'Attach at least one receipt to submit.' }))]]);
-    if ('Label' in c.properties.booleans) T2.push(['Label hidden', 'When a heading already names it. Still read.', [live({ label: 'Attachments', showLabel: false, hint: 'Any file, up to 25 MB' })]]);
+    if ('Label' in c.properties.booleans) { const hd = el('div', 'text-heading-xs-strong', 'Attachments'); hd.style.marginBottom = 'var(--space-8)'; T2.push(['Label hidden', 'When a heading already names it. Still read.', [hold(hd), live({ label: 'Attachments', showLabel: false, hint: 'Any file, up to 25 MB' })]]); }
     if (has('Disabled')) T2.push(['Disabled', 'Not available yet. Say why nearby.', [live(Object.assign({}, RECEIPTS, { State: 'Disabled', message: 'Add an expense first.' }))]]);
     $('extras').replaceChildren(...T2.map(([n, why, nodes]) => {
       const t = el('figure', 'tile'), st = el('div', 'stage paper fields');
@@ -163,10 +169,15 @@ export function mountFileUploadPage(host) {
 
   function scenes() {
     const hasB = !!K.bset('Text', 'Brand');
-    put('sDense', K.card({ '✏️ Title': 'Contract', Meta: true, '✏️ Meta': 'Client: Northwind', Size: 'Small' },
-      quiet(make({ label: 'Signed copies', hint: 'PDF, up to 20 MB', accept: '.pdf', files: [{ name: 'contract-signed.pdf', size: 3.4 * MB }, { name: 'annex-b.pdf', size: 1.1 * MB, state: 'Uploading', progress: 70 }], upload: fake })), { Padding: 'Small' }));
+    // a contract's page: its facts, then the signed copies being attached
+    const up = quiet(make({ label: 'Signed copies', hint: 'PDF, up to 20 MB', accept: '.pdf', files: [{ name: 'contract-signed.pdf', size: 3.4 * MB }, { name: 'annex-b.pdf', size: 1.1 * MB, state: 'Uploading', progress: 70 }], upload: fake }));
+    const facts = DescriptionList({ Size: 'Small', items: [{ label: 'Client', value: 'Northwind Studio' }, { label: 'Value', value: '€18,400' }, { label: 'Starts', value: '6 January 2027' }] });
+    const end = K.formEnd(); if (hasB) end.innerHTML = K.N('Cancel', 'Outline', { size: 'Small' }) + K.btn('Save contract', { size: 'Small' });
+    put('sDense', K.screen({ links: ['Home', 'Clients', 'Projects', 'Team'], current: 'Clients', crumbs: ['Clients', 'Northwind Studio'], title: 'Website contract', sub: 'Signed by both sides on 2 Dec', main: [K.card(null, facts, { Header: false, Padding: 'Small' }), K.card(null, K.stack(up, end), { Header: false })] }));
     const head = el('div', 'ed-head'); head.append(el('div', 'text-heading-md-strong', 'New project'), el('div', 'text-body-md mut', 'Step 2 of 3 · Cover'));
-    put('sPhone', K.phone(head, live({ label: 'Cover image', hint: 'JPG or PNG', accept: 'image/*', multiple: false }), hasB ? K.btnEl('Continue', { fill: true }) : null));
+    const name = quiet(TextInput({ label: 'Project name', value: 'Spring launch', labelPlacement: 'inside' }));
+    const go = el('div', 'acts'); if (hasB) go.append(K.btnEl('Continue', { fill: true })); go.style.display = 'grid';
+    put('sPhone', K.phone(head, K.stack(name, live({ label: 'Cover image', hint: 'JPG or PNG', accept: 'image/*', multiple: false })), go));
   }
 
   // ---------- how it's built ----------

@@ -4,6 +4,8 @@
 import { Slider, SliderRange } from '../../src/components/Slider.js';
 import { propsOf } from '../../src/naming.js';
 import { List } from '../../src/components/Display.js';
+import { putPhoto } from './photos.js';
+import { Switch } from '../../src/components/Choice.js';
 import { editorialKit, shell, stateTable, esc, sorted, chapter, bySize, quiet, kv, PLAYGROUND } from './kit.js';
 
 const ONE = 'Slider', TWO = 'Slider Range';
@@ -12,7 +14,7 @@ const MB = (v) => v + ' MB', PCT = (v) => v + '%', DAYS = (v) => (v === 1 ? '1 d
 // ---------- guidance (the only hand-written part; reference copy) ----------
 const KINDS = [['One value', 'Volume, opacity, a limit.'], ['A range', 'Two thumbs: from and to. They never cross.']];
 const ENDS = [['Bare', 'When the value shows elsewhere.'], ['Ends', 'The lowest and highest values under the track.'], ['Stops', 'Marks along the track, for a sense of scale.']];
-const EXACT = [['With a field', 'Typed or dragged; the two stay in step.'], ['A range with fields', 'Min and Max under the track.']];
+const EXACT = [['With a field', 'Typed or dragged; the two stay in step.'], ['A range with fields', 'Min and Max at the ends of the track.']];
 const SIZE_USE = { Medium: 'Default. Touch screens.', Small: 'Dense layouts, pointer devices.' };
 const STATE_NOTE = { Enabled: 'At rest.', Hovered: 'Pointer on the thumb: its value shows.', Active: 'Dragged or moved with keys.', Focused: 'Reached with Tab.', Disabled: 'Not in tab order.', Error: 'With a message.' };
 const A11Y = [
@@ -46,9 +48,9 @@ const PAGE = shell({
     chapter({ no: 5, id: 'ed-screens', title: 'In context', lead: 'Medium on touch screens, Small in dense desktop layouts.', body: `
       <div class="pair gap">
         <figure><div class="stage" data-id="sDense"></div>
-          <figcaption class="cap"><span class="text-heading-xs-strong">Dense layouts</span><p class="text-body-md">Filters beside a list, Small.</p></figcaption></figure>
+          <figcaption class="cap"><span class="text-heading-xs-strong">Adjustments</span><p class="text-body-md">Small sliders in a side panel, each with its exact value.</p></figcaption></figure>
         <figure><div class="stage" data-id="sPhone"></div>
-          <figcaption class="cap"><span class="text-heading-xs-strong">Mobile</span><p class="text-body-md">The whole track is the target; the thumb has a touch-size area.</p></figcaption></figure>
+          <figcaption class="cap"><span class="text-heading-xs-strong">A setting</span><p class="text-body-md">The preview follows the thumb. The whole track is the target.</p></figcaption></figure>
       </div>` }) +
     chapter({ no: 6, id: 'ed-built', title: 'Anatomy', lead: 'Measured from the component.', body: `
       <div class="stage anat" data-id="anat"></div>
@@ -111,7 +113,8 @@ export function mountSliderPage(host) {
   const still = (f, o, w) => hold(K.wake(f(o), () => f(K.rest(o))), w);
   const caps = (id, list) => { $(id).style.setProperty('--n', list.length); $(id).innerHTML = list.map(([n, why]) => '<div><span class="text-heading-xs-strong">' + n + '</span><p class="text-body-md">' + why + '</p></div>').join(''); };
   // the ends and the stops are Figma's booleans: off unless a picture asks for them
-  const bare = { Stops: false, 'Value range': false };
+  // Input is on by default in the file, so a picture without the field says so (2026-12-30: Bare showed one)
+  const bare = { Stops: false, 'Value range': false, Input: false };
 
   // ---------- the page ----------
   function cover() { K.cover(one(), ONE + (two() ? ' · ' + TWO : ''), "import { Slider, SliderRange } from 'fundational/react';"); }
@@ -123,7 +126,8 @@ export function mountSliderPage(host) {
     const listBox = el('div');
     const upd = ([a, b]) => { const m = FILES.filter(([, x]) => x >= a && x <= b); count.textContent = m.length + ' of ' + FILES.length + ' files match.'; listBox.replaceChildren(List({ Size: 'Small', label: 'Files', items: m.slice(0, 6).map(([t, x]) => ({ title: t, icon: /mov|mp4/.test(t) ? 'Video' : /wav/.test(t) ? 'Mic' : /zip/.test(t) ? 'Archive' : 'FileText', value: x + ' MB', chevron: false })).concat(m.length > 6 ? [{ title: (m.length - 6) + ' more', chevron: false }] : []) })); };
     const f = two() ? SliderRange : Slider;
-    const filter = K.card({ '✏️ Title': 'Filter', Size: 'Small' }, K.stack(live(f, { label: 'File size', min: 0, max: 500, step: 10, value: two() ? [100, 400] : 200, format: MB, ...bare, 'Value range': true, onChange: (v) => upd([].concat(v).length > 1 ? v : [0, v]) }), count));
+    const small = axis(one(), 'Size').includes('Small') ? 'Small' : undefined;
+    const filter = K.card({ '✏️ Title': 'Filter', Size: 'Small' }, K.stack(live(f, { label: 'File size', min: 0, max: 500, step: 10, value: two() ? [100, 400] : 200, format: MB, Size: small, ...bare, 'Value range': true, onChange: (v) => upd([].concat(v).length > 1 ? v : [0, v]) }), count));
     upd(two() ? [100, 400] : [0, 200]);
     $('hero').classList.add('whole');
     put('hero', K.screen({ links: ['Home', 'Files', 'Projects', 'Team'], current: 'Files', crumbs: ['Files', 'Shared'], title: 'Shared files', sub: 'Everything the team has uploaded.', main: K.card(null, listBox, { Header: false }), side: filter }));
@@ -170,14 +174,21 @@ export function mountSliderPage(host) {
   }
 
   function scenes() {
-    const small = axis(one(), 'Size').includes('Small') ? 'Small' : undefined, hasB = !!K.bset('Text', 'Brand');
-    const parts = [];
-    if (two()) parts.push(live(SliderRange, { label: 'File size', min: 0, max: 500, step: 10, value: [100, 400], format: MB, Size: small, ...bare, 'Value range': true }));
-    parts.push(live(Slider, { label: 'Changed within', min: 1, max: 30, value: 7, format: DAYS, Size: small, ...bare, 'Value range': true }));
-    put('sDense', K.card({ '✏️ Title': 'Filters', Meta: true, '✏️ Meta': '34 files', Size: 'Small' }, K.stack(...parts), { Padding: 'Small' }));
-    const head = el('div', 'ed-head'); head.append(el('div', 'text-heading-md-strong', 'Text size'), el('div', 'text-body-md mut', 'Applies to every page'));
-    const sample = el('p', 'text-body-lg', 'The quick review is due on Friday.');
-    put('sPhone', K.phone(head, K.stack(live(Slider, { label: 'Text size', showLabel: false, min: 80, max: 160, step: 10, value: 100, format: PCT, ...bare, 'Value range': true, onChange: (v) => { sample.style.fontSize = 'calc(1em * ' + v / 100 + ')'; } }), sample), hasB ? K.btnEl('Done', { fill: true }) : null));
+    const small = axis(one(), 'Size').includes('Small') ? 'Small' : undefined, hasIn = has(one(), 'Input');
+    // a photo editor: the picture, and beside it the adjustments, Small sliders with their exact values typed or dragged
+    const pic = el('div'); pic.style.cssText = 'aspect-ratio:4/3;border-radius:var(--radius-card)'; putPhoto(pic, 'harbour', 1400);
+    const adj = (label, value, min, max) => live(Slider, { label, min, max, value, Size: small, ...bare, Input: hasIn });
+    const panel = K.card({ '✏️ Title': 'Adjust', Size: 'Small' }, K.stack(adj('Exposure', 12, -100, 100), adj('Contrast', 24, -100, 100), adj('Saturation', -8, -100, 100), adj('Warmth', 30, -100, 100)), { Padding: 'Small' });
+    put('sDense', K.screen({ links: ['Home', 'Photos', 'Albums', 'Shared'], current: 'Photos', crumbs: ['Photos', 'Waterfront'], title: 'Waterfront', sub: 'Edited 2 minutes ago', main: pic, side: panel }));
+    // the text size setting on a phone: a preview that follows the slider, applied at once (no Done)
+    const head = el('div', 'ed-head'); head.append(el('div', 'text-heading-md-strong', 'Text size'), el('div', 'text-body-md mut', 'Applies to every screen in the app.'));
+    const say = el('div', 'ed-stack'); say.style.gap = 'var(--space-8)';
+    const t1 = el('div', 'text-body-lg-strong', 'Launch review'), t2 = el('p', 'text-body-md mut', 'Ana shared the final deck and asked for comments before Friday.'); t2.style.margin = '0';
+    say.append(t1, t2);
+    const prev = K.card({ '✏️ Title': 'Preview', Size: 'Small' }, say, { Padding: 'Small' });
+    const scale = (v) => { say.style.fontSize = (v / 100) + 'em'; [t1, t2].forEach((t) => { t.style.fontSize = 'calc(' + (v / 100) + ' * var(--typography-font-size-body-' + (t === t1 ? 'lg' : 'md') + '))'; }); };
+    const bold = Switch({ label: 'Bold text', description: 'Heavier letters everywhere.' }); bold.classList.add('ds-fluid');
+    put('sPhone', K.phone(head, prev, live(Slider, { label: 'Text size', showLabel: false, min: 80, max: 160, step: 10, value: 100, format: PCT, ...bare, 'Value range': true, onChange: scale }), bold));
   }
 
   // ---------- how it's built ----------

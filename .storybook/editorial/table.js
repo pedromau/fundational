@@ -3,6 +3,7 @@
 // the table on a phone (one card per row), and how it is built. Every table is the package's own DataTable / DataGrid.
 import { DataTable, DataGrid, TableCards } from '../../src/components/Table.js';
 import { codeValue } from '../../src/naming.js';
+import { List, DescriptionList } from '../../src/components/Display.js';
 import { editorialKit, shell, esc, chapter, bySize, kv, PLAYGROUND } from './kit.js';
 
 // ---------- guidance (the only hand-written part; reference copy) ----------
@@ -14,9 +15,10 @@ const WHEN = [
 ];
 const BOX = { Plain: 'Default. Rows on the page, or inside a card or panel that is already a box.', Outline: 'A box with a tinted header, for a table on its own.' };
 const ROWS = { Divider: 'Default. A line between rows.', Striped: 'Every second row tinted, for wide tables read across.', Plain: 'Nothing between rows: short tables in a card.' };
+// in the order of the columns drawn above them
 const CELLS = [
-  ['Avatar + name', 'A person, their email under it.'], ['Badge', 'A status, coloured by meaning.'],
-  ['Number', 'At the end, figures lined up.'], ['Link', 'Opens the item.'], ['Progress', 'How much of something.'],
+  ['Avatar + name', 'A person, their email under it.'], ['Link', 'Opens the item.'], ['Badge', 'A status, coloured by meaning.'],
+  ['Progress', 'How much of something.'], ['Number', 'At the end, figures lined up.'],
 ];
 const SIZE_USE = { Medium: 'Default.', Small: 'Dense data, a pointer.', Large: 'Touch, or few rows.' };
 const A11Y = [
@@ -74,6 +76,14 @@ const ORDERS = [
   { id: 'o3', order: 'INV-2039', customer: 'Cobalt Labs', items: 5, total: 420 },
 ];
 const ORDER_COLS = [{ key: 'order', label: 'Invoice', type: 'Link' }, { key: 'customer', label: 'Client', grow: 2 }, { key: 'total', label: 'Amount', type: 'Number', align: 'End' }];
+// the Rows chapter: a team's tasks, not the invoices again
+const TASKS = [
+  { id: 'k1', task: 'Homepage copy', owner: 'Ana Silva', due: '8 Jan' },
+  { id: 'k2', task: 'Pricing page layout', owner: 'Bruno Costa', due: '12 Jan' },
+  { id: 'k3', task: 'Onboarding emails', owner: 'Eva Lopes', due: '15 Jan' },
+  { id: 'k4', task: 'Help centre search', owner: 'Gil Torres', due: '20 Jan' },
+];
+const TASK_COLS = [{ key: 'task', label: 'Task', grow: 2 }, { key: 'owner', label: 'Owner', grow: 1.4 }, { key: 'due', label: 'Due', align: 'End' }];
 const MENU = () => [{ label: 'View profile' }, { label: 'Change role' }, { label: 'Remove', danger: true }];
 
 const PAGE = shell({
@@ -147,10 +157,22 @@ export function mountTablePage(host) {
     // a team settings screen: the table at full width, its own toolbar holding search, filter and Invite
     const t = team(); t.classList.add('ds-fluid');
     $('hero').className = 'stage whole';
-    put('hero', K.screen({ links: ['Home', 'Projects', 'Team', 'Settings'], current: 'Team', crumbs: ['Settings', 'Team'], title: 'Team members', sub: '7 people · 3 seats left on your plan', main: t }));
+    put('hero', K.screen({ links: ['Home', 'Projects', 'Team', 'Settings'], current: 'Team', title: 'Team members', sub: '7 people · 3 seats left on your plan', main: t }));
   }
 
-  function when() { caps('when', WHEN.filter(([n]) => n === 'Table' || K.COMPS.some((c) => c.family === n || c.name.startsWith(n)))); }
+  function when() {
+    // each choice drawn small: the same people as a table, a list, one person's details, a card
+    const people = TEAM.slice(0, 3);
+    const pic = {
+      Table: () => DataTable({ caption: 'Team', columns: [{ key: 'name', label: 'Name', grow: 2 }, { key: 'role', label: 'Role' }], rows: people, Size: 'Small' }),
+      List: () => List({ Size: 'Small', items: people.map((p) => ({ title: p.name, subtitle: p.role })) }),
+      'Description list': () => DescriptionList({ Size: 'Small', items: [{ label: 'Name', value: 'Ana Silva' }, { label: 'Role', value: 'Admin' }, { label: 'Joined', value: 'March 2024' }] }),
+      Card: () => K.card({ '✏️ Title': 'Ana Silva', Size: 'Small' }, el('p', 'text-body-sm', 'Admin · leads the brand refresh.')),
+    };
+    const L = WHEN.filter(([n]) => n === 'Table' || K.COMPS.some((c) => c.family === n || c.name.startsWith(n)));
+    $('when').style.setProperty('--n', 2);
+    put('when', L.map(([n, why]) => { const node = pic[n](); node.inert = true; node.classList.add('ds-fluid'); const t = tile(node, n, why); const st = t.querySelector('.stage'); st.style.cssText += ';min-height:216px;padding:var(--space-24) var(--space-32);display:flex;align-items:center;justify-content:center'; return t; }));
+  }
 
   function box() {
     const S = axis(comp(), 'Style');
@@ -164,7 +186,9 @@ export function mountTablePage(host) {
 
   function rows() {
     const S = axis(rowC(), 'Style');
-    put('rows', S.map((s) => row(orders({ Style: s }), s, ROWS[s] || '')));
+    put('rows', S.map((s) => { const t = DataTable({ caption: 'Tasks this month', columns: TASK_COLS, rows: TASKS, Style: s });
+      // Plain rows belong in a card, as their caption says
+      return row(s === 'Plain' ? K.card({ '✏️ Title': 'Tasks this month', Size: 'Small' }, t) : t, s, ROWS[s] || ''); }));
   }
 
   function cells() {
@@ -179,6 +203,14 @@ export function mountTablePage(host) {
     ];
     put('cells', DataTable({ caption: 'Projects', columns: COLS, rows: R, format: money }));
     caps('cellCaps', CELLS);
+    // each caption under its column: the same shares as the columns' grow
+    $('cellCaps').style.gridTemplateColumns = COLS.map((c) => (c.grow || 1) + 'fr').join(' ');
+    // then measured: each caption starts where its column's header text starts
+    requestAnimationFrame(() => { const cc = $('cellCaps'), hs = [...$('cells').querySelectorAll('[role="columnheader"]')]; if (hs.length !== COLS.length) return;
+      const x0 = cc.getBoundingClientRect().left, xs = hs.map((hc) => { const r = hc.getBoundingClientRect(), pl = parseFloat(getComputedStyle(hc).paddingLeft) || 0; return r.left + pl - x0; });
+      cc.style.paddingLeft = xs[0] + 'px'; cc.style.columnGap = '0';
+      cc.style.gridTemplateColumns = xs.map((x, i) => (i < xs.length - 1 ? (xs[i + 1] - x) + 'px' : 'minmax(0, 1fr)')).join(' ');
+      [...cc.children].forEach((c) => { c.style.paddingRight = 'var(--space-16)'; }); });
   }
 
   function phone() {
@@ -215,7 +247,7 @@ export function mountTablePage(host) {
       Select: kv([['Component', K.tk('Checkbox')], ['Name', 'Select, and the row’s name']]),
       Cell: kv([['Text', K.tk(textStyle(lab(c1[1])))], ['Padding', K.tkw(tokText(tokenOf(c1[1], 'padding', 'padding-left')).split(' + ').pop())]]),
       Badge: kv([['Component', K.tk('Badge, Tonal, Small')]]),
-      Row: kv([['Line', K.tkw(tokText(tokenOf(rowsEl[1], 'box-shadow') || tokenOf(rowsEl[1], 'border-bottom', 'border-bottom-color'), 'none'))], ['Height', Math.round(r1.getBoundingClientRect().height) + ' px']]),
+      Row: kv([['Line', K.tkw(tokText(tokenOf(rowsEl[1], 'box-shadow') || tokenOf(rowsEl[1], 'border-bottom', 'border-bottom-color'), 'none'))], ['Height', Math.round(r1.getBoundingClientRect().height) + ' px' + (c1.some((c) => c.querySelector('[class*="description"]')) ? ', with a second line' : '')]]),
       'Row menu': kv([['Component', K.tk('Menu button, Icon')]]),
     };
     K.partList($('parts'), order, words, 4);
@@ -228,7 +260,7 @@ export function mountTablePage(host) {
       const d = el('div'); d.dataset.sizeCol = s;
       d.innerHTML = '<div class="num"><b class="text-heading-sm-strong" data-h></b><span class="text-body-md">px rows</span></div><div data-f></div><div class="spec"><span class="text-body-md-strong" style="color:var(--d-text)">' + s + '</span><span class="text-body-md">' + (SIZE_USE[s] || '') + '</span><span class="text-body-md" data-st></span></div>';
       const t = DataTable({ Size: s, caption: s, columns: [ORDER_COLS[0], ORDER_COLS[2]], rows: ORDERS.slice(0, 2), format: money }); t.inert = true;
-      d.querySelector('[data-f]').appendChild(t);
+      d.querySelector('[data-f]').appendChild(t); d.querySelector('[data-f]').style.alignSelf = 'start';
       return d;
     }));
     $('sizes').querySelectorAll('[data-size-col]').forEach((col) => {

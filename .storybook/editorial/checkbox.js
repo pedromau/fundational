@@ -5,6 +5,8 @@
 import { Checkbox, CheckboxGroup, CheckboxCard, Switch, RadioGroup } from '../../src/components/Choice.js';
 
 import { DescriptionList } from '../../src/components/Display.js';
+import { TextInput, PasswordInput } from '../../src/components/Field.js';
+import { DataTable } from '../../src/components/Table.js';
 import { editorialKit } from './kit.js';
 import { choiceKit, anatomyChapter, codeTab, shell, chapter, quiet } from './choicekit.js';
 
@@ -126,7 +128,7 @@ export function mountCheckboxPage(host) {
     body.append(quiet(Checkbox({ label: 'Email me when it’s ready', description: 'The file is kept for 7 days.', checked: true })));
     // a contacts export: the columns in a card with the actions at its end, what the file will be beside it
     const end = K.formEnd(); if (hasB) end.innerHTML = N('Cancel', 'Outline') + btn('Export');
-    const side = K.card({ '✏️ Title': 'The file', Size: 'Small' }, DescriptionList({ Size: 'Small', items: [{ label: 'Format', value: 'CSV' }, { label: 'Contacts', value: '1,248' }, { label: 'Kept for', value: '7 days' }] }));
+    const side = K.card({ '✏️ Title': 'The file', Size: 'Small' }, DescriptionList({ Size: 'Small', items: [{ label: 'Format', value: 'CSV' }, { label: 'Contacts', value: '1,248' }, { label: 'Last export', value: '3 Dec, by Ana Lima' }] }));
     $('hero').classList.add('whole');
     put('hero', K.screen({ links: ['Home', 'Contacts', 'Projects', 'Team'], current: 'Contacts', crumbs: ['Contacts', 'Export'], title: 'Export contacts', sub: 'Choose the columns the spreadsheet will have.', main: K.card(null, K.stack(body, end), { Header: false }), side }));
   }
@@ -154,6 +156,7 @@ export function mountCheckboxPage(host) {
   }
 
   function allChapter() {
+    for (const id of ['allLive', 'values']) { $(id).style.alignItems = 'start'; $(id).style.alignContent = 'start'; }
     put('allLive', selectAll('All notifications', ['Mentions', 'Comments', 'Weekly summary'], ['Mentions']));
     const vals = axis(cb(), 'Checked');
         put('values', vals.map((v) => quiet(C.still({ label: v.charAt(0) + v.slice(1).toLowerCase(), on: /^checked$/i.test(v), mixed: /indeterminate|mixed/i.test(v) }))));
@@ -179,13 +182,21 @@ export function mountCheckboxPage(host) {
   function scenes() {
     const hasB = !!K.bset('Text', 'Brand'), small = axis(cb(), 'Size').includes('Small') ? 'Small' : undefined;
     const head = el('div', 'ed-head'); head.append(el('div', 'text-heading-md-strong', 'Create your account'), el('div', 'text-body-md mut', 'Last step.'));
-    put('sForm', K.phone(head, quiet(Checkbox({ label: 'Email me offers', description: 'At most one a month.' })),
-      quiet(Checkbox({ label: 'I accept the terms and the privacy notice', State: 'Error', message: 'Tick to accept the terms.' })), hasB ? K.btnEl('Create account', { fill: true }) : null));
+    // the boxes at the end of a real form, after the fields; the terms left unticked after Create account was pressed
+    const fd = (x) => { const d = el('div', 'fw'); d.style.width = '100%'; d.append(quiet(x)); return d; };
+    put('sForm', K.phone(head, K.stack(fd(TextInput({ label: 'Name', value: 'Ana Lima' })), fd(TextInput({ label: 'Work email', type: 'email', value: 'ana.lima@northwind.app' })), fd(PasswordInput({ label: 'Password', value: 'linen-harbour-42' })),
+      quiet(Checkbox({ label: 'Email me offers', description: 'At most one a month.' })),
+      quiet(Checkbox({ label: 'I accept the terms and the privacy notice', State: 'Error', message: 'Tick to accept the terms.' }))), hasB ? K.btnEl('Create account', { fill: true }) : null));
     const grp = (label, items) => (K.has(GROUP) ? hold(CheckboxGroup({ label, options: items.map((x) => x[0]), values: items.filter((x) => x[1]).map((x) => x[0]), Size: small }))
       : K.stack(el('span', 'text-body-sm-strong', label), ...items.map(([l, on]) => quiet(Checkbox({ label: l, checked: on, Size: small })))));
     const f = K.card({ '✏️ Title': 'Filters', Meta: true, '✏️ Meta': '182 results', Size: 'Small' }, K.stack(grp('Status', [['Paid', true], ['Unpaid', true], ['Refunded', false]]), grp('Channel', [['Website', false], ['Phone', false], ['Partner', false]])), { Padding: 'Small' });
-    f.style.maxWidth = 'var(--d-span4)';
-    put('sFilter', f);
+    // an invoice list: the filters as its left rail, the list they narrow beside them
+    const T = DataTable({ caption: 'Invoices', Size: small || 'Medium', rows: [['INV-2048', 'Atlas Partners', '1,240 €', 'Unpaid', 'warning'], ['INV-2047', 'Northwind Studio', '860 €', 'Paid', 'success'], ['INV-2046', 'Harbour & Co', '2,100 €', 'Paid', 'success'], ['INV-2045', 'Lumen Books', '480 €', 'Unpaid', 'warning'], ['INV-2044', 'Atlas Partners', '610 €', 'Paid', 'success']].map(([n, c, a, st, tone]) => ({ n, c, a, st, tone })),
+      columns: [{ key: 'n', label: 'Invoice' }, { key: 'c', label: 'Client', grow: 2 }, { key: 'a', label: 'Amount', type: 'Number' }, { key: 'st', label: 'Status', type: 'Badge', tone: (r) => r.tone }] });
+    T.classList.add('ds-fluid');
+    const g = el('div'); g.style.cssText = 'display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:var(--layout-gutter);align-items:start';
+    g.append(f, K.card(null, T, { Header: false, Padding: 'Small' }));
+    put('sFilter', K.screen({ links: ['Home', 'Invoices', 'Clients', 'Team'], current: 'Invoices', title: 'Invoices', sub: '182 this year', main: g }));
   }
 
   // ---------- code ----------

@@ -1,12 +1,16 @@
 // The Spinner's docs page (2026-12-17, on simple.js): when a spinner (a wait with nothing to measure), where it stands
 // in (a panel, a button, a list's end), colour by what is under it, the label, in context, anatomy and sizes.
-import { Spinner } from '../../src/components/Feedback.js';
+import { Spinner, Skeleton } from '../../src/components/Feedback.js';
+import { List } from '../../src/components/Display.js';
+import { SearchInput } from '../../src/components/Field.js';
 import { Button } from '../../src/components/Button.js';
 import { ProgressBar } from '../../src/components/Feedback.js';
 import { DescriptionList } from '../../src/components/Display.js';
 import { simplePage } from './simple.js';
 
 const SIZE_USE = { XSmall: 'Inside a button or a line of text.', Small: 'A list’s end, a small panel.', Medium: 'Default: a panel or card.', Large: 'A whole page loading.' };
+// a spinner in its real place: a small card whose body waits
+const place = (h, title, sp, pad) => { const d = h.el('div'); d.style.cssText = 'display:grid;place-items:center;padding:' + (pad || 'var(--space-24)') + ' 0'; d.append(sp); return h.fluid(h.K.card({ '✏️ Title': title, Size: 'Small' }, d, { Padding: 'Medium' })); };
 const colours = (h) => ['brand', 'neutral', 'inverse'].filter((c) => h.K.has('Spinner ' + c));
 
 export const mountSpinnerPage = simplePage({
@@ -25,28 +29,30 @@ export const mountSpinnerPage = simplePage({
     { id: 'ed-when', title: 'When a spinner', lead: 'A short wait with nothing to measure.', blocks: [{ lineup: (h) => [
       [Spinner({ label: 'Loading' }), 'A short wait', 'Under a few seconds, nothing to count.'],
       h.K.has('Progress bar') && [h.fluid(ProgressBar({ label: 'Uploading', value: 40, info: '' })), 'Something to measure', 'A Progress bar: how far, out of a whole.'],
-      h.K.has('Skeleton list item') && [h.el('span', 'text-body-md mut', 'Shapes of the content'), 'Content of a known shape', 'A Skeleton: the layout before the data.'],
+      h.K.has('Skeleton list item') && [h.fluid((() => { const d = h.el('div'); d.style.cssText = 'display:grid;gap:var(--space-12);width:100%'; d.append(Skeleton({ kind: 'list item' }), Skeleton({ kind: 'list item' })); return d; })()), 'Content of a known shape', 'A Skeleton: the layout before the data.'],
     ] }] },
     { id: 'ed-where', title: 'Where it stands', lead: 'In the place of what is coming.', blocks: [{ lineup: (h) => [
-      [Spinner({ label: 'Loading accounts', showLabel: true }), 'A panel', 'Centred, with its label.'],
+      [place(h, 'Accounts', Spinner({ label: 'Loading accounts', showLabel: true }), 'var(--space-32)'), 'A panel', 'Centred where the content goes, with its label.'],
       [Button({ Label: 'Saving', State: 'Loading' }), 'A button', 'The button’s own Loading state, never a spinner beside it.'],
-      [Spinner({ label: 'Loading more', color: 'neutral', Size: 'Small' }), 'A list’s end', 'Small and neutral, under the last row.'],
+      [h.fluid((() => { const d = h.el('div'); d.style.cssText = 'display:grid;gap:var(--space-12);justify-items:center;width:100%'; const l = h.fluid(List({ Size: 'Small', items: [{ title: 'Brief v3.pdf', subtitle: 'Edited today' }, { title: 'Budget.xlsx', subtitle: 'Edited yesterday' }, { title: 'Moodboard.png', subtitle: 'Edited Monday' }] })); l.style.justifySelf = 'stretch'; d.append(l, Spinner({ label: 'Loading more files', color: 'neutral', Size: 'Small' })); return h.fluid(h.K.card({ '✏️ Title': 'Files', Size: 'Small' }, d, { Padding: 'Medium' })); })()), 'A list’s end', 'Small and neutral, under the last row, while more arrive.'],
     ] }] },
     { id: 'ed-colour', title: 'Colour', lead: 'By what is under it.', blocks: [
-      { lineup: (h) => colours(h).filter((c) => c !== 'inverse').map((c) => [Spinner({ label: 'Loading', color: c }), c === 'brand' ? 'Brand' : 'Neutral', c === 'brand' ? 'Default.' : 'Quiet, beside many things at once.']) },
+      { lineup: (h) => colours(h).filter((c) => c !== 'inverse').map((c) => [place(h, c === 'brand' ? 'Revenue' : 'Comments', Spinner({ label: c === 'brand' ? 'Loading revenue' : 'Loading comments', color: c })), c === 'brand' ? 'Brand' : 'Neutral', c === 'brand' ? 'Default: the one thing the page waits for.' : 'Quiet, when several areas wait at once.']) },
       { sub: 'On colour', stage: 'on-strong', one: (h) => (colours(h).includes('inverse') ? Spinner({ label: 'Loading', color: 'inverse', showLabel: true }) : null), title: 'Inverse', caption: 'On the brand’s strong fill and dark bands.' },
     ] },
     { id: 'ed-label', title: 'The label', lead: 'Always there for screen readers; shown when the wait may last.', blocks: [{ lineup: (h) => [
-      [Spinner({ label: 'Loading invoices' }), 'Hidden', 'Read out, not shown. Short waits.'],
-      [Spinner({ label: 'Loading invoices', showLabel: true }), 'Shown', 'Says what it waits for.'],
-      h.axis('Track').length || ('Track' in (h.set().properties.booleans || {})) ? [Spinner({ label: 'Loading', track: false }), 'Without its track', 'Only the turning arc.'] : null,
+      [place(h, 'Invoices', Spinner({ label: 'Loading invoices' })), 'Hidden', 'Read out, not shown. Short waits.'],
+      [place(h, 'Invoices', Spinner({ label: 'Loading invoices', showLabel: true })), 'Shown', 'Says what it waits for, when the wait may last.'],
     ] }] },
     { id: 'ed-screens', title: 'In context', lead: 'One spinner per area that waits.', blocks: [{ pair: (h) => {
       const card = h.K.card({ '✏️ Title': 'Recent activity' }, (() => { const d = h.el('div'); d.style.cssText = 'display:grid;place-items:center;padding:var(--space-32) 0'; d.append(Spinner({ label: 'Loading activity', Size: 'Small', color: 'neutral' })); return d; })(), { Padding: 'Medium' });
       const box = h.el('div'); box.style.cssText = 'display:grid;place-items:center;min-height:calc(var(--space-64) * 5)';
       box.append(Spinner({ label: 'Opening your files', showLabel: true, Size: 'Large' }));
       const ready = h.K.card({ '✏️ Title': 'Invoices due', Size: 'Small' }, DescriptionList({ Size: 'Small', items: [{ label: 'This week', value: '2' }, { label: 'Total', value: '1,326.40 €' }] }));
-      return [[((f) => { f.querySelector('.scr-page').setAttribute('data-breakpoint', 'tablet'); return f; })(h.K.screen({ nav: false, title: 'Dashboard', sub: 'Monday', main: [ready, card] })), 'A card', 'The rest of the page is already there.'], [h.K.phone(h.phoneHead('Files'), box), 'Mobile', 'A whole screen, Large, with its words.']];
+      const tasks = h.K.card({ '✏️ Title': 'Due today', Size: 'Small' }, List({ Size: 'Small', items: [{ title: 'Review the launch plan', subtitle: 'Ana Silva' }, { title: 'Send the December invoices', subtitle: 'You' }, { title: 'Book the team review', subtitle: 'Rui Costa' }] }));
+      let search = null; try { search = h.fluid(SearchInput({ label: 'Search files', placeholder: 'Search files' })); } catch (e) { /* the search needs its set */ }
+      box.style.minHeight = 'calc(var(--space-64) * 7)';
+      return [[((f) => { f.querySelector('.scr-page').setAttribute('data-breakpoint', 'tablet'); return f; })(h.K.screen({ nav: false, title: 'Dashboard', sub: 'Monday', main: [ready, card, tasks, h.K.card({ '✏️ Title': 'Recently opened', Size: 'Small' }, List({ Size: 'Small', items: [{ title: 'Launch plan', subtitle: 'Document · 10:24' }, { title: 'Q1 budget', subtitle: 'Sheet · Yesterday' }] }))] })), 'A card', 'Only the area that waits; the rest of the page is already there.'], [h.K.phone(h.phoneHead('Files'), search, box), 'Mobile', 'A whole screen: Large, centred, with its words.']];
     } }] },
   ],
   anatomy: { make: () => Spinner({ label: 'Loading…', showLabel: true }), scale: 3, width: 0.2, parts: (r, h) => [

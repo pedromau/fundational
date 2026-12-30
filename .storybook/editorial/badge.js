@@ -16,7 +16,7 @@ const COLOUR = {
   accent: ['Featured', '', 'A second highlight.'], inverse: ['Beta', '', 'On dark or strong areas.'],
 };
 const STATUS = ['success', 'warning', 'danger', 'info'], LABELS = ['neutral', 'brand', 'accent'];
-const STYLE = { Solid: 'Default. The one that must stand out.', Strong: 'A highlight, deeper.', Soft: 'A little stronger than Tonal.', Tonal: 'Many on one screen: tables, lists.', Outline: 'Quietest. Labels, not status.' };
+const STYLE = { Solid: 'Default. The one that must stand out.', Strong: 'A highlight, deeper.', Moderate: 'An opaque tint, a step stronger than Tonal: cards and headers.', Soft: 'A little stronger than Tonal.', Tonal: 'Many on one screen: tables, lists.', Outline: 'Quietest. Labels, not status.' };
 const WORDS = [
   ['One or two words', '“Overdue”, not “This invoice is overdue”.'],
   ['The word says it', 'Colour only adds to it.'],
@@ -56,7 +56,7 @@ const PAGE = shell({
     chapter({ no: 5, id: 'ed-screens', title: 'In context', lead: 'Small in tables, Medium on cards.', body: `
       <div class="pair gap">
         <figure><div class="stage" data-id="sCard"></div>
-          <figcaption class="cap"><span class="text-heading-xs-strong">Cards</span><p class="text-body-md">Top corner, beside the title it describes.</p></figcaption></figure>
+          <figcaption class="cap"><span class="text-heading-xs-strong">Cards</span><p class="text-body-md">On the one plan it points out, beside its title.</p></figcaption></figure>
         <figure data-id="sPhotoFig"><div class="stage photo" data-id="sPhoto"></div>
           <figcaption class="cap"><span class="text-heading-xs-strong">On photos</span><p class="text-body-md" data-id="sPhotoNote"></p></figcaption></figure>
       </div>` }) +
@@ -107,7 +107,7 @@ export function mountBadgePage(host) {
   const colours = () => Object.keys(COLOUR).filter((c) => set(c));
   const base = () => set('brand') || set('neutral');
   const axis = (c, k) => (c && c.properties.variants[k] ? c.properties.variants[k].values : []);
-  const STYLE_ORDER = ['Solid', 'Strong', 'Soft', 'Tonal', 'Outline'];
+  const STYLE_ORDER = ['Solid', 'Strong', 'Moderate', 'Soft', 'Tonal', 'Outline'];
   const styles = (c) => axis(set(c || 'brand') || base(), 'Style').slice().sort((a, b) => (STYLE_ORDER.indexOf(a) + 99) % 99 - (STYLE_ORDER.indexOf(b) + 99) % 99);
   const P = (r, part) => r && r.querySelector(':scope [class~="' + r.classList[0] + '__' + part + '"]');
   const labelOf = (r) => P(r, 'content-badge'), iconOf = (r) => P(r, 'content-leading');
@@ -117,6 +117,9 @@ export function mountBadgePage(host) {
   const B = (color, label, o = {}) => Badge(Object.assign({ color, label, Style: PICK.style }, o));
   const ic = (n) => (n && K.hasIcon(n) ? n : undefined);
   const cap1 = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+  // a badge where it lives: at the end of the row it describes
+  const onRow = (t, sub, b) => { const r = el('div'); r.style.cssText = 'display:flex;justify-content:space-between;align-items:center;gap:var(--space-12);width:100%;max-width:280px;padding:var(--space-8) 0;border-bottom:var(--size-border-thin) solid var(--border-neutral-divider)'; const w = el('div'); w.append(el('div', 'text-body-md', t)); if (sub) w.append(el('div', 'text-body-sm mut', sub)); r.append(w, b); return r; };
+  const ROWTXT = { success: ['INV-2041', 'Northwind Studio'], warning: ['INV-2040', 'Bluebird Café'], danger: ['INV-2039', 'Atlas Partners'], info: ['Pricing page', 'Edited by Ana'], neutral: ['Spring launch', 'Not sent yet'], brand: ['Reports', 'In your menu'], accent: ['Brand guide', 'Picked by the team'] };
 
   // ---------- the page ----------
   function cover() {
@@ -142,7 +145,7 @@ export function mountBadgePage(host) {
       const have = list.filter((c) => set(c));
       const fig = $(id).closest('figure'); fig.hidden = !have.length; fig.previousElementSibling.hidden = !have.length;
       $(id).style.setProperty('--n', have.length);
-      put(id, have.map((c) => B(c, COLOUR[c][0], { icon: ic(COLOUR[c][1]), Style: 'Tonal' })));
+      put(id, have.map((c) => onRow(...(ROWTXT[c] || [cap1(c), '']), B(c, COLOUR[c][0], { icon: ic(COLOUR[c][1]), Style: 'Tonal' }))));
       caps(capId, have.map((c) => [cap1(c), COLOUR[c][2]]));
     };
     row('cStatus', 'cStatusCaps', STATUS);
@@ -161,15 +164,18 @@ export function mountBadgePage(host) {
 
   function words() {
     $('words').style.setProperty('--n', 3);
-    put('words', [B('danger', 'Overdue'), B('success', 'Paid', { icon: ic('Check') }), B('neutral', 'In review')]);
+    // each rule as the badge, then what it replaces
+    const pair = (b, not) => { const d = el('div'); d.style.cssText = 'display:grid;justify-items:center;gap:var(--space-8)'; const n = el('span', 'text-body-sm mut', 'rather than ' + not); d.append(b, n); return d; };
+    put('words', [pair(B('danger', 'Overdue'), '“This invoice is overdue”'), pair(B('success', 'Paid', { icon: ic('Check') }), 'a green dot alone'), pair(B('neutral', 'In review'), '“IN REVIEW”')]);
     caps('wordCaps', WORDS);
   }
 
   function notBadge() {
     const nodes = [], list = [];
-    if (K.has('Counter brand')) { nodes.push(Counter({ count: 3, label: '3 unread', color: 'brand' })); list.push(NOT[0]); }
-    if (K.COMPS.some((c) => /^Chip/.test(c.name))) { try { nodes.push(Chip({ label: 'Paid', selected: true })); list.push(NOT[1]); } catch (e) { /* the chip needs its set */ } }
-    if (K.has('Link')) { try { nodes.push(Link({ label: 'View invoice', href: '#' })); list.push(NOT[2]); } catch (e) { /* */ } }
+    // each where it is used: a counter beside a tab's word, filter chips above a list, a link at a row's end
+    if (K.has('Counter brand')) { const d = el('div'); d.style.cssText = 'display:flex;align-items:center;gap:var(--space-8)'; d.append(el('span', 'text-body-md-strong', 'Inbox'), Counter({ count: 3, label: '3 unread', color: 'brand' })); nodes.push(d); list.push(NOT[0]); }
+    if (K.COMPS.some((c) => /^Chip/.test(c.name))) { try { const d = el('div'); d.style.cssText = 'display:flex;gap:var(--space-8);flex-wrap:wrap;justify-content:center'; d.append(Chip({ label: 'Overdue', selected: true }), Chip({ label: 'Due soon' }), Chip({ label: 'Draft' })); nodes.push(d); list.push(NOT[1]); } catch (e) { /* the chip needs its set */ } }
+    if (K.has('Link')) { try { nodes.push(onRow('INV-2041', 'Northwind Studio', Link({ label: 'View invoice', href: '#' }))); list.push(NOT[2]); } catch (e) { /* */ } }
     $('not').style.setProperty('--n', nodes.length);
     put('not', nodes.map(quiet));
     caps('notCaps', list);
@@ -177,13 +183,16 @@ export function mountBadgePage(host) {
 
   function scenes() {
     const price = el('div', 'lines'); price.style.cssText = 'display:grid;gap:var(--space-12)';
-    price.innerHTML = '<span class="text-body-md mut">Up to 10 people. Shared projects and billing.</span><span class="text-heading-md-strong">12 € <span class="text-body-md mut">/ month</span></span>';
-    const card = K.card({ '✏️ Title': 'Team plan', Badge: true }, price, { Padding: 'Medium' });
+    price.innerHTML = '<span class="text-body-md mut">Up to 10 people.</span><span class="text-heading-md-strong" style="white-space:nowrap">12 € <span class="text-body-md mut">/ month</span></span>';
+    const card = K.card({ '✏️ Title': 'Team', Badge: true }, price, { Padding: 'Medium' });
     // the Card header's own Badge, set to the brand's Solid "Recommended"
     const hb = card.querySelector('.card-header__badge');
     if (hb) { const nb = B('brand', 'Recommended', { Style: styles('brand').includes('Solid') ? 'Solid' : undefined }); nb.classList.add('card-header__badge'); hb.replaceWith(nb); }
-    card.style.maxWidth = 'var(--d-span6)';
-    put('sCard', card);
+    // the plans side by side, the badge on the one most teams pick
+    const plan = (t, p, d) => { const x = el('div', 'lines'); x.style.cssText = 'display:grid;gap:var(--space-12)'; x.innerHTML = '<span class="text-body-md mut">' + d + '</span><span class="text-heading-md-strong" style="white-space:nowrap">' + p + ' <span class="text-body-md mut">/ month</span></span>'; return K.card({ '✏️ Title': t }, x, { Padding: 'Medium' }); };
+    const row = el('div'); row.style.cssText = 'display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-16);width:100%;align-items:stretch';
+    row.append(card, plan('Studio', '24 €', 'Larger teams.'));
+    put('sCard', row);
     const onPhoto = ['glass', 'elevated'].find((c) => set(c));
     $('sPhotoFig').hidden = !onPhoto;
     if (onPhoto) {

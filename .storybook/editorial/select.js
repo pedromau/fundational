@@ -4,7 +4,8 @@
 // the page is a picture of the open Select (it can't be closed, nothing to type into). Every measurement comes from the
 // loaded export.
 import { Select } from '../../src/components/Select.js';
-import { RadioGroup } from '../../src/components/Choice.js';
+import { RadioGroup, Switch } from '../../src/components/Choice.js';
+import { TextInput } from '../../src/components/Field.js';
 import { Combobox } from '../../src/components/Popups.js';
 import { propsOf, codeValue } from '../../src/naming.js';
 import { DataTable } from '../../src/components/Table.js';
@@ -183,18 +184,20 @@ export function mountSelectPage(host) {
     const g = (span, node) => { node.style.gridColumn = 'span ' + span; return node; };
     const form = el('div', 'fgrid');
     form.append(
+      // rows of two that line up (no help text pushing one column), the open list on the last field, nothing under it
       g(3, live({ label: 'Language', value: 'English (UK)', options: ['English (UK)', 'English (US)', 'Português', 'Español', 'Français', 'Deutsch'] })),
-      g(3, opened({ label: 'Date format', value: '31/12/2026', options: ['31/12/2026', '12/31/2026', '2026-12-31', '31 Dec 2026'] }, null, false)),
-      g(3, live({ label: 'Time zone', value: 'London (GMT+0)', options: ['New York (GMT−5)', 'London (GMT+0)', 'Berlin (GMT+1)', 'Tokyo (GMT+9)'], message: 'Meetings and reminders use this.' })),
+      g(3, live({ label: 'Time zone', value: 'London (GMT+0)', options: ['New York (GMT−5)', 'London (GMT+0)', 'Berlin (GMT+1)', 'Tokyo (GMT+9)'] })),
       g(3, live({ label: 'Region', value: 'Ireland', options: COUNTRIES })),
       g(3, live({ label: 'Currency', value: 'Euro (€)', options: ['Euro (€)', 'Pound (£)', 'US dollar ($)'] })),
-      g(3, live({ label: 'First day of the week', value: 'Monday', options: ['Monday', 'Sunday', 'Saturday'] })),
+      g(3, live({ label: 'Date format', value: '31/12/2026', options: ['31/12/2026', '12/31/2026', '2026-12-31', '31 Dec 2026'] })),
+      g(3, opened({ label: 'First day of the week', value: 'Monday', options: ['Monday', 'Sunday', 'Saturday'] })),
     );
     const hasB = !!K.bset('Text', 'Brand');
     // workspace settings: the choices in a card, the date-format list open over it, how things will look beside it
-    const end = K.formEnd(); if (hasB) end.innerHTML = N('Cancel', 'Outline') + btn('Save changes');
+    // each choice saves as it is made: the status at the header's end, no Save under the open list
+    const status = el('p', 'text-body-sm mut', 'All changes saved'); status.setAttribute('role', 'status'); status.style.margin = '0'; void hasB;
     const side = K.card({ '✏️ Title': 'How it looks', Size: 'Small' }, DescriptionList({ Size: 'Small', items: [{ label: 'Date', value: '31/12/2026' }, { label: 'Time', value: '14:30' }, { label: 'Amount', value: '1,240.00 €' }, { label: 'Week starts', value: 'Monday' }] }));
-    const scr = K.screen({ links: ['Home', 'Projects', 'Team', 'Settings'], current: 'Settings', crumbs: ['Settings', 'Workspace'], title: 'Region and format', sub: 'How dates, times and amounts read for everyone in the workspace.', main: K.card(null, K.stack(form, end), { Header: false }), side });
+    const scr = K.screen({ links: ['Home', 'Projects', 'Team', 'Settings'], current: 'Settings', crumbs: ['Settings', 'Workspace'], title: 'Region and format', sub: 'How dates, times and amounts read for everyone in the workspace.', actions: [status], main: K.card(null, form, { Header: false }), side });
     scr.querySelector('.scr-main > *').style.overflow = 'visible';
     $('hero').classList.add('whole');
     put('hero', scr);
@@ -212,6 +215,7 @@ export function mountSelectPage(host) {
   }
 
   function list() {
+    for (const id of ['listA', 'listB']) { $(id).style.alignItems = 'start'; $(id).style.alignContent = 'start'; }
     put('listA', opened({ label: 'Updates', value: 'all', options: UPDATES }, 'var(--d-span4)'));
     put('listB', opened({ label: 'Country', value: 'Ireland', options: COUNTRIES }, 'var(--d-span4)'));
     caps('rules', RULES);
@@ -240,7 +244,7 @@ export function mountSelectPage(host) {
   function extras() {
     const c = def(), T2 = [];
     if (hasProp(c, 'Leading Icon')) T2.push(['Leading icon', 'Decorative. Ignored by screen readers.', [live({ label: 'Language', value: 'English (UK)', options: ['English (UK)', 'Português'], 'Leading Icon': true, '↳ Leading Icon': K.hasIcon('Globe') ? 'Globe' : 'Plus' })]]);
-    if (hasProp(c, 'Clear')) T2.push(['Clear', 'Filters, where empty means all.', [live({ label: 'Status', value: 'Open', options: ['Open', 'In review', 'Closed'], Clear: true })]]);
+    if (hasProp(c, 'Clear')) T2.push(['Clear', 'Filters, where empty means all.', [hold(still({ label: 'Status', value: 'Open', placeholder: 'Any status', clear: true, state: 'Active' }))]]);
     T2.push(['Help text', 'Why it’s asked, or what changes.', [live({ label: 'Language', value: 'English (UK)', options: ['English (UK)', 'Português'], message: 'Emails and invoices use this language.' })]]);
     const f = flt();
     if (f) T2.push(['Label inside', 'One style per form.', sorted('Style', axis(f, 'Style')).map((s) => live({ labelPlacement: 'inside', Style: s, label: s, value: 'Ireland', options: COUNTRIES }))]);
@@ -260,12 +264,14 @@ export function mountSelectPage(host) {
     const rows = [['Northwind Studio', 1240], ['Bluebird Café', 86.4], ['Atlas Partners', 3920]].map(([who, amount], i) => ({ id: i + 1, who, amount }));
     const tbl = DataTable({ caption: 'Unpaid invoices', columns: [{ key: 'who', label: 'Customer' }, { key: 'amount', label: 'Amount', align: 'End' }], rows, Size: small, format: (v, k) => (k === 'amount' ? v.toLocaleString('en-GB', { minimumFractionDigits: 2 }) + ' €' : String(v)) });
     tbl.classList.add('ds-fluid');
-    const bar = K.card({ '✏️ Title': 'Invoices', Meta: true, '✏️ Meta': '248 invoices', Size: 'Small' }, K.stack(row, tbl), { Padding: 'Small' });
-    put('sDense', bar);
+    const bar = K.card(null, K.stack(row, tbl), { Header: false, Padding: 'Small' });
+    put('sDense', K.screen({ breakpoint: 'tablet', links: ['Home', 'Invoices', 'Clients'], current: 'Invoices', title: 'Invoices', sub: '248 this year', main: bar }));
     $('sPhoneFig').hidden = !flt();
     if (flt()) {
       const head = el('div', 'ed-head'); head.append(el('div', 'text-heading-md-strong', 'Profile'), el('div', 'text-body-md mut', 'Where you work, and how often we write'));
-      const ph = K.phone(head, live({ labelPlacement: 'inside', label: 'Country', value: 'Ireland', options: COUNTRIES }), live({ labelPlacement: 'inside', label: 'Updates', value: 'all', options: UPDATES }), hasB ? K.btnEl('Continue', { fill: true }) : null);
+      // a whole profile form, the action docked at the bottom
+      const form = K.stack(hold(TextInput({ labelPlacement: 'inside', label: 'Name', value: 'Ana Silva' })), live({ labelPlacement: 'inside', label: 'Country', value: 'Ireland', options: COUNTRIES }), live({ labelPlacement: 'inside', label: 'Team', value: 'Design', options: ['Design', 'Engineering', 'Marketing', 'Sales'] }), live({ labelPlacement: 'inside', label: 'Updates', value: 'all', options: UPDATES }), quiet(Switch({ label: 'Product news', description: 'A few times a year.', checked: false })));
+      const ph = K.phone(head, form, hasB ? K.btnEl('Continue', { fill: true }) : null);
       put('sPhone', ph);
     }
   }
@@ -346,7 +352,7 @@ export function mountSelectPage(host) {
     rows.forEach((list, i) => {
       const st = $('states' + (i + 1)), cp = $('stateCaps' + (i + 1));
       st.style.setProperty('--n', list.length); cp.style.setProperty('--n', list.length);
-      st.replaceChildren(...list.map((s) => hold(still({ label: 'Country', value: /Enabled|Hovered|Focused/.test(s) ? '' : 'Ireland', state: s, message: s === 'Error' ? 'Choose a country.' : s === 'Success' ? 'Used for tax.' : '' }))));
+      st.replaceChildren(...list.map((s) => hold(still({ label: 'Country', value: /Enabled|Hovered|Focused|Error/.test(s) ? '' : 'Ireland', state: s, message: s === 'Error' ? 'Choose a country.' : s === 'Success' ? 'Used for tax.' : '' }))));
       cp.innerHTML = list.map((s, j) => {
         const f = box(st.children[j].firstChild), e = f && edge(f);
         const r = e ? K.ratio(K.over(e, K.backOf(f)), K.backOf(f)) : 0;

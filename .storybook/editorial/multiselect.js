@@ -6,6 +6,7 @@ import { MultiSelect } from '../../src/components/Composite.js';
 import { CheckboxGroup } from '../../src/components/Choice.js';
 import { TextInput } from '../../src/components/Field.js';
 import { List } from '../../src/components/Display.js';
+import { DataTable } from '../../src/components/Table.js';
 import { propsOf, codeValue } from '../../src/naming.js';
 import { editorialKit, shell, stateTable, esc, q, sorted, ORDER, chapter, bySize, quiet, kv, PLAYGROUND } from './kit.js';
 
@@ -134,7 +135,7 @@ export function mountMultiSelectPage(host) {
       i.value = query; i.dispatchEvent(new Event('input'));
       const wr = r.querySelector('.popup-anchor'); if (!wr) return;
       const c = wr.cloneNode(true), p = c.firstElementChild; wr.replaceWith(c);
-      if (p) { p.classList.remove('ds-floating'); ['position', 'left', 'top', 'right', 'zIndex', 'minWidth', 'transformOrigin'].forEach((k) => { p.style[k] = ''; }); }
+      if (p) { p.classList.remove('ds-floating'); ['position', 'left', 'top', 'right', 'zIndex', 'minWidth', 'transformOrigin', 'visibility', 'pointerEvents'].forEach((k) => { p.style[k] = ''; }); }
       K.wake(r, () => make(o));
     };
     return d;
@@ -159,7 +160,7 @@ export function mountMultiSelectPage(host) {
   function which() {
     const nodes = [];
     if (K.has('Checkbox group')) nodes.push(hold(CheckboxGroup({ label: 'Notify me about', options: ['Comments', 'Mentions', 'Due dates'], values: ['Mentions'] })));
-    nodes.push(live({ label: 'Teams', placeholder: 'Type a team', options: TEAMS, values: ['Design', 'Research'] }));
+    nodes.push(live({ label: 'Teams', placeholder: 'Type a team', options: TEAMS, values: ['Design', 'Research'] }, '360px'));
     $('which').style.setProperty('--n', nodes.length);
     put('which', nodes);
     caps('whichCaps', WHICH.filter(([n]) => n !== 'Checkbox group' || K.has('Checkbox group')));
@@ -186,9 +187,11 @@ export function mountMultiSelectPage(host) {
     host.querySelectorAll('.pair').forEach((p) => { const ds = [...p.querySelectorAll('[data-room]')], m = Math.max(0, ...ds.map((d) => parseFloat(d.style.paddingBottom) || 0)); ds.forEach((d) => { d.style.paddingBottom = m + 'px'; }); });
   }
 
+  // a picture of the field in use: its Clear shown (in code it shows only while the field has the focus or the pointer)
+  const withClear = (d) => { setTimeout(() => { const x = d.querySelector('[data-layer="Clear"], [class*="actions-clear"], [class$="-clear"]'); if (x) x.hidden = false; }, 30); return d; };
   function extras() {
     const c = def(), T2 = [];
-    if (hasProp(c, 'Clear')) T2.push(['Clear', 'Removes every pick at once. For long selections.', [live({ label: 'Teams', options: TEAMS, values: ['Design', 'Product', 'Research'], Clear: true })]]);
+    if (hasProp(c, 'Clear')) T2.push(['Clear', 'Removes every pick at once; shows while the field is in use.', [withClear(still({ label: 'Teams', options: TEAMS, values: ['Design', 'Product', 'Research'], Clear: true, State: axis(c, 'State').includes('Active') ? 'Active' : undefined, structure: 'Active' }))]]);
     T2.push(['Help text', 'How many, or what the picks do.', [live({ label: 'Reviewers', placeholder: 'Type a name', options: PEOPLE, values: ['Hana Sato'], message: 'Up to three people.' })]]);
     if (axis(c, 'State').includes('Error')) T2.push(['Error', 'Say what’s missing.', [live({ label: 'Reviewers', placeholder: 'Type a name', options: PEOPLE, State: 'Error', message: 'Pick at least one reviewer.' })]]);
     const f = flt();
@@ -203,14 +206,21 @@ export function mountMultiSelectPage(host) {
 
   function scenes() {
     const hasB = !!K.bset('Text', 'Brand'), small = axis(def(), 'Size').includes('Small') ? 'Small' : undefined;
+    // a projects page: Small filters over the table they narrow
     const row = el('div', 'frow');
     row.append(live({ label: 'Teams', options: TEAMS, values: ['Design'], Size: small }), live({ label: 'Owners', placeholder: 'Anyone', options: PEOPLE, Size: small }));
-    if (hasB) row.insertAdjacentHTML('beforeend', '<div class="acts">' + btn('Apply', { size: small, color: 'Neutral', style: 'Outline' }) + '</div>');
-    put('sDense', K.card({ '✏️ Title': 'Filter projects', Meta: true, '✏️ Meta': '24 projects', Size: 'Small' }, row, { Padding: 'Small' }));
+    const rows = [['Website redesign', 'Design · Ana Lima', 'success', 'On track'], ['Client portal', 'Design · Hana Sato', 'warning', 'At risk'], ['Brand guidelines', 'Design · Chloé Martin', 'success', 'On track'], ['Spring campaign', 'Design · Ben Carter', 'neutral', 'Not started']];
+    const tbl = DataTable({ caption: 'Projects', Size: small || 'Medium', rows: rows.map(([t, d, tone, st]) => ({ t, d, tone, st })), columns: [{ key: 't', label: 'Project', type: 'Text + description', desc: 'd', grow: 2 }, { key: 'st', label: 'Status', type: 'Badge', tone: (r) => r.tone }] });
+    tbl.classList.add('ds-fluid');
+    const add = hasB ? K.btnEl('New project', { size: small }) : null;
+    put('sDense', K.screen({ links: ['Home', 'Projects', 'Team'], current: 'Projects', title: 'Projects', sub: '4 of 24 shown', actions: [add], main: [row, tbl] }));
     $('sPhoneFig').hidden = !flt();
     if (flt()) {
       const head = el('div', 'ed-head'); head.append(el('div', 'text-heading-md-strong', 'Your work'), el('div', 'text-body-md mut', 'So the right projects reach you'));
-      put('sPhone', K.phone(head, live({ labelPlacement: 'inside', label: 'Teams', options: TEAMS, values: ['Design', 'Research'] }), hasB ? K.btnEl('Save', { fill: true }) : null));
+      // settings on a phone: the teams field, then what reaches you as switch rows, Save at the bottom
+      const sw = quiet(List({ items: [['Mentions', 'When someone tags you', true], ['New projects', 'In your teams', true], ['Weekly summary', 'Every Monday', false]].map(([title, subtitle, checked], i, a) => ({ title, subtitle, switch: true, checked, divider: i < a.length - 1 })) }));
+      sw.classList.add('ds-fluid');
+      put('sPhone', K.phone(head, K.stack(live({ labelPlacement: 'inside', label: 'Teams', options: TEAMS, values: ['Design', 'Research'] }), sw), hasB ? K.btnEl('Save', { fill: true }) : null));
     }
   }
 

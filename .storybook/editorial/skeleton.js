@@ -1,13 +1,15 @@
 // The Skeleton's docs page (2026-12-17, on simple.js): the shape of what is coming. When a skeleton, the pieces (text,
 // circle, rectangle, paragraph) and the ready-made shapes (list item, card), loading then arriving (a working Loading
 // region), in context, anatomy and sizes.
-import { Skeleton, Loading, Avatar } from '../../src/components/Feedback.js';
+import { Skeleton, Loading, Avatar, Spinner } from '../../src/components/Feedback.js';
 import { List } from '../../src/components/Display.js';
 import { Button } from '../../src/components/Button.js';
 import { simplePage } from './simple.js';
 
 const has = (h, k) => h.K.has('Skeleton ' + k);
 const rows = (n) => Array.from({ length: n }, () => Skeleton({ kind: 'list item' }));
+const TEAM = [['Ana Silva', 'Design lead'], ['Ben Okafor', 'Engineer'], ['Chen Li', 'Product']];
+const team = (h, n = 3) => h.fluid(List({ label: 'Team', items: TEAM.slice(0, n).map(([title, subtitle]) => ({ title, subtitle, avatar: title.split(' ').map((w) => w[0]).join('') })) }));
 
 export const mountSkeletonPage = simplePage({
   set: 'Skeleton item', importName: 'Skeleton', comp: 'Skeleton',
@@ -17,7 +19,7 @@ export const mountSkeletonPage = simplePage({
   hero: (h) => {
     // the page is there (bar, title, its action); only the board waits, each card drawn as its shape
     const add = h.K.bset('Text', 'Brand') ? Button({ Label: 'New project', Style: 'Solid' }) : null;
-    const scr = (main) => h.K.screen({ current: 'Projects', crumbs: ['Projects', 'Design team'], title: 'Projects', sub: 'Design team', actions: [add], main });
+    const scr = (main) => h.K.screen({ current: 'Projects', crumbs: ['Projects', 'Design team'], title: 'Projects', sub: '12 projects · updated today', actions: [add], main });
     if (!has(h, 'card')) return scr(h.K.card(null, h.fluid(Loading({ label: 'Loading team', content: rows(4) })), { Header: false }));
     const g = h.el('div'); g.style.cssText = 'display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:var(--space-16);width:100%';
     for (let i = 0; i < 3; i++) g.append(h.fluid(Skeleton({ kind: 'card' })));
@@ -26,9 +28,9 @@ export const mountSkeletonPage = simplePage({
   chapters: [
     { id: 'ed-when', title: 'When a skeleton', lead: 'When the layout is known before the data.', blocks: [{ lineup: (h) => [
       [h.fluid(Skeleton({ kind: 'paragraph' })), 'Known layout', 'Lists, cards, an article: draw their shape.'],
-      h.K.has('Spinner brand') && [h.el('span', 'text-body-md mut', 'A spinner'), 'Unknown layout', 'A Spinner, in the place of the result.'],
-      [h.el('span', 'text-body-md mut', 'Nothing'), 'Under a second', 'Show nothing: a flash is worse than a wait.'],
-    ] }] },
+      h.K.has('Spinner brand') && [Spinner({ label: 'Searching', showLabel: true }), 'Unknown layout', 'A Spinner, in the place of the result.'],
+      [team(h, 2), 'Under a second', 'No skeleton at all: the content simply appears.'],
+    ], top: true }] },
     { id: 'ed-pieces', title: 'The pieces', lead: 'Build the shape of what is coming, at its width.', blocks: [
       { lineup: (h) => h.axis('Shape').map((s) => [Skeleton({ Shape: s }), s, { Text: 'One line of text.', Circle: 'An avatar or icon.', Rectangle: 'A photo, a chart, a button.' }[s] || '']) },
       { sub: 'Ready-made', lineup: (h) => [
@@ -37,23 +39,19 @@ export const mountSkeletonPage = simplePage({
         has(h, 'card') && [h.fluid(Skeleton({ kind: 'card' })), 'Card', 'Media, title, lines and a button.'],
       ] },
     ] },
-    { id: 'ed-arrive', title: 'Loading, then arriving', lead: 'One message while it loads; the content replaces the shapes.', blocks: [{ one: (h) => {
-      const people = [['Ana Silva', 'Design lead'], ['Ben Okafor', 'Engineer'], ['Chen Li', 'Product']];
-      let region;
-      const make = () => { region = h.fluid(Loading({ label: 'Loading team', content: rows(3) })); return region; };
-      const wrap = h.el('div', 'lines'); wrap.style.cssText = 'width:100%;max-width:var(--d-span6);gap:var(--space-16)';
-      const slot = h.el('div'); slot.append(make());
-      const done = () => region.done(h.fluid(List({ label: 'Team', items: people.map(([title, subtitle]) => ({ title, subtitle, avatar: title.split(' ').map((w) => w[0]).join('') })) })));
-      const btn = Button({ Label: 'Load again', Color: 'Neutral', Style: 'Outline', Size: 'Small', onClick: () => { slot.replaceChildren(make()); clearTimeout(wrap._t); wrap._t = setTimeout(done, 1600); } });
-      const br = h.el('div'); br.append(btn); wrap.append(slot, br); wrap._t = setTimeout(done, 1600);
-      return wrap;
-    }, title: 'A team list', caption: 'aria-busy while loading, one “Loading team” for screen readers, then the list.' }] },
+    { id: 'ed-arrive', title: 'Loading, then arriving', lead: 'One message while it loads; the content replaces the shapes, in the same place and size.', blocks: [{ top: true, pair: (h) => {
+      const box = (x) => h.K.card({ '✏️ Title': 'Team', Size: 'Small' }, x, { Padding: 'Small' });
+      return [[box(h.fluid(Loading({ label: 'Loading team', content: rows(3) }))), 'Loading', 'aria-busy, and one “Loading team” for screen readers.'], [box(team(h)), 'Arrived', 'The list takes the shapes’ place; the card doesn’t move.']];
+    } }] },
     { id: 'ed-screens', title: 'In context', lead: 'Only the part that waits.', blocks: [{ pair: (h) => {
       const grid = h.el('div'); grid.style.cssText = 'display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:var(--space-16)';
       if (has(h, 'card')) grid.append(h.fluid(Skeleton({ kind: 'card' })), h.fluid(Skeleton({ kind: 'card' })));
       const art = h.el('div', 'lines'); art.style.gap = 'var(--space-16)';
-      art.append(h.fluid(Skeleton({ Shape: 'Rectangle', Size: 'Large' })), h.fluid(Skeleton({ kind: 'paragraph' })), h.fluid(Skeleton({ kind: 'paragraph', lines: 2 })));
-      return [[((f) => { f.querySelector('.scr-page').setAttribute('data-breakpoint', 'tablet'); return f; })(h.K.screen({ nav: false, title: 'Projects', sub: '2 shown', main: h.fluid(Loading({ label: 'Loading projects', content: [grid] })) })), 'Cards', 'Each card’s shape, in the grid it will fill.'], [h.K.phone(h.phoneHead('Article'), h.fluid(Loading({ label: 'Loading article', content: [art] }))), 'Mobile', 'An article: its photo and paragraphs.']];
+      art.append(h.fluid(Skeleton({ Shape: 'Rectangle', Size: 'Large' })), h.fluid(Skeleton({ kind: 'paragraph' })), h.fluid(Skeleton({ kind: 'paragraph' })), h.fluid(Skeleton({ kind: 'paragraph', lines: 2 })), h.fluid(Skeleton({ Shape: 'Rectangle', Size: 'Large' })), h.fluid(Skeleton({ kind: 'paragraph' })));
+      // an inbox: the page and its folders are there, only the messages wait
+      const folders = h.K.card({ '✏️ Title': 'Folders', Size: 'Small' }, h.fluid(List({ Size: 'Small', label: 'Folders', items: [{ title: 'Inbox', value: '12' }, { title: 'Sent' }, { title: 'Archive' }] })), { Padding: 'Small' });
+      void grid;
+      return [[h.K.screen({ links: ['Home', 'Inbox', 'Projects', 'Team'], current: 'Inbox', title: 'Inbox', sub: '12 unread', main: h.K.card(null, h.fluid(Loading({ label: 'Loading messages', content: rows(6) })), { Header: false, Padding: 'Small' }), side: folders }), 'A list', 'Only the messages wait; the page around them is ready.'], [h.K.phone(h.phoneHead('Article'), h.fluid(Loading({ label: 'Loading article', content: [art] }))), 'Mobile', 'An article: its photo and paragraphs.']];
     } }] },
   ],
   anatomy: { make: () => Skeleton({ kind: 'list item' }), width: 0.35, scale: 2, parts: (r, h) => [

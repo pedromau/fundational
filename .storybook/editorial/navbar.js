@@ -32,7 +32,8 @@ const A11Y = [
   ['Skip link', 'Put "Skip to content" before the bar, so keyboard users pass it on every page.'],
 ];
 const KIN = [['Sidebar', 'Many sections.'], ['Breadcrumbs', 'Where a page sits.'], ['Tabs', 'Views of one page.']];
-const LINKS = [{ label: 'Product', current: true }, { label: 'Solutions' }, { label: 'Pricing' }, { label: 'Resources' }];
+// a website's sections; its home page is none of them, so none is current (2026-12-30)
+const LINKS = [{ label: 'Product' }, { label: 'Solutions' }, { label: 'Pricing' }, { label: 'Resources' }];
 const MENUS = {
   Product: { columns: [
       { title: 'Features', items: [{ label: 'Projects', description: 'Plan work and track it', icon: 'Folder' }, { label: 'Reports', description: 'See how work is going', icon: 'ChartColumn' }, { label: 'Automations', description: 'Let the busywork run itself', icon: 'Zap', badge: 'New' }] },
@@ -105,16 +106,17 @@ export function mountNavbarPage(host) {
   const fig = (node, name, why, cls) => { const f = el('figure'), s = el('div', 'stage' + (cls ? ' ' + cls : '')); s.appendChild(node); f.append(s); f.insertAdjacentHTML('beforeend', '<figcaption class="cap"><span class="text-heading-xs-strong">' + name + '</span><p class="text-body-md">' + why + '</p></figcaption>'); return f; };
   const has = (k, v) => axis(k).includes(v);
   const ACTION = { label: 'Start a trial' };
-  const bar = (o = {}) => NavigationBar(Object.assign({ Breakpoint: 'Desktop', hideOnScroll: false, links: LINKS, action: ACTION }, o));
+  const bar = (o = {}) => NavigationBar(Object.assign({ Breakpoint: 'Desktop', hideOnScroll: false, links: LINKS, action: ACTION, 'Logged in': 'False' }, o));
   // a page under the bar: a band on the brand's strong fill (pinned to light, as strong bands are) and three cards,
   // so the bar reads as a site's and Floating has something to sit over
   const lines = (x, y) => { const d = el('div', 'lines'); d.innerHTML = '<span class="text-heading-sm-strong">' + x + '</span><span class="text-body-md mut">' + y + '</span>'; return d; };
   const pageBody = (bp) => {
     const b = el('div', 'nbpage'); b.setAttribute('data-breakpoint', bp.toLowerCase());
     const band = el('div', 'nbhero'); band.dataset.pin = '';
-    band.innerHTML = '<span class="text-heading-' + (bp === 'Mobile' ? 'md' : 'lg') + '-strong">Work better together</span><span class="text-body-lg">Everything your team needs, in one place.</span>';
+    band.innerHTML = '<span class="text-heading-' + (bp === 'Mobile' ? 'md' : 'lg') + '-strong">Work better together</span><span class="text-body-lg">Plans, files and progress in one place, for teams of any size.</span>';
+    const cta = el('div', 'acts'); cta.append(K.btnEl('See how it works', { color: K.bset('Text', 'Inverse') ? 'Inverse' : 'Neutral' })); band.append(cta);
     const cards = el('div', 'nbcards');
-    [['Guides', '24 articles', 'From setup to reports'], ['Webinars', 'Thursday', 'Live, with questions'], ['Help centre', 'Any time', 'Answers in minutes']].slice(0, bp === 'Mobile' ? 2 : 3).forEach(([c, f, d]) => cards.append(K.card({ '✏️ Title': c, Size: 'Small' }, lines(f, d))));
+    [['Plan', 'Every project on one board', 'Owners, dates and status at a glance.'], ['Share', 'Files where the work is', 'Comments beside every version.'], ['Report', 'Progress without a meeting', 'A summary in every inbox on Monday.']].slice(0, bp === 'Mobile' ? 2 : 3).forEach(([c, f, d]) => cards.append(K.card({ '✏️ Title': c, Size: 'Small' }, lines(f, d))));
     b.append(band, cards);
     return b;
   };
@@ -144,7 +146,7 @@ export function mountNavbarPage(host) {
 
   function bps() {
     const t = has('Breakpoint', 'Tablet') ? site(bar({ Breakpoint: 'Tablet', links: [...LINKS, { label: 'Company' }] }), 'Tablet') : null;
-    const phone = () => { const f = K.phone(bar({ Breakpoint: 'Mobile' }), pageBody('Mobile')); f.classList.add('flush'); return f; };
+    const phone = () => { const f = K.phone(bar({ Breakpoint: 'Mobile' }), pageBody('Mobile'), { tabs: false }); f.classList.add('flush'); return f; };
     const two = el('div', 'pair gap'); two.append(fig(phone(), 'Mobile', BP.Mobile), fig(phone(), 'Mobile, the menu open', 'The links, then the bar’s action.'));
     put('bps', [t && fig(t, 'Tablet', BP.Tablet, 'nbstage'), two].filter(Boolean));
   }

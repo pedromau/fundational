@@ -52,7 +52,7 @@ function listRow(it, Size, id) {
     '✏️ Title': it.title || '', Subtitle: !!it.subtitle, '✏️ Subtitle': it.subtitle || '',
     Value: it.value != null, '✏️ Value': it.value != null ? String(it.value) : '',
     Badge: !!it.badge, Counter: it.counter != null, Switch: !!it.switch,
-    Chevron: it.chevron != null ? !!it.chevron : acts && !it.switch, Menu: false, Checkbox: false, Radio: false,
+    Chevron: it.chevron != null ? !!it.chevron : acts && !it.switch, Menu: false, Checkbox: false, Radio: false, Divider: !!it.divider,
   }, {
     tag,
     nested: {
@@ -263,6 +263,10 @@ export function Calendar({ View = 'Day', value = null, range = null, month, toda
       Month: { Label: ONE_TITLE ? `${monthName(view)} ${view.getFullYear()}` : monthName(view) }, ...(ONE_TITLE ? {} : { Year: { Label: String(view.getFullYear()) } }), Today: { Label: 'Today' }, OK: { Label: 'Done' },
     } });
     head(cal, 'Previous month', 'Next month', () => { view = new Date(view.getFullYear(), view.getMonth() - 1, 1); focusDay = new Date(view); draw(); }, () => { view = new Date(view.getFullYear(), view.getMonth() + 1, 1); focusDay = new Date(view); draw(); });
+    // an arrow to a month with no day allowed (before min, after max) is disabled, as the days are
+    const lockArrow = (n, off) => { const b = part(cal, n); if (b && off) { b.setAttribute('aria-disabled', 'true'); b.tabIndex = -1; b.style.pointerEvents = 'none'; } };
+    lockArrow('calendars-header-prev', min && new Date(view.getFullYear(), view.getMonth(), 0) < dayOnly(min));
+    lockArrow('calendars-header-next', max && new Date(view.getFullYear(), view.getMonth() + 1, 1) > dayOnly(max));
     cal.querySelectorAll('[class*="calendar__calendars-weekdays-wd"]').forEach((w, i) => { w.textContent = new Date(2023, 0, 1 + i).toLocaleDateString(locale, { weekday: 'narrow' }); w.setAttribute('aria-hidden', 'true'); });
     // the month and year in the title open their views
     const mb = part(cal, 'calendars-header-title-month'), yb = part(cal, 'calendars-header-title-year');

@@ -127,7 +127,35 @@ export function mountModalPage(host) {
     put('hero', scr);
   }
 
-  function when() { caps('when', WHEN.filter(([n]) => n === 'Modal' || n === 'A page' || K.has(n))); }
+  // a small picture of each option: a page, and where the task sits on it
+  function mini(kind) {
+    const box = el('div'); box.setAttribute('aria-hidden', 'true');
+    box.style.cssText = 'position:relative;aspect-ratio:16/10;border-radius:var(--brand-radius-card);overflow:hidden;background:var(--surface-page);box-shadow:inset 0 0 0 var(--size-border-thin) var(--border-neutral-subtle)';
+    const r = (css) => { const d = el('div'); d.style.cssText = 'position:absolute;' + css; box.append(d); return d; };
+    const line = 'background:var(--background-neutral-moderate);border-radius:var(--radius-full);height:6px';
+    if (kind !== 'Bottom sheet') { r('left:8%;top:10%;width:30%;' + line); r('left:8%;top:22%;width:84%;height:30%;border-radius:var(--radius-sm);background:var(--background-neutral-subtle)'); r('left:8%;top:60%;width:40%;height:28%;border-radius:var(--radius-sm);background:var(--background-neutral-subtle)'); r('left:52%;top:60%;width:40%;height:28%;border-radius:var(--radius-sm);background:var(--background-neutral-subtle)'); }
+    if (kind === 'A page') { box.firstElementChild.style.width = '44%'; r('left:8%;top:22%;width:84%;height:66%;border-radius:var(--radius-sm);background:var(--surface-page);box-shadow:inset 0 0 0 var(--size-border-thin) var(--border-neutral-subtle)'); r('left:14%;top:32%;width:50%;' + line); r('left:14%;top:44%;width:72%;' + line); r('left:14%;top:56%;width:60%;' + line); r('right:14%;bottom:18%;width:22%;height:12%;border-radius:var(--radius-full);background:var(--background-brand-default)'); return box; }
+    if (kind === 'Bottom sheet') { box.style.background = 'var(--surface-canvas)'; const ph = r('left:37%;top:7%;width:26%;bottom:7%;border-radius:10px;background:var(--surface-page);box-shadow:inset 0 0 0 var(--size-border-thin) var(--border-neutral-default);overflow:hidden'); const add = (css) => { const d = el('div'); d.style.cssText = 'position:absolute;' + css; ph.append(d); return d; }; add('left:12%;top:10%;width:50%;' + line); add('left:12%;top:22%;width:76%;height:22%;border-radius:4px;background:var(--background-neutral-subtle)'); add('inset:0;background:var(--surface-overlay-scrim)'); add('left:0;right:0;bottom:0;height:50%;background:var(--surface-floating);border-radius:8px 8px 0 0'); add('left:40%;bottom:44%;width:20%;height:3px;border-radius:2px;background:var(--background-neutral-moderate)'); add('left:12%;right:12%;bottom:10%;height:14%;border-radius:var(--radius-full);background:var(--background-brand-default)'); return box; }
+    r('inset:0;background:var(--surface-overlay-scrim)');
+    if (kind === 'Drawer') { r('right:0;top:0;bottom:0;width:38%;background:var(--surface-floating)'); r('right:6%;top:12%;width:24%;' + line); r('right:6%;bottom:10%;width:14%;height:12%;border-radius:var(--radius-full);background:var(--background-brand-default)'); }
+    else { r('left:30%;top:24%;width:40%;height:52%;border-radius:var(--radius-sm);background:var(--surface-floating)'); r('left:35%;top:33%;width:22%;' + line); r('right:35%;bottom:32%;width:12%;height:10%;border-radius:var(--radius-full);background:var(--background-brand-default)'); }
+    return box;
+  }
+  function when() {
+    const list = WHEN.filter(([n]) => n === 'Modal' || n === 'A page' || K.has(n));
+    $('when').style.setProperty('--n', list.length);
+    put('when', list.map(([n, why]) => { const f = el('figure'); f.style.margin = '0'; f.append(mini(n)); f.insertAdjacentHTML('beforeend', '<figcaption class="cap"><span class="text-heading-xs-strong">' + n + '</span><p class="text-body-md">' + why + '</p></figcaption>'); return f; }));
+  }
+  // a dimmed page behind a dialog drawn on its own stage: project cards under the scrim, as the page it opened from
+  function dim(stage) {
+    stage.style.position = 'relative'; stage.style.overflow = 'hidden'; stage.style.background = 'var(--surface-canvas)';
+    const page = el('div'); page.setAttribute('aria-hidden', 'true'); page.inert = true;
+    page.style.cssText = 'position:absolute;inset:0;padding:var(--space-32);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-16);align-content:start;pointer-events:none';
+    for (let i = 0; i < 9; i++) { const c = el('div'); c.style.cssText = 'height:120px;border-radius:var(--brand-radius-card);background:var(--surface-resting);box-shadow:inset 0 0 0 var(--size-border-thin) var(--border-neutral-subtle)'; page.append(c); }
+    const sc = el('div'); sc.setAttribute('aria-hidden', 'true'); sc.style.cssText = 'position:absolute;inset:0;background:var(--surface-overlay-scrim);pointer-events:none';
+    stage.prepend(page, sc);
+    [...stage.children].forEach((c) => { if (c !== page && c !== sc) { c.style.position = 'relative'; c.style.zIndex = '1'; } });
+  }
 
   function types() {
     const T0 = axis(def(), 'Type');
@@ -135,8 +163,8 @@ export function mountModalPage(host) {
       const f = el('figure'), s = el('div', 'stage mdscrim');
       const d = t === 'Destructive'
         ? shown('Modal', props0({ t: 'Delete “Summer campaign”?', d: 'Its 24 files and comments are removed for everyone.', p: { Type: t, Size: axis(def(), 'Size').includes('Small') ? 'Small' : undefined, Icon: true } }), { action: 'Delete project' })
-        : shown('Modal', props0({ t: 'Leave without saving?', d: 'Your changes to this page are lost.', p: { Type: t, Size: axis(def(), 'Size').includes('Small') ? 'Small' : undefined } }), { action: 'Leave', cancel: 'Stay' });
-      s.append(d); f.append(s);
+        : shown('Modal', props0({ t: 'Leave without saving?', d: 'Your changes to this page are lost.', p: { Type: t, Size: axis(def(), 'Size').includes('Small') ? 'Small' : undefined } }), { action: 'Keep editing', cancel: 'Leave' });
+      s.append(d); dim(s); f.append(s);
       f.insertAdjacentHTML('beforeend', '<figcaption class="cap"><span class="text-heading-xs-strong">' + TYPES[t][0] + '</span><p class="text-body-md">' + TYPES[t][1] + '</p></figcaption>');
       return f;
     }));
@@ -145,6 +173,7 @@ export function mountModalPage(host) {
   function actions() {
     const note = 'Note' in def().properties.booleans;
     put('actStage', shown('Modal', props0({ t: 'Invite to project', d: 'They get an email with a link.', p: note ? { Note: true, '✏️ Note': 'The link works for 7 days.' } : {} }), { content: quiet(TextInput({ label: 'Email', type: 'email', placeholder: 'name@example.com' })), action: 'Send invite' }));
+    dim($('actStage'));
     caps('actCaps', ACTIONS.filter((a, i) => i < 2 || note));
   }
 
@@ -152,6 +181,7 @@ export function mountModalPage(host) {
     const has = K.has('Modal brand');
     $('brand').closest('.chapter').hidden = !has;
     if (has) put('brand', shown('Modal brand', props0({ t: 'Welcome', d: 'Three steps and your workspace is ready.' }), { content: steps(), action: 'Get started', cancel: 'Later' }));
+    if (has) dim($('brand'));
   }
 
   function tryIt() {
@@ -173,7 +203,7 @@ export function mountModalPage(host) {
     const stage = $('anat');
     stage.innerHTML = '<div class="big"></div><svg class="ink"></svg>';
     const note = 'Note' in def().properties.booleans;
-    const r = still('Modal', props0({ t: 'Invite to project', d: 'They get an email with a link.', p: note ? { Note: true, '✏️ Note': 'The link works for 7 days.' } : {} }), { content: para('Content goes here: fields, text, a list.'), action: 'Send invite' });
+    const r = still('Modal', props0({ t: 'Invite to project', d: 'They get an email with a link.', p: note ? { Note: true, '✏️ Note': 'The link works for 7 days.' } : {} }), { content: quiet(TextInput({ label: 'Email', type: 'email', placeholder: 'name@example.com' })), action: 'Send invite' });
     const big = stage.querySelector('.big'); big.appendChild(r); r.style.position = 'relative';
     const dlg = P(r, 'dialog') || r, W = dlg.getBoundingClientRect().width;
     big.style.width = W + 'px'; big.style.height = dlg.getBoundingClientRect().height + 'px';

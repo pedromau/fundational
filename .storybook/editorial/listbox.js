@@ -2,6 +2,8 @@
 // shown on its own. Options or actions, what a row can show, groups, search and its states, long lists, option states.
 import { Listbox } from '../../src/components/Display.js';
 import { render } from '../../src/render.js';
+import { Select } from '../../src/components/Select.js';
+import { quiet } from './kit.js';
 import { simplePage } from './simple.js';
 
 const PEOPLE = [{ label: 'Ana Silva', description: 'ana@example.com', value: 'ana', avatar: 'AS' }, { label: 'Ben Okafor', description: 'ben@example.com', value: 'ben', avatar: 'BO' }, { label: 'Chloé Martin', description: 'chloe@example.com', value: 'chloe', avatar: 'CM' }, { label: 'Diego Ruiz', description: 'Invited', value: 'diego', avatar: 'DR', disabled: true }];
@@ -9,7 +11,7 @@ const ROLES = [{ label: 'Owner', description: 'Billing and every setting', value
 const ACTIONS = (h) => [
   { section: 'This file' },
   { label: 'Copy link', icon: h.ic('Copy'), shortcut: '⌘C' },
-  { label: 'Download', icon: h.ic('Download'), shortcut: '⌘S' },
+  { label: 'Download', icon: h.ic('Download'), shortcut: '⇧⌘D' },
   { label: 'Rename', icon: h.ic('Pencil') },
   { divider: true },
   { label: 'Move to a folder', icon: h.ic('FolderOpen') },
@@ -24,6 +26,18 @@ const lb = (o, w = '280px') => box(Listbox({ label: 'Options', ...o }), w);
 // both are pictures until reached (2026-12-28): then the live list (a search row that narrows the time zones), or the
 // option at rest, which hovers and presses and is ticked or unticked by a click
 const fluid = (n) => { n.classList.add('ds-fluid'); return n; };
+// the list where it lives: under the field that opens it, 4 px below, as wide as the field (a still of the open moment)
+const under = (field, list, w = '320px') => { const d = document.createElement('div'); d.style.cssText = 'display:grid;gap:var(--space-4);width:' + w + ';max-width:100%;justify-self:center;align-self:start'; list.classList.add('ds-fluid'); d.append(quiet(field), list); return d; };
+const field = (label, options, value) => Select({ label, options: options.map((o) => ({ label: o.label, value: o.value })), value, State: 'Active' });
+// a file row with its ⋯ button, the actions menu opened under the button's end
+const rowMenu = (h, name, meta, items) => {
+  const d = document.createElement('div'); d.style.cssText = 'display:grid;gap:var(--space-4);width:400px;max-width:100%;justify-self:center;align-self:start';
+  const row = document.createElement('div'); row.style.cssText = 'display:flex;align-items:center;gap:var(--space-12);padding:var(--space-8) var(--space-12);border:var(--size-border-thin) solid var(--border-neutral-subtle);border-radius:var(--radius-card);background:var(--surface-resting)';
+  const t = document.createElement('div'); t.style.flex = '1'; t.innerHTML = '<div class="text-body-md-strong">' + name + '</div><div class="text-body-sm mut">' + meta + '</div>';
+  row.append(t, quiet(h.K.iconBtnEl('Ellipsis', 'More actions')));
+  const m = fluid(Listbox({ label: 'File actions', kind: 'menu', items })); const mb = document.createElement('div'); mb.style.cssText = 'width:260px;justify-self:end'; mb.append(m);
+  d.append(row, mb); return d;
+};
 // answers from a server: each search shows the export's Loading row (its spinner and words) for a moment, then the results
 const slowAnswers = (l, input, words) => {
   const pic = render('Listbox', { Search: true, Loading: true, '✏️ Loading': words || 'Searching…', ...Object.fromEntries([...Array(10)].map((_, i) => [`Item ${i + 1}`, false])) });
@@ -33,7 +47,7 @@ const slowAnswers = (l, input, words) => {
   input.addEventListener('input', wait); wait();
 };
 // a picture of a search moment wakes into the live list with that search typed (query), so it shows the same moment
-const still = (h, props, query) => { const r = render('Listbox', { Search: true, ...Object.fromEntries([...Array(10)].map((_, i) => [`Item ${i + 1}`, false])), ...props }); return box(h.K.wake(r, () => { const l = fluid(Listbox({ label: 'Time zone', search: true, items: ZONES.slice(0, 5) })); const i = l.querySelector('input'); if (i && query) { i.value = query; i.dispatchEvent(new Event('input')); } if (i && props.Loading) slowAnswers(l, i, props['✏️ Loading']); return l; }), '280px'); };
+const still = (h, props, query) => { const r = render('Listbox', { Search: true, ...Object.fromEntries([...Array(10)].map((_, i) => [`Item ${i + 1}`, false])), ...props }, query ? { nested: { Search: { Filled: 'True', '✏️ Value': query } } } : undefined); return box(h.K.wake(r, () => { const l = fluid(Listbox({ label: 'Time zone', search: true, items: ZONES.slice(0, 5) })); const i = l.querySelector('input'); if (i && query) { i.value = query; i.dispatchEvent(new Event('input')); } if (i && props.Loading) slowAnswers(l, i, props['✏️ Loading']); return l; }), '280px'); };
 const optLive = (props) => {
   const p = { Size: 'Medium', Tone: 'Default', Selected: 'False', State: 'Enabled', Check: true, '✏️ Label': 'Editor', ...props };
   const r = fluid(render('_parts / Listbox option', p));
@@ -43,31 +57,37 @@ const optLive = (props) => {
   r.addEventListener('click', flip); r.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } });
   return r;
 };
-const opt = (h, props) => { const r = render('_parts / Listbox option', { Size: 'Medium', Tone: 'Default', Selected: 'False', State: 'Enabled', Check: true, '✏️ Label': 'Editor', ...props }); if (props.State && props.State !== 'Enabled') r.setAttribute('data-state', props.State.toLowerCase()); return box(h.K.wake(r, () => optLive(h.K.rest(props))), '240px'); };
+const opt = (h, props) => { const r = render('_parts / Listbox option', { Size: 'Medium', Tone: 'Default', Selected: 'False', State: 'Enabled', Check: true, '✏️ Label': 'Editor', ...props }); if (props.State && props.State !== 'Enabled') r.setAttribute('data-state', props.State.toLowerCase()); const b = box(h.K.wake(r, () => optLive(h.K.rest(props))), '240px');
+  // each state in a slice of the panel it lives in
+  b.style.cssText += ';background:var(--surface-floating);padding:var(--space-4);border-radius:var(--radius-popover);box-shadow:var(--effect-elevation-floating)'; return b; };
 
 export const mountListboxPage = simplePage({
   set: 'Listbox', importName: 'Listbox', comp: 'Listbox',
   heroCap: ['Who to share with', 'The panel a field opens: each person with their email, the chosen one ticked.'],
-  hero: () => lb({ label: 'Share with', items: PEOPLE, value: 'chloe' }, '320px'),
+  hero: (h) => {
+    // sharing a file: the people field open, its list under it, the chosen person ticked
+    const card = h.K.card({ '✏️ Title': 'Share “Brand guide”', Size: 'Small' }, under(field('Share with', PEOPLE, 'chloe'), Listbox({ label: 'Share with', items: PEOPLE, value: 'chloe' }), '100%'));
+    card.style.cssText += ';width:440px;max-width:100%;justify-self:center'; return card;
+  },
   chapters: [
-    { id: 'ed-when', title: 'Options or actions', lead: 'Rarely on its own: it’s the panel under a Select, a Combobox or a Menu button. Options keep a choice; actions do something and close.', blocks: [{ pair: (h) => [
-      [lb({ label: 'Role', items: ROLES, value: 'editor' }), 'Options', 'One is chosen and ticked; the field shows it.'],
-      [lb({ label: 'File actions', kind: 'menu', items: ACTIONS(h) }), 'Actions', 'Grouped, with their shortcuts; the one that destroys last, in red.'],
+    { id: 'ed-when', title: 'Options or actions', lead: 'Rarely on its own: it’s the panel under a Select, a Combobox or a Menu button. Options keep a choice; actions do something and close.', blocks: [{ top: true, pair: (h) => [
+      [under(field('Role', ROLES, 'editor'), Listbox({ label: 'Role', items: ROLES, value: 'editor' })), 'Options', 'One is chosen and ticked; the field shows it.'],
+      [rowMenu(h, 'Brand guide.pdf', '2.4 MB · edited today', ACTIONS(h)), 'Actions', 'Grouped, with their shortcuts; the one that destroys last, in red.'],
     ] }] },
     { id: 'ed-rows', title: 'What a row shows', lead: 'The label first. Add only what helps someone pick: who it is, what it does, how to reach it faster.', blocks: [{ lineup: (h) => [
-      [lb({ items: [{ label: 'Lisbon', value: 'l' }, { label: 'London', value: 'n' }] }, '240px'), 'Label', 'Most lists need nothing more.'],
-      [lb({ kind: 'menu', items: [{ label: 'Download', icon: h.ic('Download') }, { label: 'Rename', icon: h.ic('Pencil') }] }, '240px'), 'Icon', 'For actions, when every row has one.'],
-      [lb({ items: PEOPLE.slice(0, 2) }, '240px'), 'Person', 'Face and email tell two Anas apart.'],
-      [lb({ items: ROLES.slice(1) }, '240px'), 'Description', 'What a choice means, in a line.'],
-      [lb({ kind: 'menu', items: [{ label: 'Copy link', shortcut: '⌘C' }, { label: 'Download', shortcut: '⌘S' }] }, '240px'), 'Shortcut', 'Learned here, used without the menu.'],
-      [lb({ items: [{ label: 'Editor', value: 'e' }, { label: 'Owner', value: 'o', disabled: true }] }, '240px'), 'Unavailable', 'Shown, so the choice is known; skipped by the keys.'],
-    ], cols: 3 }] },
+      [lb({ items: [{ label: 'Lisbon', value: 'l' }, { label: 'London', value: 'n' }, { label: 'Madrid', value: 'm' }, { label: 'Paris', value: 'p' }] }, '240px'), 'Label', 'Most lists need nothing more.'],
+      [lb({ kind: 'menu', items: [{ label: 'Download', icon: h.ic('Download') }, { label: 'Rename', icon: h.ic('Pencil') }, { label: 'Duplicate', icon: h.ic('Copy') }, { label: 'Archive', icon: h.ic('Archive') }] }, '240px'), 'Icon', 'For actions, when every row has one.'],
+      [lb({ items: PEOPLE.slice(0, 3) }, '240px'), 'Person', 'Face and email tell two Anas apart.'],
+      [lb({ items: ROLES }, '240px'), 'Description', 'What a choice means, in a line.'],
+      [lb({ kind: 'menu', items: [{ label: 'Copy link', shortcut: '⌘C' }, { label: 'Download', shortcut: '⇧⌘D' }, { label: 'Rename', shortcut: '⌘R' }, { label: 'Print', shortcut: '⌘P' }] }, '240px'), 'Shortcut', 'Learned here, used without the menu.'],
+      [lb({ items: [{ label: 'Viewer', value: 'v' }, { label: 'Editor', value: 'e' }, { label: 'Owner', value: 'o', disabled: true }] }, '240px'), 'Unavailable', 'Shown, so the choice is known; skipped by the keys.'],
+    ], cols: 3, top: true }] },
     { id: 'ed-search', title: 'Searching', lead: 'Past about a dozen options a search row goes on top. While answers load it says so; when nothing matches it says that too.', blocks: [{ lineup: (h) => [
-      [lb({ label: 'Time zone', search: true, items: ZONES.slice(0, 5), value: 'Lisbon' }), 'Search on top', 'Typing narrows the list as you go.'],
+      [(() => { const b = lb({ label: 'Time zone', search: true, items: ZONES, value: 'Lisbon' }); requestAnimationFrame(() => { const i = b.querySelector('input'); if (i) { i.value = 'L'; i.dispatchEvent(new Event('input')); } }); return b; })(), 'Search on top', 'Typing narrows the list as you go.'],
       [still(h, { Loading: true, '✏️ Loading': 'Searching…' }, 'Ath'), 'Loading', 'Answers from a server: the row stays until they come.'],
       [still(h, { Empty: 'True' }, 'Atlantis'), 'No matches', 'Says so, never an empty box.'],
-    ], cols: 3 }] },
-    { id: 'ed-long', title: 'Long lists', lead: 'It stops at eight and a half rows and scrolls: the half row shows there’s more.', blocks: [{ one: () => lb({ label: 'Time zone', items: ZONES, value: 'Lisbon' }), title: 'Twelve cities', caption: 'Scroll inside the list; the page stays put.' }] },
+    ], cols: 3, top: true }] },
+    { id: 'ed-long', title: 'Long lists', lead: 'It stops at eight and a half rows and scrolls: the half row shows there’s more.', blocks: [{ one: () => under(field('Time zone', ZONES, 'Lisbon'), Listbox({ label: 'Time zone', items: ZONES, value: 'Lisbon' }), '280px'), title: 'Twelve cities', caption: 'Scroll inside the list; the page stays put.' }] },
     { id: 'ed-states', title: 'Option states', lead: 'Hover and the arrow keys move the same highlight; the tick stays on the chosen one.', blocks: [{ lineup: (h) => ['Enabled', 'Hovered', 'Pressed', 'Focused', 'Disabled'].map((s) => [opt(h, { State: s }), s, { Enabled: 'At rest.', Hovered: 'Under the pointer, or reached by the keys.', Pressed: 'While clicked.', Focused: 'The keyboard ring.', Disabled: 'Can’t be picked.' }[s]]).concat([[opt(h, { Selected: 'True' }), 'Selected', 'The chosen option: ticked, tinted.']]), cols: 3 }] },
   ],
   anatomy: { make: (h) => lb({ label: 'File actions', kind: 'menu', items: ACTIONS(h).slice(0, 6) }), scale: 1, parts: (r, h) => {

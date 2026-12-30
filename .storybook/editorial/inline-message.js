@@ -94,7 +94,8 @@ export function mountInlineMessagePage(host) {
   const payForm = () => K.card({ '✏️ Title': 'Payment', Subtitle: true, '✏️ Subtitle': 'Team plan · 96 € a month', Size: 'Small' }, K.stack(
     pic({ intent: M.setOf('danger') ? 'danger' : 'info', ...sample('danger') }),
     quiet(TextInput({ label: 'Card number', value: '4000 0000 0000 0002' })),
-    K.btnEl('Pay 96 €', { fill: true })));
+    (() => { const r = el('div', 'cols2'); r.append(quiet(TextInput({ label: 'Expiry', value: '08 / 27' })), quiet(TextInput({ label: 'Security code', value: '123' }))); return r; })(),
+    K.formEnd(K.btnEl('Pay 96 €'))));
 
   // ---------- the page ----------
   function cover() { K.cover(M.base(), 'Inline message info and ' + (M.intents().length - 1) + ' more sets', "import { InlineMessage } from 'fundational/react';"); }
@@ -106,7 +107,13 @@ export function mountInlineMessagePage(host) {
     put('hero', K.screen({ links: ['Home', 'Projects', 'Billing', 'Team'], current: 'Billing', crumbs: ['Billing', 'Plans', 'Upgrade'], title: 'Upgrade to Team', sub: 'Everyone in the workspace gets the new plan.', main: payForm(), side: K.card({ '✏️ Title': 'Your order', Size: 'Small' }, sum) }));
   }
 
-  function intents() { grid('intents', M.intents().map((i) => tile(pic({ intent: i, ...sample(i) }), M.cap1(i), ({ info: 'Something to know.', success: 'Something worked.', warning: 'Needs attention soon.', danger: 'Failed or blocked. Read out at once.', neutral: 'Plain information.' })[i])), 3); }
+  function intents() {
+    // one list: each intent's message at a reading width, its name and use beside it (five across squeezed every message)
+    const WHY = { info: 'Something to know.', success: 'Something worked.', warning: 'Needs attention soon.', danger: 'Failed or blocked. Read out at once.', neutral: 'Plain information.' };
+    const box = el('div', 'stage paper'); box.style.cssText = 'display:grid;grid-template-columns:minmax(0, 560px) minmax(0, 1fr);gap:var(--space-16) var(--d-gut);align-items:center;padding:var(--d-near) var(--space-32)';
+    M.intents().forEach((i) => { const t = el('div'); t.innerHTML = '<span class="text-heading-xs-strong">' + M.cap1(i) + '</span><p class="text-body-md" style="margin:0">' + WHY[i] + '</p>'; box.append(pic({ intent: i, ...sample(i) }), t); });
+    $('intents').style.setProperty('--c', 1); put('intents', box);
+  }
   function styles() { grid('styles', M.styles().map((s) => tile(pic({ intent: 'info', Style: s, ...sample('info') }), s, STYLE[s] || '')), 3); }
 
   function where() {
@@ -118,7 +125,10 @@ export function mountInlineMessagePage(host) {
     const section = K.card({ '✏️ Title': 'Storage', Size: 'Small' }, K.stack(
       pic({ intent: M.setOf('warning') ? 'warning' : 'info', ...sample('warning'), actions: ['Upgrade'] })));
     $('where').style.setProperty('--n', 3);
-    put('where', [fig(payForm(), 'Above a form', 'What went wrong, after it was sent.'), fig(setting, 'Under a setting', has('Bare') ? 'Bare and Small: what the setting does.' : 'What the setting does.'), fig(section, 'In a section', 'With the action that solves it.')]);
+    const signIn = K.card({ '✏️ Title': 'Sign in', Size: 'Small' }, K.stack(
+      pic({ intent: M.setOf('danger') ? 'danger' : 'info', title: 'Wrong email or password', message: 'Check both, or reset your password.' }),
+      quiet(TextInput({ label: 'Email', value: 'ana@example.com' })), quiet(TextInput({ label: 'Password', type: 'password', value: 'hunter22' })), K.formEnd(K.btnEl('Sign in'))));
+    put('where', [fig(signIn, 'Above a form', 'What went wrong, after it was sent.'), fig(setting, 'Under a setting', has('Bare') ? 'Bare and Small: what the setting does.' : 'What the setting does.'), fig(section, 'In a section', 'With the action that solves it.')]);
   }
 
   // ---------- code ----------

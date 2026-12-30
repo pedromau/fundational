@@ -4,6 +4,7 @@
 import { Rating, RatingField } from '../../src/components/Controls.js';
 import { TextArea } from '../../src/components/Field.js';
 import { DescriptionList } from '../../src/components/Display.js';
+import { putPhoto } from './photos.js';
 import { propsOf } from '../../src/naming.js';
 import { editorialKit, shell, stateTable, esc, chapter, bySize, quiet, kv, PLAYGROUND } from './kit.js';
 
@@ -38,10 +39,10 @@ const PAGE = shell({
       <figure><div class="stage paper lineup fields" data-id="ask"></div><div class="cols" data-id="askCaps"></div></figure>` }) +
     chapter({ no: 4, id: 'ed-carry', title: 'Options', lead: 'Each is a property of the same component, in Figma and in code.', body: `
       <div class="tiles grid2 c2" data-id="extras"></div>` }) +
-    chapter({ no: 5, id: 'ed-screens', title: 'In context', lead: 'Small to compare in a list, the field on its own when asking.', body: `
+    chapter({ no: 5, id: 'ed-screens', title: 'In context', lead: 'Small to compare in a gallery or list, the field on its own when asking.', body: `
       <div class="pair gap">
         <figure><div class="stage" data-id="sDense"></div>
-          <figcaption class="cap"><span class="text-heading-xs-strong">In a list</span><p class="text-body-md">Small, under the name, with the count.</p></figcaption></figure>
+          <figcaption class="cap"><span class="text-heading-xs-strong">In a gallery</span><p class="text-body-md">Small, under the name, with the count.</p></figcaption></figure>
         <figure><div class="stage" data-id="sPhone"></div>
           <figcaption class="cap"><span class="text-heading-xs-strong">Mobile</span><p class="text-body-md">The stars first, words optional, one action.</p></figcaption></figure>
       </div>` }) +
@@ -123,7 +124,7 @@ export function mountRatingPage(host) {
     const stack = el('div'); stack.style.cssText = 'display:flex;flex-direction:column;gap:var(--space-24)';
     stack.append(quiet(RatingField({ label: 'Your rating' })), quiet(note));
     const end = K.formEnd(); if (hasB) end.innerHTML = K.N('Not now', 'Outline') + K.btn('Send');
-    const side = K.card({ '✏️ Title': 'Your conversation', Size: 'Small' }, DescriptionList({ Size: 'Small', items: [{ label: 'Topic', value: 'An invoice' }, { label: 'Helped by', value: 'Marta Reis' }, { label: 'Closed', value: 'Today, 11:20' }] }));
+    const side = K.card({ '✏️ Title': 'Your conversation', Size: 'Small' }, DescriptionList({ Size: 'Small', items: [{ label: 'Topic', value: 'Invoice question' }, { label: 'Helped by', value: 'Marta Reis' }, { label: 'Closed', value: 'Today, 11:20' }] }));
     $('hero').classList.add('whole');
     put('hero', K.screen({ links: ['Home', 'Projects', 'Team', 'Support'], current: 'Support', crumbs: ['Support', 'Conversations'], title: 'How did we do?', sub: 'Your answer goes to the team that helped you.', main: K.card(null, K.stack(stack, end), { Header: false }), side }));
   }
@@ -165,17 +166,20 @@ export function mountRatingPage(host) {
   function scenes() {
     const small = axis(show(), 'Size').includes('Small') ? 'Small' : undefined, hasB = !!K.bset('Text', 'Brand');
     if (show()) {
-      const rows = [['Invoice tracker', 'Finance', 4.5, '(312 reviews)'], ['Sprint board', 'Planning', 4, '(87 reviews)'], ['Client portal', 'Sales', 3.5, '(24 reviews)']].map(([t, d, v, c], i) => {
-        const r = el('div'); r.style.cssText = 'display:flex;flex-direction:column;gap:var(--space-4);padding:var(--space-12) 0' + (i ? ';border-top:var(--size-border-thin) solid var(--border-neutral-divider)' : '');
-        const top = el('div'); top.style.cssText = 'display:flex;justify-content:space-between;gap:var(--space-16)';
-        top.append(el('span', 'text-body-md-strong', t), el('span', 'text-body-sm mut', d));
-        r.append(top, quiet(Rating({ value: v, count: c, Size: small })));
-        return r;
+      // a templates gallery: each tile a picture, its name and kind, its Small score under them
+      const g = el('div'); g.style.cssText = 'display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-16)';
+      [['Invoice tracker', 'Finance', 4.5, '(312)', 'desk'], ['Sprint board', 'Planning', 4, '(87)', 'notes'], ['Client portal', 'Sales', 3.5, '(24)', 'office'], ['Hiring plan', 'People', 4.5, '(140)', 'lounge'], ['Launch checklist', 'Marketing', 4, '(66)', 'studio'], ['Weekly report', 'Operations', 3.5, '(19)', 'towers']].forEach(([t, d, v, c, p]) => {
+        const tile = el('div'); tile.style.cssText = 'display:grid;gap:var(--space-8);padding:var(--space-8);border:var(--size-border-thin) solid var(--border-neutral-subtle);border-radius:var(--brand-radius-card);background:var(--surface-resting)';
+        const pic = el('div'); pic.style.cssText = 'aspect-ratio:16/10;border-radius:var(--radius-sm)'; putPhoto(pic, p, 500);
+        const w = el('div'); w.style.cssText = 'display:grid;gap:var(--space-2);padding:0 var(--space-4) var(--space-4)';
+        w.append(el('span', 'text-body-md-strong', t), el('span', 'text-body-sm mut', d), quiet(Rating({ value: v, count: c, Size: small })));
+        tile.append(pic, w); g.append(tile);
       });
-      put('sDense', K.card({ '✏️ Title': 'Templates', Meta: true, '✏️ Meta': 'Most used', Size: 'Small' }, K.stack(...rows), { Padding: 'Small' }));
+      put('sDense', K.screen({ links: ['Home', 'Projects', 'Templates', 'Team'], current: 'Templates', title: 'Templates', sub: 'Most used this month', main: g }));
     } else $('sDense').closest('figure').hidden = true;
     const head = el('div', 'ed-head'); head.append(el('div', 'text-heading-md-strong', 'Workshop ended'), el('div', 'text-body-md mut', 'Planning for Q1 · 45 min'));
-    put('sPhone', K.phone(head, live({ label: 'How useful was it?' }), hold(TextArea({ label: 'One thing to improve', placeholder: 'Optional' })), hasB ? K.btnEl('Send', { fill: true }) : null));
+    const sum = quiet(DescriptionList({ Size: 'Small', items: [{ label: 'Host', value: 'Marta Reis' }, { label: 'People', value: '12 attended' }, { label: 'Notes', value: 'Shared with everyone' }] }));
+    put('sPhone', K.phone(head, sum, live({ label: 'How useful was it?' }), hold(TextArea({ label: 'One thing to improve', placeholder: 'Optional' })), hasB ? K.btnEl('Send', { fill: true }) : null));
   }
 
   // ---------- how it's built ----------
@@ -238,7 +242,7 @@ export function mountRatingPage(host) {
 
   const nice = (s) => s.charAt(0) + s.slice(1).toLowerCase();
   const STATES = () => [...['Enabled', 'Error', 'Read Only', 'Disabled'].filter(has), ...(star() ? ['Hovered', 'Focused'].filter((s) => axis(star(), 'State').includes(s)) : [])];
-  const stateOpt = (s) => ({ label: 'Rate the session', value: s === 'Hovered' ? 4 : 3, State: /Hovered|Focused/.test(s) ? undefined : s, message: s === 'Error' ? 'Choose from 1 to 5 stars.' : undefined });
+  const stateOpt = (s) => ({ label: 'Rate the session', value: s === 'Hovered' ? 4 : s === 'Error' ? 0 : 3, State: /Hovered|Focused/.test(s) ? undefined : s, message: s === 'Error' ? 'Choose from 1 to 5 stars.' : undefined });
   const stateStill = (s) => still(stateOpt(s), null, /Hovered|Focused/.test(s) ? s : null, s === 'Hovered' ? 4 : 3);
   function states() {
     const order = STATES(), rows = [];

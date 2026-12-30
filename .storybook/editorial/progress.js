@@ -2,7 +2,8 @@
 // progress bar is about: a known amount (not a spinner, not steps), colour by meaning, what it says (label, info,
 // percentage), progress that moves, in context, anatomy with the fill measured against its rail. Every bar is the
 // package's own ProgressBar.
-import { List } from '../../src/components/Display.js';
+import { List, Stepper, StepperCompact } from '../../src/components/Display.js';
+import { DataTable } from '../../src/components/Table.js';
 import { ProgressBar, Spinner } from '../../src/components/Feedback.js';
 import { Button } from '../../src/components/Button.js';
 import { codeValue } from '../../src/naming.js';
@@ -123,8 +124,8 @@ export function mountProgressPage(host) {
   function when() {
     const nodes = [fluid(PB({ label: 'Uploading', value: 40, info: '3 minutes left' }))], list = [WHEN[0]];
     if (K.has('Spinner brand')) { nodes.push(quiet(Spinner({ label: 'Loading files', showLabel: true }))); list.push(WHEN[1]); }
-    if (K.has('Stepper') || K.COMPS.some((c) => /^Stepper/.test(c.name))) { const s = el('span', 'text-body-md mut', 'Account · Team · Billing'); nodes.push(s); list.push(WHEN[2]); }
-    $('when').style.setProperty('--n', nodes.length);
+    if (K.has('Stepper') || K.has('Stepper compact')) { const st = K.has('Stepper compact') ? StepperCompact({ steps: ['Account', 'Team', 'Billing'], current: 2 }) : Stepper({ steps: ['Account', 'Team', 'Billing'], current: 2, Size: 'Small' }); nodes.push(fluid(quiet(st))); list.push(WHEN[2]); }
+    $('when').style.setProperty('--n', nodes.length); $('when').style.alignItems = 'center';
     put('when', nodes);
     caps('whenCaps', list);
   }
@@ -137,7 +138,7 @@ export function mountProgressPage(host) {
   }
 
   function says() {
-    $('says').style.setProperty('--n', 3);
+    $('says').style.setProperty('--n', 3); $('says').style.alignItems = 'start';
     put('says', [fluid(PB({ label: 'Uploading', info: '', percentage: false })), fluid(PB({ label: 'Uploading', info: '2 minutes left', percentage: false })), fluid(PB({ label: 'Uploading', info: '2 minutes left' }))]);
     caps('saysCaps', SAYS);
   }
@@ -150,10 +151,12 @@ export function mountProgressPage(host) {
       clearInterval(timer); let v = 0; msg.textContent = ''; bar.setValue(0, '20 seconds left');
       timer = setInterval(() => { v += 5; bar.setValue(v, v >= 100 ? 'Done' : Math.round((100 - v) / 5) + ' seconds left'); if (v >= 100) { clearInterval(timer); msg.textContent = 'Upload complete.'; } }, 250);
     } });
-    const col = el('div', 'lines'); col.style.width = '100%'; col.style.maxWidth = 'var(--d-span6)'; col.style.gap = 'var(--space-16)';
+    const col = el('div', 'lines'); col.style.gap = 'var(--space-16)';
     const row = el('div'); row.style.cssText = 'display:flex;gap:var(--space-16);align-items:center'; row.append(start, msg);
     col.append(bar, row);
-    put('live', col);
+    // the upload in its own card, as it sits in an app: the file's bar, the action under it
+    const card = K.card({ '✏️ Title': 'Attach a report', Size: 'Small' }, col); card.style.width = '100%'; card.style.maxWidth = 'var(--d-span6)';
+    put('live', card);
   }
 
   function scenes() {
@@ -161,10 +164,15 @@ export function mountProgressPage(host) {
     const box = el('div', 'lines'); box.style.gap = 'var(--space-20)'; box.style.paddingTop = 'var(--space-12)';
     box.append(fluid(PB({ label: 'Projects', value: 40, info: '4 of 10', percentage: false, Size: 'Small' })), fluid(PB({ label: 'Seats', value: 90, info: '9 of 10', percentage: false, Size: 'Small', Color: has('Warning') })), fluid(PB({ label: 'Storage', value: 100, info: '10 of 10 GB: full', percentage: false, Size: 'Small', Color: has('Danger') })));
     const card = K.card({ '✏️ Title': 'This month' }, box, { Padding: 'Medium' });
-    put('sPlan', ((f) => { f.querySelector('.scr-page').setAttribute('data-breakpoint', 'tablet'); return f; })(K.screen({ nav: false, crumbs: ['Settings', 'Billing'], title: 'Billing', sub: 'Team plan', main: card })));
-    const head = el('div', 'lines');
-    head.innerHTML = '<span class="text-heading-md-strong">Offline files</span><span class="text-body-md mut">3 folders</span>';
-    put('sPhone', K.phone(head, fluid(PB({ label: 'Design assets', value: 30, info: '4 minutes left' }))));
+    // the bills under the limits, so the page reads as Billing, not as a lone card
+    const bills = DataTable({ caption: 'Invoices', Size: 'Small', rows: [{ m: 'December 2026', a: '€240.00', st: 'Paid', tone: 'success' }, { m: 'November 2026', a: '€240.00', st: 'Paid', tone: 'success' }, { m: 'October 2026', a: '€216.00', st: 'Paid', tone: 'success' }],
+      columns: [{ key: 'm', label: 'Month', grow: 2 }, { key: 'a', label: 'Amount', type: 'Number' }, { key: 'st', label: 'Status', type: 'Badge', tone: (r) => r.tone }] });
+    bills.classList.add('ds-fluid');
+    put('sPlan', ((f) => { f.querySelector('.scr-page').setAttribute('data-breakpoint', 'tablet'); return f; })(K.screen({ nav: false, crumbs: ['Settings', 'Billing'], title: 'Billing', sub: 'Team plan', main: [card, K.card({ '✏️ Title': 'Invoices', Size: 'Small' }, bills)] })));
+    // offline files: one folder downloading with its time left, the others saved
+    const head = el('div', 'ed-head'); head.append(el('div', 'text-heading-md-strong', 'Offline files'), el('div', 'text-body-md mut', '5 folders · 3.2 GB'));
+    const done = quiet(List({ items: [['Brand refresh', '412 files'], ['Client portal', '96 files'], ['Product shoot', '1,204 files'], ['Contracts', '38 files']].map(([title, subtitle], i, a) => ({ title, subtitle, icon: K.hasIcon('Folder') ? 'Folder' : undefined, value: 'Saved', divider: i < a.length - 1 })) }));
+    put('sPhone', K.phone(head, fluid(PB({ label: 'Design assets', value: 30, info: '4 minutes left' })), done));
   }
 
   // ---------- how it's built: measured on what is drawn ----------
@@ -215,7 +223,7 @@ export function mountProgressPage(host) {
     $('sizesTitle').textContent = S.length < 2 ? 'Size' : 'Sizes';
     $('sizes').style.setProperty('--n', Math.max(S.length, 2));
     $('sizes').replaceChildren(...S.map((s) => {
-      const d = el('div'); d.dataset.sizeCol = s;
+      const d = el('div'); d.dataset.sizeCol = s; d.style.minWidth = '0'; d.style.overflow = 'hidden';
       d.innerHTML = '<div class="num"><b class="text-heading-sm-strong" data-h></b><span class="text-body-md">px bar</span></div><div data-f></div><div class="spec"><span class="text-body-md-strong" style="color:var(--d-text)">' + s + '</span><span class="text-body-md">' + (SIZE_USE[s] || '') + '</span></div>';
       d.querySelector('[data-f]').appendChild(fluid(PB({ label: '', info: '', percentage: false, value: 60, Size: s })));
       return d;

@@ -129,7 +129,10 @@ function setVariantAttrs(el, c, vals) {
   for (const [axis, v] of Object.entries(c.properties.variants)) {
     const value = vals[axis];
     if (axis !== 'State') { el.setAttribute(v.attribute, attr(value)); continue; }
-    if (LIVE_STATES.includes(value) || value === v.default || value === 'Enabled' || value === 'Default') continue;
+    // a live state asked for by name is a picture of it (a docs page's States): shown through data-show, which only the
+    // catalogue's CSS answers to (2026-12-30: every Focus visible picture drew at rest; the pages forced only Focused)
+    if (LIVE_STATES.includes(value)) { el.setAttribute('data-show', liveShow(value)); if (FOCUS_NAMES.includes(value)) el.setAttribute('data-focus-visible', ''); continue; }
+    if (value === v.default || value === 'Enabled' || value === 'Default') continue;
     if (value === 'Disabled') { if (NATIVE_DISABLE.has(el.tagName)) el.disabled = true; else el.setAttribute('aria-disabled', 'true'); continue; }
     // a split focus state (the Phone input's "Focus visible - Field") is written as the export writes it: "focused-field"
     el.setAttribute('data-state', attr(String(value).replace(/^(Focus visible|Keyboard focus)\b/, 'Focused')));

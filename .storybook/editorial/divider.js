@@ -12,29 +12,45 @@ const settings = (h, withLines) => {
   return col;
 };
 
+// a row of a list: what, and when or how much at its end
+const row = (h, a, b) => { const r = h.el('div'); r.style.cssText = 'display:flex;justify-content:space-between;gap:var(--space-16);padding:var(--space-8) 0'; r.append(h.el('span', 'text-body-md', a), h.el('span', 'text-body-sm mut', b)); return r; };
+const panel = (h, ...nodes) => { const d = h.el('div'); d.style.cssText = 'width:100%;max-width:var(--d-span5);display:grid;gap:var(--space-4);padding:var(--space-16) var(--space-20);background:var(--surface-resting);border:var(--size-border-thin) solid var(--border-neutral-subtle);border-radius:var(--radius-card)'; d.append(...nodes.flat().filter(Boolean)); return d; };
+
 export const mountDividerPage = simplePage({
   set: 'Divider', importName: 'Divider', comp: 'Divider',
   heroCap: ['Sign in, two ways', 'A labelled line sets the second way apart.'],
   hero: (h) => {
     // a sign-in screen: one card centred on the canvas, the second way set apart by the labelled line
-    const b1 = Button({ Label: 'Continue with email', Style: 'Solid' }), b2 = Button({ Label: 'Continue with Google', Color: 'Neutral', Style: 'Outline' }), b3 = Button({ Label: 'Continue with Apple', Color: 'Neutral', Style: 'Outline' });
+    const b1 = Button({ Label: 'Continue with email', Style: 'Solid' }), b2 = Button({ Label: 'Use a passkey', Color: 'Neutral', Style: 'Outline' }), b3 = Button({ Label: 'Email me a sign-in link', Color: 'Neutral', Style: 'Outline' });
     [b1, b2, b3].forEach((b) => h.fluid(b));
     const more = h.el('div'); more.style.cssText = 'display:flex;flex-direction:column;gap:var(--space-12);width:100%'; more.append(b2, b3);
     return h.K.screen({ center: true, title: 'Sign in', sub: 'Welcome back. Choose how to continue.', main: [b1, Divider({ label: 'or' }), more] });
   },
   chapters: [
-    { id: 'ed-when', title: 'When a line', lead: 'Between groups in one area. Space alone is often enough.', blocks: [{ cols: 2, lineup: (h) => [
-      [settings(h, true), 'Groups that run together', 'Long lists of settings or menu sections.'],
-      [settings(h, false), 'Space is enough', 'Short groups with their own titles need no line.'],
+    { id: 'ed-when', title: 'When a line', lead: 'Between groups in one area. Space alone is often enough.', blocks: [{ cols: 2, top: true, lineup: (h) => [
+      [panel(h, settings(h, true)), 'Groups that run together', 'Long lists of settings or menu sections.'],
+      [panel(h, settings(h, false)), 'Space is enough', 'Short groups with their own titles need no line.'],
     ] }] },
-    { id: 'ed-label', title: 'A word in the line', lead: 'Only for a short word that joins what’s around it.', blocks: [{ lineup: (h) => h.axis('Label').filter((v) => v !== 'None').map((v) => [Divider({ label: v === 'Center' ? 'or' : v === 'Start' ? 'Earlier' : 'End of list', Label: v }), v, { Center: '“or”, between two ways.', Start: 'A date or a section in a feed.', End: 'Rare: the end of something.' }[v]]) }] },
+    { id: 'ed-label', title: 'A word in the line', lead: 'Only for a short word that joins what’s around it.', blocks: [{ lineup: (h) => h.axis('Label').filter((v) => v !== 'None').map((v) => {
+      const pic = v === 'Center' ? panel(h, h.fluid(Button({ Label: 'Continue with email', Style: 'Solid' })), Divider({ label: 'or', Label: v }), h.fluid(Button({ Label: 'Use a passkey', Color: 'Neutral', Style: 'Outline' })))
+        : v === 'Start' ? panel(h, row(h, 'Ana commented on Launch brief', '10:24'), row(h, 'Rui moved Pricing page', '09:02'), Divider({ label: 'Earlier', Label: v }), row(h, 'Hana shared Q3 numbers', 'Mon'), row(h, 'Ben joined the project', 'Mon'))
+        : panel(h, row(h, 'Interview notes.docx', '88 KB'), row(h, 'Kick-off deck.key', '12 MB'), Divider({ label: 'End of list', Label: v }));
+      return [pic, v, { Center: '“or”, between two ways.', Start: 'A date or a section in a feed.', End: 'Rare: the end of something.' }[v]];
+    }) }] },
     { id: 'ed-vertical', title: 'Vertical', lead: 'Between groups of controls in a row.', blocks: [{ one: (h) => {
       const bar = h.el('div'); bar.style.cssText = 'display:flex;align-items:center;gap:var(--space-8);height:var(--size-target-touch)';
       const ib = (n, l) => IconButton({ Icon: 'Lucide Icons / ' + (h.ic(n, 'Star')), Style: 'Ghost', Color: 'Neutral', Size: 'Small', label: l });
       bar.append(ib('Bold', 'Bold'), ib('Italic', 'Italic'), Divider({ Orientation: 'Vertical', decorative: true }), ib('List', 'List'), ib('ListOrdered', 'Numbered list'), Divider({ Orientation: 'Vertical', decorative: true }), ib('Link', 'Link'));
-      return bar;
+      const text = h.el('p', 'text-body-md', 'The brief covers the audience, the three messages and what goes out in each week of March.'); text.style.margin = '0';
+      const line = Divider({ decorative: true });
+      return panel(h, bar, line, text);
     }, title: 'An editor toolbar', caption: 'Formatting, lists and links, each a group.' }] },
-    { id: 'ed-style', title: 'Weight', lead: 'Subtle by default.', blocks: [{ cols: 2, lineup: (h) => h.axis('Style').map((s) => [Divider({ Style: s, decorative: true }), s, s === 'Subtle' ? 'Default: between items.' : 'Rare: a heavier break, such as above a total.']) }] },
+    { id: 'ed-style', title: 'Weight', lead: 'Subtle by default.', blocks: [{ cols: 2, lineup: (h) => h.axis('Style').map((s) => {
+      const total = () => { const r = row(h, 'Total', '1,560.00 €'); r.firstChild.className = 'text-body-md-strong'; r.lastChild.className = 'text-body-md-strong'; return r; };
+      const pic = s === 'Subtle' ? panel(h, row(h, 'Design, 12 hours', '960.00 €'), Divider({ Style: s, decorative: true }), row(h, 'Research, 6 hours', '480.00 €'), Divider({ Style: s, decorative: true }), row(h, 'Travel', '120.00 €'))
+        : panel(h, row(h, 'Design, 12 hours', '960.00 €'), row(h, 'Research, 6 hours', '480.00 €'), row(h, 'Travel', '120.00 €'), Divider({ Style: s, decorative: true }), total());
+      return [pic, s, s === 'Subtle' ? 'Default: between items.' : 'Rare: a heavier break, such as above a total.'];
+    }) }] },
   ],
   anatomy: { make: () => Divider({ label: 'or' }), width: 0.4, scale: 1.5, parts: (r, h) => [
     { n: 'Line', el: h.part(r, 'line') || r.firstElementChild, side: 'up', at: 0.2, kv: [['Colour', h.tk(h.tok(h.part(r, 'line'), 'box-shadow').split(' + ').pop())], ['Thickness', h.tk(h.tok(h.part(r, 'line'), 'height'))]] },

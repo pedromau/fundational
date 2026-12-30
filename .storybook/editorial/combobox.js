@@ -7,6 +7,7 @@ import { Combobox } from '../../src/components/Popups.js';
 import { Select } from '../../src/components/Select.js';
 import { TextInput } from '../../src/components/Field.js';
 import { List } from '../../src/components/Display.js';
+import { DataTable } from '../../src/components/Table.js';
 import { propsOf, codeValue } from '../../src/naming.js';
 import { editorialKit, shell, stateTable, esc, q, sorted, ORDER, chapter, bySize, quiet, kv, PLAYGROUND } from './kit.js';
 
@@ -150,7 +151,7 @@ export function mountComboboxPage(host) {
       // the open list as a still copy in the page's flow: the live one is pinned to the window and follows it on scroll
       const w = r.querySelector('.popup-anchor'); if (!w) return;
       const c = w.cloneNode(true), p = c.firstElementChild; w.replaceWith(c);
-      if (p) { p.classList.remove('ds-floating'); ['position', 'left', 'top', 'right', 'zIndex', 'minWidth', 'transformOrigin'].forEach((k) => { p.style[k] = ''; }); }
+      if (p) { p.classList.remove('ds-floating'); ['position', 'left', 'top', 'right', 'zIndex', 'minWidth', 'transformOrigin', 'visibility', 'pointerEvents'].forEach((k) => { p.style[k] = ''; }); }
     };
     return d;
   };
@@ -234,12 +235,17 @@ export function mountComboboxPage(host) {
   function extras() {
     const c = def(), T2 = [];
     if (hasProp(c, 'Leading Icon')) T2.push(['Leading icon', 'Decorative. Ignored by screen readers.', [live({ label: 'Time zone', value: 'Lisbon (GMT+0)', options: ZONES, 'Leading Icon': true, '↳ Leading Icon': icon('Globe', 'Clock') })]]);
-    if (hasProp(c, 'Clear')) T2.push(['Without Clear', 'On by default. Off where a value is required.', [live({ label: 'Time zone', value: 'Lisbon (GMT+0)', options: ZONES, Clear: false })]]);
+    // Clear shows only while the field is in use, so its picture is the field being typed in (a field at rest shows nothing)
+    if (hasProp(c, 'Clear') && axis(c, 'State').includes('Active')) T2.push(['Clear', 'Shows while typing. Off where a value is required.', [(() => { const r = pic({ label: 'Time zone', value: 'Lisb', state: 'Active', clear: true }); r.classList.add('ds-fluid'); return hold(r); })()]]);
     T2.push(['Help text', 'What it changes.', [live({ label: 'Time zone', value: 'Lisbon (GMT+0)', options: ZONES, message: 'Reminders and due dates use this.' })]]);
     const f = flt();
-    if (f) T2.push(['Label inside', 'One style per form.', sorted('Style', axis(f, 'Style')).map((s) => live({ labelPlacement: 'inside', Style: s, label: s, value: 'Lisbon (GMT+0)', options: ZONES }))]);
-    $('extras').replaceChildren(...T2.map(([n, why, nodes]) => {
+    const styles = f ? sorted('Style', axis(f, 'Style')) : [];
+    if (f) T2.push(['Label inside', (styles.length > 1 ? styles.join(', ').replace(/, ([^,]*)$/, ' and $1') + ', left to right. ' : '') + 'One style per form.', styles.map((s) => live({ labelPlacement: 'inside', Style: s, label: 'Time zone', value: 'Lisbon (GMT+0)', options: ZONES })), true]);
+    const narrow = T2.filter((t) => !t[3]).length;
+    $('extras').style.gridTemplateColumns = 'repeat(' + Math.max(2, Math.min(3, narrow)) + ', minmax(0, 1fr))';
+    $('extras').replaceChildren(...T2.map(([n, why, nodes, wide]) => {
       const t = el('figure', 'tile'), st = el('div', 'stage paper fields');
+      if (wide) { t.style.gridColumn = '1 / -1'; st.style.gridTemplateColumns = 'repeat(' + nodes.length + ', minmax(0, 1fr))'; st.style.columnGap = 'var(--d-gut)'; }
       st.append(...nodes); t.append(st);
       t.insertAdjacentHTML('beforeend', '<figcaption class="t"><span class="text-heading-xs-strong">' + n + '</span><p class="text-body-md">' + why + '</p></figcaption>');
       return t;
@@ -248,14 +254,22 @@ export function mountComboboxPage(host) {
 
   function scenes() {
     const hasB = !!K.bset('Text', 'Brand'), small = axis(def(), 'Size').includes('Small') ? 'Small' : undefined;
+    // a task list: Small filters over the table they narrow, the page's one main action in its header
     const row = el('div', 'frow');
-    row.append(live({ label: 'Assignee', placeholder: 'Anyone', options: PEOPLE, Size: small }), live({ label: 'Reviewer', value: 'Hana Sato', options: PEOPLE, Size: small }));
-    if (hasB) row.insertAdjacentHTML('beforeend', '<div class="acts">' + btn('Apply', { size: small, color: 'Neutral', style: 'Outline' }) + '</div>');
-    put('sDense', K.card({ '✏️ Title': 'Filter tasks', Meta: true, '✏️ Meta': '36 open', Size: 'Small' }, row, { Padding: 'Small' }));
+    row.append(live({ label: 'Assignee', value: 'Hana Sato', options: PEOPLE, Size: small }), live({ label: 'Reviewer', placeholder: 'Anyone', options: PEOPLE, Size: small }));
+    const T = [['Draft the launch email', 'Due Friday', 'Hana Sato', 'warning', 'In review'], ['Update the pricing page', 'Due 14 Jan', 'Hana Sato', 'neutral', 'To do'],
+      ['Check the onboarding copy', 'Due 16 Jan', 'Hana Sato', 'neutral', 'To do'], ['Book the customer interviews', 'Done yesterday', 'Hana Sato', 'success', 'Done']];
+    const tbl = DataTable({ caption: 'Tasks', Size: small || 'Medium', rows: T.map(([t, due, who, tone, st]) => ({ t, due, who, tone, st })),
+      columns: [{ key: 't', label: 'Task', type: 'Text + description', desc: 'due', grow: 2 }, { key: 'st', label: 'Status', type: 'Badge', tone: (r) => r.tone }] });
+    tbl.classList.add('ds-fluid');
+    const add = hasB ? K.btnEl('New task', { size: small, lead: K.hasIcon('Plus') ? 'Plus' : undefined }) : null;
+    put('sDense', K.screen({ links: ['Home', 'Tasks', 'Reports', 'Team'], current: 'Tasks', title: 'Tasks', sub: '4 assigned to Hana Sato', actions: [add], main: [row, tbl] }));
     $('sPhoneFig').hidden = !flt();
     if (flt()) {
-      const head = el('div', 'ed-head'); head.append(el('div', 'text-heading-md-strong', 'Your profile'), el('div', 'text-body-md mut', 'Where you work from'));
-      put('sPhone', K.phone(head, typed({ labelPlacement: 'inside', label: 'Time zone', placeholder: 'Type a city', options: ZONES }, 'li')));
+      // a profile form on a phone, labels inside; the time zone is being typed, its list over the fields under it
+      const head = el('div', 'ed-head'); head.append(el('div', 'text-heading-md-strong', 'Your profile'), el('div', 'text-body-md mut', 'How the team sees you'));
+      const form = K.stack(hold(TextInput({ label: 'Name', value: 'Hana Sato', labelPlacement: 'inside' })), typed({ labelPlacement: 'inside', label: 'Time zone', placeholder: 'Type a city', options: ZONES }, 'li'), hold(TextInput({ label: 'Role', value: 'Product designer', labelPlacement: 'inside' })));
+      put('sPhone', K.phone(head, form, hasB ? K.btnEl('Save', { fill: true }) : null));
     }
   }
 

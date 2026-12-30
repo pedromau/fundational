@@ -67,7 +67,9 @@ export function mountSearchPage(host) {
   function filtered(start, o = {}) {
     const box = el('div', 'ed-stack');
     const out = el('div', 'ed-stack');
-    const draw = (q) => { const rows = people(q); out.replaceChildren(countEl(rows.length, q), rows.length ? listOf(rows.slice(0, o.max || 8)) : noneEl(q));
+    // the letters typed are marked in each result, so people see why it matched
+    const mark = (root, q) => { const t = q.trim().toLowerCase(); if (!t) return; root.querySelectorAll('[class*="title"], [class*="subtitle"]').forEach((e) => { if (e.children.length) return; const x = e.textContent, i = x.toLowerCase().indexOf(t); if (i < 0) return; e.innerHTML = ''; const b = document.createElement('b'); b.style.fontWeight = '700'; b.textContent = x.slice(i, i + t.length); e.append(x.slice(0, i), b, x.slice(i + t.length)); }); };
+    const draw = (q) => { const rows = people(q); const l = rows.length ? listOf(rows.slice(0, o.max || 8)) : null; if (l) mark(l, q); out.replaceChildren(countEl(rows.length, q), l || noneEl(q));
       const clr = out.querySelector('button'); if (clr) clr.addEventListener('click', () => { const i = box.querySelector('input'); i.value = ''; i.dispatchEvent(new Event('input', { bubbles: true })); i.focus(); }); };
     const f = wrap(SearchInput({ label: 'Search people', placeholder: 'Search people', value: start, onInput: draw }));
     const form = el('form'); form.setAttribute('role', 'search'); form.addEventListener('submit', (e) => e.preventDefault()); form.append(f);
@@ -88,7 +90,7 @@ export function mountSearchPage(host) {
 
   function where() {
     const figs = styles().filter((s) => STYLE_USE[s]).map((s) => {
-      const f = el('figure'), st = el('div', 'stage');
+      const f = el('figure'), st = el('div', 'stage'); st.style.alignItems = 'start'; st.style.alignContent = 'start';
       if (s === 'Outline') {
         const c = K.card({ '✏️ Title': 'Add to project', Size: 'Small' }, K.stack(wrap(TextInput({ label: 'Role on the project', value: 'Reviewer' })), live({ label: 'Person', placeholder: 'Name or email', Style: s, showLabel: true })));
         c.style.maxWidth = 'var(--d-span5)'; st.append(c);
@@ -115,6 +117,7 @@ export function mountSearchPage(host) {
       has('Clear') && ['Clear', 'Shows once there is a query.', () => [wrap(H.still({ label: 'Search', value: 'brand', state: 'Active', structure: 'Active', clear: true }))]],
       axis(def(), 'Size').includes('Small') && ['Small', 'Dense toolbars, pointer devices.', () => [live({ label: 'Search', placeholder: 'Search', Size: 'Small' })]],
     ].filter(Boolean);
+    $('extras').style.gridTemplateColumns = 'repeat(' + Math.min(T.length, 4) + ', minmax(0, 1fr))';
     $('extras').replaceChildren(...T.map(([n, why, make]) => {
       const t = el('figure', 'tile'), st = el('div', 'stage paper fields');
       st.append(...make()); t.append(st);

@@ -59,7 +59,7 @@ const PAGE = shell({
       <div class="pair gap">
         <figure><div class="stage" data-id="sDialog"></div>
           <figcaption class="cap"><span class="text-heading-xs-strong">Dialogs</span>
-            <p class="text-body-md">Name the action: “Delete 3 files”, not “Yes”.</p></figcaption></figure>
+            <p class="text-body-md">Name the action: “Delete 2 files”, not “Yes”.</p></figcaption></figure>
         <figure><div class="stage" data-id="sFiles"></div>
           <figcaption class="cap"><span class="text-heading-xs-strong">Repeated actions</span>
             <p class="text-body-md">Small icon buttons in the table’s bar, a menu on each row.</p></figcaption></figure>
@@ -163,14 +163,14 @@ export function mountButtonPage(host) {
   function scale() {
     const order = sorted('Style', [...new Set([...axis('Text', 'Brand', 'Style'), ...axis('Text', 'Neutral', 'Style')])]).filter((s) => STYLE_USE[s] && axis('Text', STYLE_USE[s][0], 'Style').includes(s));
     $('scale').style.setProperty('--n', order.length); $('scaleCaps').style.setProperty('--n', order.length);
-    $('scale').innerHTML = '<div class="axis text-body-sm"><span>Most emphasis</span><i></i>' + ico('ChevronRight', 'xs') + '<span>Least</span></div>' + order.map((s) => { const [col, label] = STYLE_USE[s]; return btn(label, { color: col, style: s, size: 'Large' }); }).join('');
+    $('scale').innerHTML = '<div class="axis text-body-sm"><span>Most emphasis</span><i></i>' + ico('ChevronRight', 'xs') + '<span>Least</span></div>' + order.map((s) => { const [col, label] = STYLE_USE[s]; return btn(label, { color: col, style: s }); }).join('');
     $('scaleCaps').innerHTML = order.map((s) => { const [col, , why] = STYLE_USE[s]; return '<div><span class="text-heading-xs-strong">' + s + '</span><p class="text-body-md">' + why + '</p></div>'; }).join('');
   }
 
   function colourSets() {
     const have = colours('Text'), onPage = ['Brand', 'Accent', 'Neutral', 'Danger'].filter((c) => have.includes(c)), onCol = ['Inverse', 'Elevated', 'Glass'].filter((c) => have.includes(c));
     $('pageColours').style.setProperty('--n', onPage.length); $('pageCaps').style.setProperty('--n', onPage.length);
-    $('pageColours').innerHTML = onPage.map((c) => { const [, label, icon] = COLOUR_USE[c]; return btn(label, { color: c, lead: icon || undefined, size: 'Large' }); }).join('');
+    $('pageColours').innerHTML = onPage.map((c) => { const [, label, icon] = COLOUR_USE[c]; return btn(label, { color: c, lead: icon || undefined }); }).join('');
     $('pageCaps').innerHTML = onPage.map((c) => '<div><span class="text-heading-xs-strong">' + c + '</span><p class="text-body-md">' + COLOUR_USE[c][3] + '</p></div>').join('');
     // the brand's strong colour is one colour in every mode, so its tile keeps the default mode
     $('tilesOn').innerHTML = onCol.map((c) => { const [bg, label, icon, why] = COLOUR_USE[c];
@@ -189,7 +189,7 @@ export function mountButtonPage(host) {
     // the dialog is the system's Modal, its buttons as the Modal draws them
     const m = K.comp('Modal'), small = m && m.properties.variants.Size && m.properties.variants.Size.values.includes('Small') ? 'Small' : undefined;
     // the files are the system's Table: its selection, and Table bulk actions while rows are chosen
-    const F = [['Brand guidelines.pdf', '12 MB'], ['Launch plan.key', '48 MB'], ['Q3 numbers.xlsx', '640 KB'], ['Interview notes.docx', '88 KB']].map(([name, size], i) => ({ id: i + 1, name, size }));
+    const F = [['Brand guidelines.pdf', '12 MB'], ['Launch plan.key', '48 MB'], ['Q3 numbers.xlsx', '640 KB'], ['Interview notes.docx', '88 KB'], ['Moodboard.fig', '2.4 MB'], ['Logo files.zip', '18 MB'], ['Kick-off deck.pdf', '6 MB']].map(([name, size], i) => ({ id: i + 1, name, size }));
     const bulk = () => {
       if (!K.comp('Table bulk actions')) return null;
       const b = render('Table bulk actions', { 'Action 2': true, 'Action 3': true, '✏️ Count': '2 selected' });
@@ -197,10 +197,10 @@ export function mountButtonPage(host) {
       return b;
     };
     const filesTable = (picked) => { const t = DataTable({ caption: 'Files', columns: [{ key: 'name', label: 'Name', type: 'Text + description', desc: 'size' }], rows: F, selectable: true, selected: picked ? [1, 2] : [], Size: 'Small', toolbar: picked ? bulk : undefined, rowActions: () => [{ label: 'Rename' }, { label: 'Delete', danger: true }] }); t.classList.add('ds-fluid'); return t; };
-    const filesScreen = (picked) => ((f) => { f.querySelector('.scr-page').setAttribute('data-breakpoint', 'tablet'); return f; })(K.screen({ nav: false, crumbs: ['Projects', 'Brand refresh'], title: 'Files', sub: '4 files · 61 MB', actions: [btnEl('Upload', { color: 'Neutral', style: 'Outline', lead: K.hasIcon('Upload') ? 'Upload' : 'UploadCloud', size: 'Small' })], main: filesTable(picked) }));
+    const filesScreen = (picked) => ((f) => { f.querySelector('.scr-page').setAttribute('data-breakpoint', 'tablet'); return f; })(K.screen({ nav: false, crumbs: ['Projects', 'Brand refresh'], title: 'Files', sub: '7 files · 88 MB', actions: [btnEl('Upload', { color: 'Neutral', style: 'Outline', lead: K.hasIcon('Upload') ? 'Upload' : 'UploadCloud', size: 'Small' })], main: filesTable(picked) }));
     $('sFiles').replaceChildren(filesScreen(true));
     // the dialog is the system's Modal over the page it came from
-    if (m) { const d = modalPreview('Modal', { Type: 'Destructive', Size: small, Description: true, '✏️ Title': 'Delete 3 files?', '✏️ Description': 'They stay in the bin for 30 days, then they’re gone for good.' }, { action: 'Delete 3 files' }); $('sDialog').replaceChildren(over(filesScreen(false), d)); }
+    if (m) { const d = modalPreview('Modal', { Type: 'Destructive', Size: small, Description: true, '✏️ Title': 'Delete 2 files?', '✏️ Description': 'They stay in the bin for 30 days, then they’re gone for good.' }, { action: 'Delete 2 files' }); $('sDialog').replaceChildren(over(filesScreen(true), d)); }
     $('sBand').innerHTML = '<div class="band ui"><div>' + TX('text-heading-2xl-strong', 'Bring your whole team', 'h4') + TX('text-body-lg', 'Everyone sees the same plan, the same numbers and the same files, from day one.', 'p') + '</div>' +
       '<div class="row">' + btn('See plans', { color: 'Inverse', style: 'Ghost', size: 'Large' }) + btn('Invite people', { color: 'Inverse', size: 'Large' }) + '</div></div>';
   }

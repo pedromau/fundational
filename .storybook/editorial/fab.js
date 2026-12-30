@@ -26,7 +26,7 @@ const PROP_DOES = { label: 'Its name; shown when Extended.', icon: 'The icon.', 
 const TYPES = { label: 'string', icon: 'string (an icon name)', count: 'number | string', onClick: '() => void' };
 
 const PAGE = shell({
-  heroCap: ['Start a new message', 'Over the list, where a thumb reaches it.'],
+  heroCap: ['Start a new message', 'At the bottom right, over the list it adds to.'],
   kinKicker: '',
   design: chapter({ no: 1, id: 'ed-use', title: 'When a floating button', lead: 'The one thing a screen is for. One per screen, or none.', body: `
       <figure><div class="stage paper lineup" data-id="use"></div><div class="cols" data-id="useCaps"></div></figure>` }) +
@@ -102,7 +102,7 @@ export function mountFabPage(host) {
 
   function cover() { K.cover(set(), SET, "import { FloatingActionButton } from 'fundational/react';"); }
 
-  const MAIL = [['Ana Silva', 'Draft for the quarterly report'], ['Ben Okafor', 'Thursday’s review'], ['Chen Li', 'New logo files'], ['Design team', 'Weekly notes'], ['Dana Reyes', 'Invoice for March']];
+  const MAIL = [['Ana Silva', 'Draft for the quarterly report', '09:12', 'AS'], ['Ben Okafor', 'Thursday’s review', '08:40', 'BO'], ['Chen Li', 'New logo files', 'Yesterday', 'CL'], ['Design team', 'Weekly notes', 'Yesterday', 'DT'], ['Dana Reyes', 'Invoice for March', 'Mon', 'DR'], ['Hana Sato', 'Interview notes', 'Mon', 'HS'], ['Rui Santos', 'Pricing page copy', 'Sun', 'RS']];
   const inbox = (n) => { const l = el('div'); l.style.cssText = 'display:flex;flex-direction:column';
     MAIL.slice(0, n).forEach(([w, s], i) => { const r = el('div'); r.style.cssText = 'padding:var(--space-12) 0' + (i ? ';border-top:var(--size-border-thin) solid var(--border-neutral-divider)' : ''); r.append(el('div', 'text-body-md-strong', w), el('div', 'text-body-sm mut', s)); l.appendChild(r); });
     return l; };
@@ -114,7 +114,7 @@ export function mountFabPage(host) {
     const note = el('p', 'text-body-sm mut'); note.setAttribute('role', 'status'); note.style.margin = '0';
     const ex = axis(set(), 'Type').includes('Extended') ? 'Extended' : undefined;
     const f = fab({ label: 'New message', Type: ex, onClick: () => { note.textContent = 'A new message opens.'; } });
-    const list = List({ items: MAIL.map(([w, t]) => ({ title: w, subtitle: t })) });
+    const list = List({ label: 'Inbox', items: MAIL.map(([w, t, time, a]) => ({ title: w, subtitle: t, value: time, avatar: a, chevron: false })) }); list.classList.add('ds-fluid');
     $('hero').classList.add('whole');
     put('hero', float(K.screen({ links: ['Inbox', 'Calendar', 'Projects', 'Team'], current: 'Inbox', title: 'Inbox', sub: '5 unread', main: [K.card(null, list, { Header: false }), note] }), f));
   }
@@ -148,11 +148,13 @@ export function mountFabPage(host) {
     const art = el('div'); art.style.cssText = 'display:grid;gap:var(--space-12)';
     ['Create a workspace, then invite the people you work with. Each person gets an email with a link to join.', 'Projects hold your files, tasks and comments. Start one from the Projects page, or from a template.', 'Stuck? The chat in the corner reaches the support team, weekdays from 9 to 6.'].forEach((t) => { const p = el('p', 'text-body-md'); p.style.margin = '0'; p.textContent = t; art.appendChild(p); });
     const chat = fab({ label: 'Help chat', icon: 'MessageCircle', count: hasNote() ? 2 : undefined });
-    put('sWeb', float(((f) => { f.querySelector('.scr-page').setAttribute('data-breakpoint', 'tablet'); return f; })(K.screen({ nav: false, crumbs: ['Help', 'Basics'], title: 'Getting started', sub: '3 min read', main: art })), chat));
-    const head = el('div', 'ed-head'); head.append(el('div', 'text-heading-md-strong', 'Inbox'), el('div', 'text-body-md mut', '5 unread'));
-    const list = inbox(5); list.style.paddingBottom = 'calc(var(--space-64) + var(--space-16))';
-    const body = el('div'); body.style.position = 'relative'; body.append(list);
-    const pf = fab({ label: 'New message', icon: 'Pencil', Size: axis(set(), 'Size').includes('Large') ? undefined : undefined });
+    const toc = K.card({ '✏️ Title': 'In this guide', Size: 'Small' }, List({ Size: 'Small', label: 'In this guide', items: ['Create a workspace', 'Invite your team', 'Start a project', 'Get help'].map((t) => ({ title: t, chevron: false })) }), { Padding: 'Small' });
+    put('sWeb', float(K.screen({ nav: false, crumbs: ['Help', 'Basics'], title: 'Getting started', sub: '3 min read', main: art, side: toc }), chat));
+    const head = el('div', 'ed-head'); head.append(el('div', 'text-heading-md-strong', 'Today'), el('div', 'text-body-md mut', '7 tasks'));
+    const TASKS = [['Send the launch email', 'Marketing · 10:00'], ['Review the pricing page', 'Website · 11:30'], ['Call Northwind Studio', 'Clients · 14:00'], ['Book the offsite venue', 'Team · 15:00'], ['Write the weekly update', 'Team · 16:30'], ['Check the onboarding copy', 'Product · today'], ['Reply to Hana', 'Inbox · today']];
+    const list = List({ label: 'Today', items: TASKS.map(([t, sub]) => ({ title: t, subtitle: sub, chevron: false })) }); list.classList.add('ds-fluid');
+    const body = el('div'); body.style.cssText = 'position:relative'; body.append(list);
+    const pf = fab({ label: 'New task', icon: 'Plus' });
     const w2 = el('div'); w2.style.cssText = 'position:absolute;right:0;bottom:var(--space-8)'; w2.appendChild(pf); body.appendChild(w2);
     put('sPhone', K.phone(head, body));
   }

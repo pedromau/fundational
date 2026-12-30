@@ -37,10 +37,10 @@ const PAGE = shell({
   heroCap: ['Create account', 'The rules up front, the strength as people type.'],
   kinTitle: 'Related',
   design:
-    chapter({ no: 1, id: 'ed-purpose', title: 'Sign in or create', lead: 'The same field, two jobs. Sign in asks for one; creating one says what it needs.', body: `
+    chapter({ no: 1, id: 'ed-purpose', title: 'Sign in or change', lead: 'The same field, two jobs. Signing in asks for one; a new password says what it needs.', body: `
       <div class="pair gap">
-        <figure><div class="stage" data-id="sIn"></div><figcaption class="cap"><span class="text-heading-xs-strong">Sign in</span><p class="text-body-md">Forgot link under the field. No rules, no meter.</p></figcaption></figure>
-        <figure><div class="stage" data-id="sNew"></div><figcaption class="cap"><span class="text-heading-xs-strong">Create</span><p class="text-body-md">The rules in the help text, the strength as people type.</p></figcaption></figure>
+        <figure><div class="stage" data-id="sNew"></div><figcaption class="cap"><span class="text-heading-xs-strong">Change password</span><p class="text-body-md">The current one first, then the new one with its rules and strength.</p></figcaption></figure>
+        <figure><div class="stage" data-id="sIn"></div><figcaption class="cap"><span class="text-heading-xs-strong">Sign in</span><p class="text-body-md">The Forgot link under the field. No rules, no meter.</p></figcaption></figure>
       </div>` }) +
     chapter({ no: 2, id: 'ed-reveal', title: 'Reveal', lead: 'Hidden by default. The button shows what was typed, so people can check it before they send it.', body: `
       <figure><div class="stage paper lineup fields" data-id="reveal"></div><div class="cols" data-id="revealCaps"></div></figure>` }) +
@@ -66,15 +66,19 @@ export function mountPasswordPage(host) {
     const foot = [document.createTextNode('Already have an account? '), Link({ label: 'Sign in', href: '#' })];
     $('hero').classList.add('whole');
     put('hero', K.screen({ center: true, title: 'Create your account', sub: 'Free for 14 days. No card needed.', foot,
-      main: [wrap(TextInput({ label: 'Work email', type: 'email', value: 'ana.lima@northwind.app' })), live({ label: 'Password', value: PW, message: 'At least 12 characters. A phrase is easiest to remember.', strength: lvl('strong') }), go] }));
+      main: [wrap(TextInput({ label: 'Work email', type: 'email', value: 'ana.lima@northwind.app' })), live({ label: 'Password', value: PW, message: 'At least 12 characters. A phrase works well.', strength: lvl('strong') }), go] }));
   }
 
   function purpose() {
     const hasB = !!K.bset('Text', 'Brand');
     const go = (t) => (hasB ? K.btnEl(t, { fill: true }) : null);
-    const card = (title, ...nodes) => { const c = K.card({ '✏️ Title': title, Size: 'Small' }, K.stack(...nodes)); c.style.maxWidth = 'var(--d-span5)'; return c; };
-    put('sIn', card('Sign in', wrap(TextInput({ label: 'Email', type: 'email', value: 'ana.lima@northwind.app' })), live({ label: 'Password', value: PW, forgot: forgot() }), go('Sign in')));
-    put('sNew', card('Create account', wrap(TextInput({ label: 'Email', type: 'email', value: 'ana.lima@northwind.app' })), live({ label: 'Password', value: 'linen', strength: lvl('weak'), message: 'At least 12 characters.' }), go('Create account')));
+    // account settings: the current password, then the new one; the form's actions at the end of its column
+    const end = K.formEnd(); if (hasB) end.innerHTML = K.N('Cancel', 'Outline') + K.btn('Change password');
+    const form = K.stack(live({ label: 'Current password', value: PW, forgot: forgot() }), live({ label: 'New password', value: 'linenharbour', strength: lvl('medium'), message: 'At least 12 characters. A phrase works well.' }), live({ label: 'Confirm new password', value: '' }));
+    put('sNew', K.screen({ links: ['Home', 'Projects', 'Team', 'Settings'], current: 'Settings', crumbs: ['Settings', 'Security'], title: 'Change password', sub: 'You stay signed in on this device.', main: K.card(null, K.stack(form, end), { Header: false }) }));
+    // signing in on a phone: the button pinned at the bottom, no rules and no meter
+    const head = el('div', 'ed-head'); head.append(el('div', 'text-heading-md-strong', 'Welcome back'), el('div', 'text-body-md mut', 'Sign in to your workspace'));
+    put('sIn', K.phone(head, K.stack(wrap(TextInput({ label: 'Email', type: 'email', value: 'ana.lima@northwind.app' })), live({ label: 'Password', value: PW, forgot: forgot() })), go('Sign in'), { tabs: false }));
   }
 
   function reveal() {
@@ -161,7 +165,7 @@ export function mountPasswordPage(host) {
         const extra = [has('Password strength') && ['Strength', 'strength', () => [['Levels', 'Weak, medium, strong'], ['Read as', 'Words']]]].filter(Boolean);
         H.anatomy({ props: { 'Password strength': has('Password strength') }, nested: { Strength: { Level: 'Medium' } } }, extra);
         H.sizes({ label: 'Password', value: PW }, { Medium: 'Default. Touch screens.', Small: 'Dense layouts, pointer devices.' });
-        H.states((s) => ({ label: 'Password', value: /Enabled|Hovered|Focused/.test(s) ? '' : PW, placeholder: '', message: s === 'Error' ? 'Add 7 more characters.' : s === 'Success' ? 'Password changed.' : '' }), STATE_NOTE);
+        H.states((s) => ({ label: 'Password', value: PW, placeholder: '', message: s === 'Error' ? 'Add 7 more characters.' : s === 'Success' ? 'Password changed.' : '' }), STATE_NOTE);
       } else if (K.isOpen('ed-tokens')) H.tokenTables(() => ({ label: 'Password', value: PW }));
     },
     onPick(k, v) { H.PICK[k] = v; if (K.isOpen('ed-tokens')) H.tokenTables(() => ({ label: 'Password', value: PW })); },

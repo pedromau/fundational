@@ -44,9 +44,9 @@ const PAGE = shell({
     chapter({ no: 5, id: 'ed-screens', title: 'In context', lead: 'Medium on phones and in sign-in.', body: `
       <div class="pair gap">
         <figure><div class="stage" data-id="sDesk"></div>
-          <figcaption class="cap"><span class="text-heading-xs-strong">Desktop</span><p class="text-body-md">Say where the code went, and offer a new one.</p></figcaption></figure>
+          <figcaption class="cap"><span class="text-heading-xs-strong">Confirming a setting</span><p class="text-body-md">The code from an app turns two-step sign-in on.</p></figcaption></figure>
         <figure><div class="stage" data-id="sPhone"></div>
-          <figcaption class="cap"><span class="text-heading-xs-strong">Mobile</span><p class="text-body-md">The number pad opens; the message’s code is offered above it.</p></figcaption></figure>
+          <figcaption class="cap"><span class="text-heading-xs-strong">Mobile</span><p class="text-body-md">The number pad opens with the field. A new code is one tap away.</p></figcaption></figure>
       </div>` }) +
     chapter({ no: 6, id: 'ed-built', title: 'Anatomy', lead: 'Measured from the component.', body: `
       <div class="stage anat" data-id="anat"></div>
@@ -112,7 +112,7 @@ export function mountOtpPage(host) {
     // the second sign-in step: one card centred on the canvas, the code being typed, the way to a new code under it
     $('hero').classList.add('whole');
     put('hero', K.screen({ center: true, title: 'Check your email', sub: 'We sent a 6-digit code to alex@example.com.',
-      main: [live({ label: 'Code', value: '4827', message: 'The code works for 10 minutes.' })],
+      main: [still({ label: 'Code', value: '4827', message: 'The code works for 10 minutes.' }, null, has('Active') ? [4, 'active'] : null)],
       foot: [document.createTextNode('Didn’t get it? '), Link({ label: 'Send a new code', href: '#' })] }));
   }
 
@@ -153,11 +153,15 @@ export function mountOtpPage(host) {
 
   function scenes() {
     const hasB = !!K.bset('Text', 'Brand');
-    const more = el('div', 'acts flush'); if (hasB) more.innerHTML = K.N('Use a backup code', 'Ghost');
-    const body = K.stack(el('p', 'text-body-md mut', 'Enter the code from your authenticator app.'), live({ label: 'Code', showLabel: false }), hasB ? more : null);
-    put('sDesk', K.card({ '✏️ Title': 'Two-step sign-in', Size: 'Small' }, body, { Padding: 'Medium' }));
-    const head = el('div', 'ed-head'); head.append(el('div', 'text-heading-md-strong', 'Enter the code'), el('div', 'text-body-md mut', 'Sent to +351 912 345 678'));
-    put('sPhone', K.phone(head, live({ label: 'Code', showLabel: false, value: '48' }), hasB ? K.btnEl('Send a new code', { fill: true, style: 'Ghost', color: 'Neutral' }) : null));
+    // turning on two-step sign-in in Security settings: the app's code confirms it, Cancel and Turn on at the form's end
+    const ends = hasB ? K.formEnd(K.btnEl('Cancel', { color: 'Neutral', style: 'Outline' }), K.btnEl('Turn on')) : null;
+    const body = K.stack(el('p', 'text-body-md mut', 'Open your authenticator app and enter the 6-digit code it shows for this account.'), live({ label: 'Code', value: '4827', Size: 'Medium' }), ends);
+    const card = K.card({ '✏️ Title': 'Two-step sign-in', Size: 'Small' }, body, { Padding: 'Medium' });
+    put('sDesk', K.screen({ links: ['Home', 'Projects', 'Settings'], current: 'Settings', crumbs: ['Settings', 'Security'], title: 'Security', sub: 'How you sign in and which devices are signed in.', main: card }));
+    // a code sent by text on a phone: the number pad open, a new code one tap away
+    const head = el('div', 'ed-head'); head.append(el('div', 'text-heading-md-strong', 'Enter the code'), el('div', 'text-body-md mut', 'We sent it to +351 912 345 678.'));
+    const again = el('p', 'text-body-md mut'); again.append(document.createTextNode('Didn’t get it? '), Link({ label: 'Send a new code', href: '#' }));
+    put('sPhone', K.phone(head, live({ label: 'Code', showLabel: false, value: '48', Size: 'Medium' }), again, { keyboard: 'Number pad', pin: false }));
   }
 
   // ---------- how it's built ----------

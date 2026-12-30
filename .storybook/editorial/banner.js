@@ -2,10 +2,11 @@
 // chosen for what a banner is about: which message, intent, style, actions and several messages, the breakpoints it
 // follows, and how it is built. Every banner is the package's own Banner.
 import { DescriptionList } from '../../src/components/Display.js';
-import { Banner } from '../../src/components/Controls.js';
+import { Banner, InlineMessage } from '../../src/components/Controls.js';
+import { toastPreview, modalPreview } from '../../src/components/Overlay.js';
 import { codeValue } from '../../src/naming.js';
 import { editorialKit, shell, chapter, PLAYGROUND } from './kit.js';
-import { messageKit, STYLE_ORDER, INTENT_USE } from './messagekit.js';
+import { messageKit, STYLE_ORDER, INTENT_USE, WHICH } from './messagekit.js';
 
 // ---------- guidance (the only hand-written part; reference copy) ----------
 const SAMPLE = {
@@ -15,7 +16,7 @@ const SAMPLE = {
   danger: ['Payment failed', 'Your plan stops on 4 July unless the payment goes through.'],
   neutral: ['New: shared folders', 'Invite your team to a folder from its menu.'],
 };
-const STYLE = { Soft: 'Default. A light tint, for most news.', Moderate: 'A stronger tint.', Strong: 'The intent’s full colour: an outage, a failed payment.' };
+const STYLE = { Subtle: 'Default. Quiet news, a light tint.', Soft: 'Default. A light tint, for most news.', Moderate: 'A stronger tint, for news that needs a look.', Solid: 'The intent’s full colour: must be seen at once.', Strong: 'The intent’s full colour: an outage, a failed payment.' };
 const ACTIONS = [
   ['One action', 'What solves it, named after what it does.'],
   ['Two at most', 'The main one first.'],
@@ -105,6 +106,21 @@ export function mountBannerPage(host) {
   // a row: the name and what it is for on the left, the banner beside it at the Tablet layout
   const row = (node, name, why) => { const r = el('figure', 'msgrow'); r.innerHTML = '<figcaption><span class="text-heading-xs-strong">' + name + '</span><p class="text-body-md">' + why + '</p></figcaption>'; const s = el('div', 'stage paper'); s.appendChild(node); r.append(s); return r; };
 
+  // which message: each kind drawn small above its words (the file's own components; a kind the file lacks is left out)
+  function which() {
+    const one = (name, node, z) => { const f = el('figure'); f.style.cssText = 'display:grid;gap:var(--space-12);margin:0'; const st = el('div', 'stage paper'); st.style.cssText = 'height:160px;display:grid;place-items:center;overflow:hidden;padding:var(--space-16)'; if (node) { node.style.zoom = z; node.inert = true; quietEl(node); st.appendChild(node); } const [n, why] = WHICH.find(([x]) => x === name); f.append(st); f.insertAdjacentHTML('beforeend', '<div><span class="text-heading-xs-strong">' + n + '</span><p class="text-body-md">' + why + '</p></div>'); return f; };
+    const first = (pre) => { const c = K.COMPS.find((x) => x.name.startsWith(pre)); return c && c.name; };
+    const list = [['Banner', pic({ intent: 'info', ...sample('info'), Breakpoint: bps().includes('Mobile') ? 'Mobile' : undefined }), 0.55]];
+    const t = first('Toast'), im = first('Inline message'), md = K.has('Modal') ? 'Modal' : null;
+    if (t) list.push(['Toast', toastPreview({ intent: 'success', message: 'Invoice sent.' }), 0.7]);
+    if (im) list.push(['Inline message', InlineMessage({ intent: 'danger', message: 'That name is taken. Try another.' }), 0.8]);
+    if (md) { const mp = modalPreview(md, { ...(axisOf(md, 'Size').includes('Small') ? { Size: 'Small' } : {}), ...(axisOf(md, 'Type').includes('Destructive') ? { Type: 'Destructive' } : {}), '✏️ Title': 'Delete this project?', Description: true, '✏️ Description': 'Its files go to the trash for 30 days.' }, { action: 'Delete' }); mp.style.width = '400px'; list.push(['Modal', mp, 0.5]); }
+    const g = $('which'); g.className = ''; g.style.cssText = 'display:grid;grid-template-columns:repeat(' + list.length + ',minmax(0,1fr));gap:var(--space-16)';
+    g.replaceChildren(...list.map(([n, node, z]) => one(n, node, z)));
+  }
+  const axisOf = (name, k) => { const c = K.comp(name); return c && c.properties.variants[k] ? c.properties.variants[k].values : []; };
+  const quietEl = (n) => n.querySelectorAll('a, button, input, [tabindex]').forEach((x) => x.setAttribute('tabindex', '-1'));
+
   // ---------- the page ----------
   function cover() { K.cover(M.base(), 'Banner info and ' + (M.intents().length - 1) + ' more sets', "import { Banner } from 'fundational/react';"); }
 
@@ -146,10 +162,12 @@ export function mountBannerPage(host) {
     const lines = (a, b) => { const d = el('div', 'lines'); d.innerHTML = '<span class="text-heading-md-strong">' + a + '</span><span class="text-body-md mut">' + b + '</span>'; return d; };
     const plan = () => K.card({ '✏️ Title': 'Plan', Size: 'Small' }, lines('96 € a month', 'Renews on 1 July')), pay = () => K.card({ '✏️ Title': 'Payment method', Size: 'Small' }, lines('Visa ending 4242', 'Expires 06/26'));
     const g = el('div', 'msg2'); g.append(plan(), pay());
-    const f1 = K.screen({ nav: false, crumbs: ['Settings', 'Billing'], title: 'Billing', sub: 'Team plan · 8 people', main: g });
+    // the invoices under, so the page goes on below the banner
+    const inv = () => K.card({ '✏️ Title': 'Invoices', Size: 'Small' }, DescriptionList({ Size: 'Small', items: [['1 June', '96.00 € · Paid'], ['1 May', '96.00 € · Paid'], ['1 April', '84.00 € · Paid'], ['1 March', '84.00 € · Paid']].map(([label, value]) => ({ label, value })) }));
+    const f1 = K.screen({ nav: false, crumbs: ['Settings', 'Billing'], title: 'Billing', sub: 'Team plan · 8 people', main: [g, inv()] });
     f1.querySelector('.scr-page').setAttribute('data-breakpoint', 'tablet');
     f1.insertBefore(pic({ intent: w, ...sample('warning'), actions: ['Update card'], Breakpoint: 'Tablet' }), f1.querySelector('.scr-page'));
-    const f2 = K.phone(head('Billing', 'Team plan'), pay());
+    const f2 = K.phone(head('Billing', 'Team plan'), K.stack(plan(), pay(), inv()));
     f2.insertBefore(pic({ intent: w, ...sample('warning'), actions: ['Update card'], Breakpoint: 'Mobile' }), f2.querySelector('.frame-body'));
     const fig = (frame, name) => { const f = el('figure'), s = el('div', 'stage'); s.appendChild(frame); f.append(s); f.insertAdjacentHTML('beforeend', '<figcaption class="cap"><span class="text-heading-xs-strong">' + name + '</span><p class="text-body-md">' + BP[name] + '</p></figcaption>'); return f; };
     put('bp', [fig(f1, bps().includes('Tablet') ? 'Tablet' : 'Desktop'), fig(f2, 'Mobile')]);
@@ -191,7 +209,7 @@ export function mountBannerPage(host) {
       setCode: (x) => (x === 'Banner info' ? null : ['intent', x.replace('Banner ', '')]),
       hide: ['Actions', 'Action 2', 'Pager', '✏️ Pager'], order: { Style: STYLE_ORDER },
       texts: { '✏️ Title': SAMPLE.info[0], '✏️ Message': SAMPLE.info[1] },
-      extra: [{ key: 'actions', label: 'Actions', value: 'Reschedule', after: true, code: (v) => { const l = labels(v); return l.length ? [['actions', { raw: '[' + l.map((x) => "{ label: '" + x.replace(/'/g, "\\'") + "', onClick }").join(', ') + ']' }]] : []; } }],
+      extra: [{ key: 'actions', label: 'Actions', value: 'View status', after: true, code: (v) => { const l = labels(v); return l.length ? [['actions', { raw: '[' + l.map((x) => "{ label: '" + x.replace(/'/g, "\\'") + "', onClick }").join(', ') + ']' }]] : []; } }],
       codeFor: { Dismiss: (v) => (v ? [['dismissible', true]] : []) },
       stage: () => 'msgplay',
       make: (x, p, ex) => Banner({ intent: x.replace('Banner ', ''), title: p.Title ? p['✏️ Title'] : undefined, message: p['✏️ Message'], actions: labels(ex.actions).map((label) => ({ label })), dismissible: !!p.Dismiss, Style: p.Style, Breakpoint: p.Breakpoint }) });
@@ -218,11 +236,11 @@ export function mountBannerPage(host) {
     ready: () => !!M.base(),
     missing: 'This design system has no Banner set.',
     page: PAGE,
-    build() { cover(); hero(); M.which('which'); intents(); styles(); actions(); breakpoints(); setup(); examples(); playground(); props();
-      M.htmlCss({ intent: 'info', ...sample('info'), actions: ['Reschedule'] }, [['__container', 'The content, capped at the container’s width and centred.'], ['__container-dismiss', 'A button named Dismiss.']]);
+    build() { cover(); hero(); which(); intents(); styles(); actions(); breakpoints(); setup(); examples(); playground(); props();
+      M.htmlCss({ intent: 'info', ...sample('info'), actions: ['View status'] }, [['__container', 'The content, capped at the container’s width and centred.'], ['__container-dismiss', 'A button named Dismiss.']]);
       K.a11y(A11Y); K.kin(KIN); K.figma(M.base().nodeId); },
     measure(design) {
-      if (design) { M.anatomy({ intent: 'info', ...sample('info'), actions: ['Reschedule'], Breakpoint: 'Tablet' }, { Actions: 'A verb: “Update card”' }); M.ratios('ratios', { message: 'Offline tonight.', Breakpoint: 'Mobile' }); }
+      if (design) { M.anatomy({ intent: 'info', ...sample('info'), actions: ['View status'], Breakpoint: 'Tablet' }, { Actions: 'A verb: “Update card”' }); M.ratios('ratios', { message: 'Offline tonight.', Breakpoint: 'Mobile' }); }
       else if (K.isOpen('ed-tokens')) M.tokenTables({ title: 'Title', message: 'Message' });
     },
     onPick(k, v) { M.PICK[k] = v; if (K.isOpen('ed-tokens')) M.tokenTables({ title: 'Title', message: 'Message' }); },

@@ -125,12 +125,19 @@ export function mountMenuButtonPage(host) {
       const c = wr.cloneNode(true), p = c.firstElementChild; wr.replaceWith(c);
       c.hidden = false; c.classList.remove('popup-anchor'); c.style.position = 'static'; c.style.height = 'auto';
       c.querySelectorAll('[data-state="hovered"]').forEach((o) => o.removeAttribute('data-state'));   // the first item was reached by opening; a picture shows none reached
-      if (p) { p.classList.remove('ds-floating'); ['position', 'left', 'top', 'right', 'zIndex', 'minWidth', 'transformOrigin', 'opacity', 'transform'].forEach((k) => { p.style[k] = ''; }); }
+      if (p) { p.classList.remove('ds-floating'); ['position', 'left', 'top', 'right', 'zIndex', 'minWidth', 'transformOrigin', 'opacity', 'transform', 'visibility', 'pointerEvents'].forEach((k) => { p.style[k] = ''; }); }
       if (document.activeElement && r.contains(document.activeElement)) document.activeElement.blur();
       K.wake(r, () => mb(K.rest(o)));
     };
     return d;
   };
+
+  // an opened menu that floats over what follows (absolute, at the button's end), as on a real screen
+  const floating = (d) => { d.style.position = 'relative'; d.style.width = 'auto'; d.style.zIndex = '3';
+    const op = d._open; d._open = () => { op(); let p = d.querySelector('[role="menu"]'); while (p && p.parentElement && p.parentElement !== d.firstElementChild && p.parentElement !== d) p = p.parentElement; if (p) { p.style.position = 'absolute'; p.style.left = 'auto'; p.style.right = '0'; p.style.width = 'max-content'; p.style.top = 'calc(100% + var(--space-4))'; p.style.zIndex = '3'; } };
+    return d; };
+  // a file row: its name and size, an action menu at its end
+  const fileRow = (n, sz, end, first) => { const r = el('div'); r.style.cssText = 'display:flex;justify-content:space-between;align-items:center;gap:var(--space-16);padding:var(--space-8) 0' + (first ? '' : ';border-top:var(--size-border-thin) solid var(--border-neutral-divider)'); const t = el('div'); t.append(el('div', 'text-body-md', n), el('div', 'text-body-sm mut', sz)); r.append(t, end); return r; };
 
   function cover() { K.cover(set(), colors().map(setOf).join(' · '), "import { MenuButton } from 'fundational/react';"); }
 
@@ -142,27 +149,30 @@ export function mountMenuButtonPage(host) {
     const share = Button({ Label: 'Share', Color: 'Neutral', Style: 'Ghost', 'Leading Icon': true, '↳ Leading Icon': 'Share2' });
     // the report itself, its first page as a document (the figures strip and chart belong to the Stat card page)
     const doc = el('div'); doc.style.cssText = 'display:grid;gap:var(--space-16)';
-    const cover = el('div'); cover.style.cssText = 'aspect-ratio:16/6;border-radius:var(--radius-card)'; putPhoto(cover, 'city', 1200);
     const h = el('div', 'text-heading-xs-strong', 'A strong quarter for new work');
-    doc.append(cover, h);
+    const figs = DescriptionList({ Size: 'Small', items: [{ label: 'Revenue', value: '€412,800' }, { label: 'New clients', value: '14' }, { label: 'Projects delivered', value: '22' }, { label: 'Period', value: 'October to December' }] });
+    doc.append(h);
     ['Revenue grew 12% on the last quarter, led by fourteen new clients, six of them from referrals.', 'Twenty-two projects were delivered, three ahead of time. The full figures are in section 2.'].forEach((t) => { const p = el('p', 'text-body-md'); p.style.margin = '0'; p.textContent = t; doc.appendChild(p); });
+    doc.append(figs);
     const main = K.card(null, doc, { Header: false });
     const side = K.card({ '✏️ Title': 'Details', Size: 'Small' }, DescriptionList({ Size: 'Small', items: [{ label: 'Owner', value: 'Ana Lima' }, { label: 'Pages', value: '12' }, { label: 'Period', value: 'Oct to Dec' }, { label: 'Shared with', value: 'Finance' }] }));
     $('hero').classList.add('whole');
-    put('hero', K.screen({ current: 'Reports', crumbs: ['Reports', 'Quarterly'], title: 'Quarterly report', sub: 'Updated today · 12 pages', actions: [share, ex], main, side }));
+    void side;
+    put('hero', K.screen({ current: 'Reports', crumbs: ['Reports', 'Quarterly'], title: 'Quarterly report', sub: 'Updated today · 12 pages', actions: [share, ex], main }));
   }
 
   function uses() {
     const nodes = [cell(live({ label: 'Export', items: ACTIONS }))];
-    if (axis(set(), 'Type').includes('Icon')) nodes.push(cell(live({ label: 'More actions', Type: 'Icon', Style: 'Ghost', items: ACTIONS })));
-    nodes.push(cell(live({ label: 'Newest first', items: SORT })));
+    // the ⋯ at the end of a real row; the sort choice above the list it sorts
+    if (axis(set(), 'Type').includes('Icon')) { const r = fileRow('Launch plan.docx', '880 KB · edited today', live({ label: 'Actions for Launch plan.docx', Type: 'Icon', Style: 'Ghost', items: ACTIONS }), true); r.style.width = '100%'; r.style.borderBlock = 'var(--size-border-thin) solid var(--border-neutral-divider)'; const c = cell(r); c.style.width = '100%'; nodes.push(c); }
+    { const head = el('div'); head.style.cssText = 'display:flex;justify-content:space-between;align-items:center;gap:var(--space-16);width:100%'; head.style.paddingBottom = 'var(--space-8)'; head.style.borderBottom = 'var(--size-border-thin) solid var(--border-neutral-divider)'; head.append(el('div', 'text-body-md-strong', 'Projects'), live({ label: 'Newest first', Style: 'Ghost', items: SORT })); const c = cell(head); c.style.width = '100%'; nodes.push(c); }
     $('use').style.setProperty('--n', nodes.length);
     put('use', nodes);
     caps('useCaps', nodes.length === 3 ? USES : [USES[0], USES[2]]);
   }
 
   function menus() {
-    put('mA', opened({ label: 'File', items: [{ section: 'Edit' }, ...ACTIONS] }));
+    put('mA', opened({ label: 'File', items: [{ section: 'Edit' }, { label: 'Rename', icon: 'Pencil', shortcut: '⌘R' }, { label: 'Duplicate', icon: 'Copy', shortcut: '⌘D' }, { section: 'Share' }, { label: 'Move to folder', icon: 'FolderOpen' }, { label: 'Share', icon: 'Share2', description: 'Only the owner can share', disabled: true }, { divider: true }, { label: 'Delete', icon: 'Trash', danger: true }] }));
     put('mB', opened({ label: 'Newest first', items: SORT }));
     ['mA', 'mB'].forEach((k) => { const s = $(k); s.style.alignItems = 'start'; s.style.alignContent = 'start'; });
   }
@@ -171,11 +181,12 @@ export function mountMenuButtonPage(host) {
     put('styles', colors().map((c, i) => {
       const fig = el('figure'); if (i) fig.style.marginTop = 'var(--d-block)';
       const hd = el('div', 'sub near'); hd.innerHTML = '<h3 class="text-heading-md-strong">' + c + '</h3><p class="text-body-md">' + COLOR_USE[c] + '</p>'; hd.style.marginBottom = 'var(--space-16)';
-      const S = axis(set(c), 'Style');
-      const st = el('div', 'stage paper lineup short'); st.style.setProperty('--n', S.length);
-      st.replaceChildren(...S.map((s) => cell(live({ label: 'Export', color: c, Style: s, items: ACTIONS }))));
-      const cp = el('div', 'cols'); cp.style.setProperty('--n', S.length);
-      cp.innerHTML = S.map((s) => '<div><span class="text-heading-xs-strong">' + s + '</span><p class="text-body-md">' + ((c === 'Neutral' && s === 'Solid') ? 'Strong, without the brand colour.' : STYLE_USE[s] || '') + '</p></div>').join('');
+      // every colour on the same columns (all styles any colour has), so a style lines up across the rows; a style a colour lacks leaves its slot empty
+      const ALL = [...new Set(colors().flatMap((x) => axis(set(x), 'Style')))], S = axis(set(c), 'Style');
+      const st = el('div', 'stage paper lineup short'); st.style.setProperty('--n', ALL.length); st.style.alignItems = 'center';
+      st.replaceChildren(...ALL.map((s) => (S.includes(s) ? cell(live({ label: 'Export', color: c, Style: s, items: ACTIONS })) : el('div'))));
+      const cp = el('div', 'cols'); cp.style.setProperty('--n', ALL.length);
+      cp.innerHTML = ALL.map((s) => (S.includes(s) ? '<div><span class="text-heading-xs-strong">' + s + '</span><p class="text-body-md">' + ((c === 'Neutral' && s === 'Solid') ? 'Strong, without the brand colour.' : STYLE_USE[s] || '') + '</p></div>' : '<div></div>')).join('');
       fig.append(hd, st, cp);
       return fig;
     }));
@@ -183,27 +194,29 @@ export function mountMenuButtonPage(host) {
 
   function scenes() {
     const sm = axis(set(), 'Size').includes('Small') ? 'Small' : undefined, icon = axis(set(), 'Type').includes('Icon');
-    const list = el('div'); list.style.cssText = 'display:flex;flex-direction:column';
     const note = el('p', 'text-body-sm mut'); note.setAttribute('role', 'status'); note.style.marginTop = 'var(--space-12)';
-    [['Brand guidelines.pdf', '4.2 MB'], ['Launch plan.docx', '880 KB'], ['Team photo.jpg', '2.1 MB']].forEach(([n, sz], i) => {
-      const r = el('div'); r.style.cssText = 'display:flex;justify-content:space-between;align-items:center;gap:var(--space-16);padding:var(--space-8) 0' + (i ? ';border-top:var(--size-border-thin) solid var(--border-neutral-divider)' : '');
-      const t = el('div'); t.append(el('div', 'text-body-md', n), el('div', 'text-body-sm mut', sz));
+    // a project's files page: Small ⋯ menus at each row's end, one shown open over the rows under it
+    const FILES = [['Brand guidelines.pdf', '4.2 MB · Ana Lima · today'], ['Launch plan.docx', '880 KB · Rui Santos · yesterday'], ['Team photo.jpg', '2.1 MB · Hana Sato · Monday'], ['Budget 2027.xlsx', '96 KB · Ana Lima · 2 Dec'], ['Interview notes.docx', '42 KB · Tom Berg · 28 Nov'], ['Logo files.zip', '18 MB · Rui Santos · 21 Nov']];
+    const list = el('div'); list.style.cssText = 'display:flex;flex-direction:column';
+    FILES.forEach(([n, sz], i) => {
       const said = (w) => () => { note.textContent = w + ' ' + n + '.'; };
-      r.append(t, quiet(mb({ label: 'Actions for ' + n, Type: icon ? 'Icon' : 'Text', Style: 'Ghost', Size: sm, items: [{ label: 'Rename', icon: 'Pencil', onSelect: said('Renaming') }, { label: 'Download', icon: 'Download', onSelect: said('Downloading') }, { divider: true }, { label: 'Delete', icon: 'Trash', danger: true, onSelect: said('Deleted') }] })));
-      list.appendChild(r);
+      const items = [{ label: 'Rename', icon: 'Pencil', onSelect: said('Renaming') }, { label: 'Download', icon: 'Download', onSelect: said('Downloading') }, { divider: true }, { label: 'Delete', icon: 'Trash', danger: true, onSelect: said('Deleting') }];
+      const o = { label: 'Actions for ' + n, Type: icon ? 'Icon' : 'Text', Style: 'Ghost', Size: sm, items };
+      list.appendChild(fileRow(n, sz, i === 1 ? floating(opened(o)) : quiet(mb(o)), !i));
     });
-    put('sCard', K.card({ '✏️ Title': 'Files', Meta: true, '✏️ Meta': '3 files', Size: 'Small' }, K.stack(list, note), { Padding: 'Small' }));
-    const head = el('div', 'ed-head'); head.append(el('div', 'text-heading-md-strong', 'Projects'), el('div', 'text-body-md mut', '24 in this workspace'));
-    const rows = el('div'); rows.style.cssText = 'display:flex;flex-direction:column;margin-top:var(--space-8)';
-    const NAMES = [['Website refresh', 3], ['Quarterly report', 1], ['Brand audit', 2], ['Onboarding guide', 0]];
+    const up = Button({ Label: 'Upload', Size: sm, 'Leading Icon': true, '↳ Leading Icon': 'Upload' });
+    put('sCard', K.screen({ links: ['Home', 'Projects', 'Files', 'Team'], current: 'Files', crumbs: ['Files', 'Spring launch'], title: 'Spring launch', sub: '6 files · shared with the team', actions: [up], main: K.card(null, K.stack(list, note), { Header: false, Padding: 'Small' }) }));
+    const head = el('div', 'ed-head'); head.append(el('div', 'text-heading-md-strong', 'Projects'), el('div', 'text-body-md mut', '8 in this workspace'));
+    const rows = el('div'); rows.style.cssText = 'display:flex;flex-direction:column';
+    const NAMES = [['Website refresh', 7, 'Due 15 Jan'], ['Quarterly report', 2, 'Due 20 Jan'], ['Brand audit', 5, 'Due 3 Feb'], ['Onboarding guide', 1, 'Done'], ['Client portal', 6, 'Due 12 Feb'], ['Spring launch', 8, 'Due 1 Mar'], ['Pricing page', 4, 'Due 18 Jan'], ['Office move', 3, 'Done']];
     const draw = (how) => {
       const xs = NAMES.slice(); if (how === 'Name, A to Z') xs.sort((a, b) => a[0].localeCompare(b[0])); else xs.sort((a, b) => (how === 'Oldest first' ? a[1] - b[1] : b[1] - a[1]));
-      rows.replaceChildren(...xs.map(([n], i) => { const r = el('div', 'text-body-md', n); r.style.cssText = 'padding:var(--space-12) 0' + (i ? ';border-top:var(--size-border-thin) solid var(--border-neutral-divider)' : ''); return r; }));
+      rows.replaceChildren(...xs.map(([n, , d], i) => { const r = el('div'); r.style.cssText = 'padding:var(--space-12) 0' + (i ? ';border-top:var(--size-border-thin) solid var(--border-neutral-divider)' : ''); r.append(el('div', 'text-body-md', n), el('div', 'text-body-sm mut', d)); return r; }));
     };
     draw('Newest first');
-    const tb = el('div'); tb.style.cssText = 'display:flex;justify-content:flex-end;margin-top:var(--space-8)';
-    tb.appendChild(quiet(mb({ label: 'Newest first', Style: 'Ghost', Size: sm, 'Leading Icon': true, '↳ Leading Icon': 'ArrowUpDown', items: SORT.map((s) => Object.assign({}, s, { onSelect: () => draw(s.label) })) })));
-    put('sPhone', K.phone(head, tb, rows));
+    const tb = el('div'); tb.style.cssText = 'display:flex;justify-content:space-between;align-items:center';
+    tb.append(el('span', 'text-body-sm mut', 'Sorted'), quiet(mb({ label: 'Newest first', Style: 'Ghost', 'Leading Icon': true, '↳ Leading Icon': 'ArrowUpDown', items: SORT.map((x) => Object.assign({}, x, { onSelect: () => draw(x.label) })) })));
+    put('sPhone', K.phone(head, tb, rows, { tab: 1 }));
   }
 
   // ---------- how it's built ----------

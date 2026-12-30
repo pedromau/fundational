@@ -4,13 +4,15 @@
 import { TextArea, TextInput } from '../../src/components/Field.js';
 import { codeValue } from '../../src/naming.js';
 import { DescriptionList } from '../../src/components/Display.js';
+import { DataTable } from '../../src/components/Table.js';
+import { Select } from '../../src/components/Select.js';
 import { editorialKit, shell, chapter, sorted } from './kit.js';
 import { fieldKit, placementHtml, anatomyHtml, codeHtml } from './fieldkit.js';
 
 const DEF = 'Text area / Default label', FLOAT = 'Text area / Floating label';
 const LONG = 'Refresh the logo, colours and type for the spring launch. Keep the current name. The new look goes on the website first, then on the app and the printed material.';
 
-const LONGER = LONG + '\n\nConcepts in March, final files in April. Ana leads the design, Tomás the website, and Sam the printed material.';
+const LONGER = LONG + '\n\nConcepts in March, final files in April. Ana leads the design, Tomás the website, and Sam the printed material.\n\nBudget and suppliers are in the brief. Questions go to the project channel, not to email.';
 const WORDS = [
   ['Label', 'Names what to write. Always visible.'],
   ['Placeholder', 'What to write about. Never instructions.'],
@@ -55,9 +57,9 @@ const PAGE = shell({
     chapter({ no: 5, id: 'ed-screens', title: 'In context', attrs: 'data-id="ctxCh"', lead: 'Beside the fields it belongs with, at the width of the answer.', body: `
       <div class="pair gap">
         <figure><div class="stage" data-id="sCard"></div>
-          <figcaption class="cap"><span class="text-heading-xs-strong">In a card</span><p class="text-body-md">A note with its own action.</p></figcaption></figure>
+          <figcaption class="cap"><span class="text-heading-xs-strong">On a detail page</span><p class="text-body-md">A note under what it is about, with its own action.</p></figcaption></figure>
         <figure data-id="sPhoneFig"><div class="stage" data-id="sPhone"></div>
-          <figcaption class="cap"><span class="text-heading-xs-strong">Mobile</span><p class="text-body-md">Label inside, full width.</p></figcaption></figure>
+          <figcaption class="cap"><span class="text-heading-xs-strong">Mobile</span><p class="text-body-md">Label inside, full width, as tall as the message needs.</p></figcaption></figure>
       </div>` }) +
     anatomyHtml(6),
   code: codeHtml('TextArea', { propsAlso: 'Text input takes the same props.' }),
@@ -93,6 +95,8 @@ export function mountTextAreaPage(host) {
   function height() {
     put('hA', live({ label: 'Summary', placeholder: 'What is this project about?' }));
     put('hB', live({ label: 'Summary', value: LONGER }));
+    // both fields start at the top of their stage, so the labels line up and the grown one plainly reads taller
+    for (const id of ['hA', 'hB']) { $(id).style.alignContent = 'start'; $(id).style.alignItems = 'start'; }
   }
   function heightMeasure() {
     const h = (id) => { const f = $(id).querySelector('[data-component]'); return f ? Math.round(H.box(f).getBoundingClientRect().height) : ''; };
@@ -104,9 +108,10 @@ export function mountTextAreaPage(host) {
     const T = [
       ['Character count', 'Only with a limit. Counts as people type.', () => [live({ label: 'Bio', value: 'Designer in Berlin. I work on brands and interfaces.', maxLength: 160 })]],
       ['Optional', 'Mark whichever is fewer: required or optional.', () => [live({ label: 'Notes for the team', placeholder: 'Anything else to know', optional: true })]],
-      axis(c, 'State').includes('Error') && ['Error', 'Says what to add, not that it’s wrong.', () => [live({ label: 'Reason for the change', value: 'Update', State: 'Error', message: 'Add a sentence on what changes and why.' })]],
+      axis(c, 'State').includes('Error') && ['Error', 'Says what to add, not that it’s wrong.', () => [live({ label: 'Reason for the change', value: 'Fix', State: 'Error', message: 'Add a sentence on what changes and why.' })]],
       axis(c, 'State').includes('Read Only') && ['Read only', 'Text that can be copied, not changed.', () => [live({ label: 'Original brief', value: 'A new look for the spring launch, ready for the website in May.', State: 'Read Only' })]],
     ].filter(Boolean);
+    $('extras').style.gridTemplateColumns = 'repeat(2, minmax(0, 1fr))';
     $('extras').replaceChildren(...T.map(([n, why, make]) => {
       const t = el('figure', 'tile'), st = el('div', 'stage paper fields');
       st.append(...make()); t.append(st);
@@ -117,16 +122,21 @@ export function mountTextAreaPage(host) {
 
   function scenes() {
     const hasB = !!K.bset('Text', 'Brand');
-    const note = K.stack(live({ label: 'Note', placeholder: 'Add a note for the client', maxLength: 500 }));
-    if (hasB) note.insertAdjacentHTML('beforeend', '<div class="acts end" style="display:flex;justify-content:flex-end;gap:var(--space-8)">' + K.N('Cancel', 'Ghost', { size: 'Small' }) + K.btn('Save note', { size: 'Small' }) + '</div>');
-    const card = K.card({ '✏️ Title': 'Invoice INV-2041', Subtitle: true, '✏️ Subtitle': 'Northwind Studio' }, note);
-    card.style.maxWidth = 'var(--d-span6)';
-    put('sCard', card);
+    // an invoice: its lines, then a note for the client under them, with the note's own Small action
+    const lines = DataTable({ caption: 'Lines', Size: 'Small', rows: [{ t: 'Brand workshop', q: '2 days', a: '€3,200' }, { t: 'Logo and type', q: '1', a: '€4,800' }, { t: 'Website templates', q: '6', a: '€2,400' }],
+      columns: [{ key: 't', label: 'Item', grow: 2 }, { key: 'q', label: 'Quantity' }, { key: 'a', label: 'Amount', type: 'Number' }] });
+    lines.classList.add('ds-fluid');
+    const end = K.formEnd(); if (hasB) end.innerHTML = K.N('Cancel', 'Outline', { size: 'Small' }) + K.btn('Save note', { size: 'Small' });
+    const note = K.card(null, K.stack(live({ label: 'Note for the client', value: 'Thanks for a smooth project. Payment within 30 days, as agreed.', maxLength: 500 }), end), { Header: false });
+    const send = hasB ? K.btnEl('Send invoice', { size: 'Small' }) : null;
+    put('sCard', K.screen({ current: 'Invoices', crumbs: ['Invoices', 'INV-2041'], title: 'INV-2041', sub: 'Northwind Studio · €10,400', actions: [send], main: [K.card(null, lines, { Header: false }), note] }));
     $('sPhoneFig').hidden = !flt();
     if (flt()) {
       const head = el('div', 'ed-head'); head.append(el('div', 'text-heading-md-strong', 'Send feedback'), el('div', 'text-body-md mut', 'We read every message.'));
       const go = hasB ? K.btnEl('Send', { fill: true }) : null;
-      put('sPhone', K.phone(head, live({ labelPlacement: 'inside', label: 'Your message', value: 'The export to PDF keeps the old logo on the cover page.' }), go));
+      const topic = H.wrap(Select({ labelPlacement: 'inside', label: 'Topic', value: 'Something isn’t working', options: ['Something isn’t working', 'An idea', 'A question about billing'] }));
+      const msg = live({ labelPlacement: 'inside', label: 'Your message', value: 'The export to PDF keeps the old logo on the cover page. It started after Monday’s update. Every project I tried does it.' });
+      put('sPhone', K.phone(head, K.stack(topic, msg), go));
     }
   }
 
@@ -186,9 +196,9 @@ export function mountTextAreaPage(host) {
       K.a11y(A11Y); K.kin(KIN); K.figma(def().nodeId);
     },
     measure(design) {
-      if (design) { heightMeasure(); H.anatomy({}); H.sizes({ label: 'Note', placeholder: 'Add a note' }, { Medium: 'Default. Touch screens.', Small: 'Dense layouts, pointer devices.' }); H.states((s) => ({ label: 'Summary', value: /Enabled|Hovered|Focused/.test(s) ? '' : 'A new look for the spring launch.', placeholder: 'What is this project about?', message: s === 'Error' ? 'Add a sentence on what changes.' : s === 'Success' ? 'Saved.' : '' }), STATE_NOTE); }
-      else if (K.isOpen('ed-tokens')) H.tokenTables(() => ({ label: 'Summary', value: 'A new look for the spring launch.', placeholder: 'What is this project about?' }));
+      if (design) { heightMeasure(); H.anatomy({}); H.sizes({ label: 'Note', placeholder: 'Add a note' }, { Medium: 'Default. Touch screens.', Small: 'Dense layouts, pointer devices.' }); H.states((s) => ({ label: 'Summary', value: /Enabled|Hovered|Focused/.test(s) ? '' : 'Ready for the May launch.', placeholder: 'What is this project about?', message: s === 'Error' ? 'Add a sentence on what changes.' : s === 'Success' ? 'Saved.' : '' }), STATE_NOTE); }
+      else if (K.isOpen('ed-tokens')) H.tokenTables(() => ({ label: 'Summary', value: 'Ready for the May launch.', placeholder: 'What is this project about?' }));
     },
-    onPick(k, v) { H.PICK[k] = v; if (K.isOpen('ed-tokens')) H.tokenTables(() => ({ label: 'Summary', value: 'A new look for the spring launch.', placeholder: 'What is this project about?' })); },
+    onPick(k, v) { H.PICK[k] = v; if (K.isOpen('ed-tokens')) H.tokenTables(() => ({ label: 'Summary', value: 'Ready for the May launch.', placeholder: 'What is this project about?' })); },
   });
 }

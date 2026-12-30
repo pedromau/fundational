@@ -8,10 +8,11 @@ const KINDS = {
   'First use': ['No projects yet', 'Projects keep your files and people together.', 'Folder', { label: 'New project', icon: 'Plus' }, 'Nothing made yet: say what goes here and how to start.'],
   'No results': ['No results for “brief”', 'Try another word or clear the filters.', 'Search', { label: 'Clear filters' }, 'A search or filter found nothing: offer the way back.'],
   Error: ['Couldn’t load your files', 'Check your connection and try again.', 'TriangleAlert', { label: 'Try again', icon: 'RefreshCw' }, 'Something failed: say so plainly, offer a retry.'],
-  'No access': ['You don’t have access', 'Ask a workspace admin to add you.', 'Lock', { label: 'Request access' }, 'It exists, but not for this person.'],
+  // its way forward is a quieter, second action: one brand action per view
+  'No access': ['You don’t have access', 'Ask a workspace admin to add you.', 'Lock', undefined, 'It exists, but not for this person.', { label: 'Request access' }],
 };
 const kinds = (h) => Object.keys(KINDS).filter((k) => h.K.has('Empty state ' + k.toLowerCase()));
-const E = (h, k, o = {}) => { const [title, description, icon, primary] = KINDS[k]; return EmptyState(Object.assign({ Kind: k, title, description, icon: h.ic(icon), primary }, o)); };
+const E = (h, k, o = {}) => { const [title, description, icon, primary, , secondary] = KINDS[k]; return EmptyState(Object.assign({ Kind: k, title, description, icon: h.ic(icon), primary, secondary }, o)); };
 
 export const mountEmptyStatePage = simplePage({
   set: (K) => ['Empty state first use', 'Empty state'].find((n) => K.has(n)), importName: 'EmptyState', comp: 'EmptyState',
@@ -20,23 +21,27 @@ export const mountEmptyStatePage = simplePage({
   // the projects page of a new workspace: the empty state fills the area the list will take, its action the only one
   hero: (h) => { const b = h.el('div'); b.style.cssText = 'display:grid;place-items:center;padding:var(--space-64) 0'; b.append(E(h, 'First use')); return h.K.screen({ current: 'Projects', title: 'Projects', sub: 'Design team', main: h.K.card(null, b, { Header: false }) }); },
   chapters: [
-    { id: 'ed-why', title: 'Why it’s empty', lead: 'Each reason has its own set and its own words.', blocks: [{ cols: 2, lineup: (h) => kinds(h).map((k) => [E(h, k, { Size: 'Small' }), k, KINDS[k][4]]) }] },
+    { id: 'ed-why', title: 'Why it’s empty', lead: 'Each reason has its own set and its own words.', blocks: [0, 2].map((i) => ({ top: true, pair: (h) => kinds(h).slice(i, i + 2).map((k) => [E(h, k, { Size: 'Small' }), k, KINDS[k][4]]) })) },
     { id: 'ed-words', title: 'The words', lead: 'A title that says what happened, a line that says what to do.', blocks: [{ lineup: (h) => [
       [E(h, 'No results', { Size: 'Small', primary: undefined }), 'Name the search', 'Repeat what was searched, so people see the typo.'],
-      [E(h, 'Error', { Size: 'Small', description: 'Check your connection and try again.' }), 'No blame, no codes', '“Couldn’t load”, not “Error 503”.'],
-      [E(h, 'First use', { Size: 'Small', description: '', primary: undefined }), 'Title alone', 'When the title says it all.'],
-    ] }] },
+      [E(h, 'Error', { Size: 'Small', title: 'Couldn’t load the comments', description: 'Check your connection and try again.' }), 'No blame, no codes', '“Couldn’t load”, not “Error 503”.'],
+      [E(h, 'First use', { Size: 'Small', title: 'Nothing due this week', icon: h.ic('CalendarCheck', 'Check'), description: '', primary: undefined }), 'Title alone', 'When nothing needs doing and the title says it all.'],
+    ], top: true }] },
     { id: 'ed-actions', title: 'Actions', lead: 'One way forward; a second only when it’s really an alternative.', blocks: [{ lineup: (h) => [
-      [E(h, 'First use', { Size: 'Small' }), 'One action', 'Default.'],
-      [E(h, 'First use', { Size: 'Small', secondary: { label: 'Import' } }), 'Two', 'Start new, or bring what exists.'],
-      [E(h, 'No access', { Size: 'Small', primary: undefined }), 'None', 'When there’s nothing to do here.'],
-    ] }] },
+      [E(h, 'First use', { Size: 'Small', title: 'No invoices yet', description: 'Invoices you send show here.', icon: h.ic('FileText', 'Folder'), primary: { label: 'New invoice', icon: 'Plus' } }), 'One action', 'Default.'],
+      [E(h, 'First use', { Size: 'Small', title: 'No contacts yet', description: 'Add people one by one, or bring a list.', icon: h.ic('Users', 'Folder'), primary: { label: 'New contact', icon: 'Plus' }, secondary: { label: 'Import' } }), 'Two', 'Start new, or bring what exists.'],
+      [E(h, 'First use', { Size: 'Small', title: 'The archive is empty', description: 'Projects you archive show here.', icon: h.ic('Archive', 'Folder'), primary: undefined }), 'None', 'When there’s nothing to do here.'],
+    ], top: true }] },
     { id: 'ed-screens', title: 'In context', lead: 'In the area that is empty, never the whole page when the rest works.', blocks: [{ pair: (h) => {
-      const search = h.el('div', 'lines'); search.style.gap = 'var(--space-24)';
+      // a files page at tablet width: the search as typed, the empty result in the list's card
+      const search = h.el('div', 'lines'); search.style.gap = 'var(--space-16)';
       try { search.append(h.fluid(SearchInput({ label: 'Search files', value: 'brief', Size: 'Small' }))); } catch (e) { /* the search needs its set */ }
-      const res = h.el('div'); res.style.cssText = 'display:grid;place-items:center;padding:var(--space-32) 0'; res.append(E(h, 'No results', { Size: 'Small' })); search.append(res);
-      const ph = h.el('div'); ph.style.cssText = 'display:grid;place-items:center;min-height:calc(var(--space-64) * 5)'; ph.append(E(h, 'Error', { Size: 'Small' }));
-      return [[((f) => { f.querySelector('.scr-page').setAttribute('data-breakpoint', 'tablet'); return f; })(h.K.screen({ nav: false, title: 'Files', sub: '0 found', main: search })), 'Search results', 'Under the search, which stays as typed.'], [h.K.phone(h.phoneHead('Files'), ph), 'Mobile', 'A screen that couldn’t load, with its retry.']];
+      const res = h.el('div'); res.style.cssText = 'display:grid;place-items:center;padding:var(--space-48) 0'; res.append(E(h, 'No results', { Size: 'Small' }));
+      search.append(h.K.card(null, res, { Header: false }));
+      // on a phone: the page's search and tab bar stay; only the list area shows the error
+      const ph = h.el('div'); ph.style.cssText = 'display:grid;place-items:center;padding:var(--space-64) 0'; ph.append(E(h, 'Error', { Size: 'Small' }));
+      let ps = null; try { ps = h.fluid(SearchInput({ label: 'Search files', placeholder: 'Search files' })); } catch (e) { /* the search needs its set */ }
+      return [[h.K.screen({ breakpoint: 'tablet', links: ['Home', 'Files', 'Team'], current: 'Files', title: 'Files', sub: 'No match in 128 files', main: search }), 'Search results', 'Under the search, which stays as typed.'], [h.K.phone(h.phoneHead('Files'), ps, ph), 'Mobile', 'A list that couldn’t load, with its retry; the rest of the screen still works.']];
     } }] },
   ],
   anatomy: { make: (h) => E(h, 'First use', { secondary: { label: 'Import' } }), width: 0.4, scale: 1.4, parts: (r, h) => [

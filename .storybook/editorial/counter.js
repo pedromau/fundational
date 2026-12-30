@@ -14,7 +14,9 @@ const COLOUR = {
   accent: [6, 'A second highlight.'], inverse: [9, 'On dark or strong areas.'],
 };
 const MAIN = ['brand', 'danger', 'neutral'], MORE = ['success', 'warning', 'info', 'accent'];
-const STYLE = { Solid: 'Default. Must be noticed.', Strong: 'Deeper, for a highlight.', Soft: 'Calm lists with many counts.', Outline: 'The quietest.', Dot: 'Danger only: new, no number.' };
+const STYLE = { Solid: 'Default. Must be noticed.', Strong: 'Deeper, for a highlight.', Moderate: 'Quieter than Solid, for counts that inform.', Soft: 'Calm lists with many counts.', Subtle: 'Calm lists with many counts.', Outline: 'The quietest.', Dot: 'Danger only: new, no number.' };
+// what each colour counts, as a row a product would show
+const WORD = { brand: 'Inbox', danger: 'Failed', neutral: 'Files', success: 'Approved', warning: 'Due soon', info: 'Updates', accent: 'Featured', inverse: 'Unread' };
 const NUMBER = [
   ['Up to 99', 'The number as it is.'],
   ['Past the limit', '“99+”. The name keeps the real number.'],
@@ -54,9 +56,9 @@ const PAGE = shell({
     chapter({ no: 5, id: 'ed-screens', title: 'In context', lead: 'One colour per meaning across the screen.', body: `
       <div class="pair gap">
         <figure><div class="stage" data-id="sTabs"></div>
-          <figcaption class="cap"><span class="text-heading-xs-strong">Tabs</span><p class="text-body-md">Small counts, the current tab’s too.</p></figcaption></figure>
+          <figcaption class="cap"><span class="text-heading-xs-strong">A side menu</span><p class="text-body-md">What waits in each place, at the end of its row.</p></figcaption></figure>
         <figure><div class="stage" data-id="sPhone"></div>
-          <figcaption class="cap"><span class="text-heading-xs-strong">Mobile</span><p class="text-body-md">On the person’s photo, ringed so it reads.</p></figcaption></figure>
+          <figcaption class="cap"><span class="text-heading-xs-strong">Mobile</span><p class="text-body-md">Unread counts on an inbox, beside the time.</p></figcaption></figure>
       </div>` }) +
     chapter({ no: 6, id: 'ed-built', title: 'Anatomy', lead: 'Measured from the component.', body: `
       <div class="stage anat" data-id="anat"></div>
@@ -105,7 +107,7 @@ export function mountCounterPage(host) {
   const colours = () => Object.keys(COLOUR).filter((c) => set(c));
   const base = () => set('brand') || set('neutral');
   const axis = (c, k) => (c && c.properties.variants[k] ? c.properties.variants[k].values : []);
-  const STYLE_ORDER = ['Solid', 'Strong', 'Soft', 'Outline', 'Dot'];
+  const STYLE_ORDER = ['Solid', 'Strong', 'Moderate', 'Soft', 'Subtle', 'Outline', 'Dot'];
   const allStyles = () => [...new Set(colours().flatMap((c) => axis(set(c), 'Style')))].sort((a, b) => (STYLE_ORDER.indexOf(a) + 99) % 99 - (STYLE_ORDER.indexOf(b) + 99) % 99);
   // the drawn number: the element whose own text is the count
   const numOf = (r) => { if (!r) return null; const all = [r, ...r.querySelectorAll('*')]; return all.reverse().find((x) => [...x.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())) || null; };
@@ -114,6 +116,8 @@ export function mountCounterPage(host) {
   const caps = (id, list) => { $(id).style.setProperty('--n', list.length); $(id).innerHTML = list.map(([n, why]) => '<div><span class="text-heading-xs-strong">' + n + '</span><p class="text-body-md">' + why + '</p></div>').join(''); };
   const C = (color, count, o = {}) => Counter(Object.assign({ color, count, label: count + ' new' }, o));
   const cap1 = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+  // a counter beside the word it counts, the way it is used
+  const line = (word, node, strong) => { const r = el('div'); r.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:var(--space-16);min-width:160px'; const w = el('span', strong === false ? 'text-body-md mut' : 'text-body-md', word); if (strong === 'on') w.style.color = 'var(--foreground-neutral-on-strong)'; r.append(w); if (node) r.append(node); return r; };
   const ic = (n) => (n && K.hasIcon(n) ? n : undefined);
 
   // ---------- the page ----------
@@ -139,27 +143,26 @@ export function mountCounterPage(host) {
       const have = list.filter((c) => set(c));
       const fig = $(id).closest('figure'); fig.hidden = !have.length; if (head) $(head).hidden = !have.length;
       $(id).style.setProperty('--n', have.length);
-      put(id, have.map((c) => C(c, COLOUR[c][0])));
+      put(id, have.map((c) => line(WORD[c], C(c, COLOUR[c][0]))));
       caps(capId, have.map((c) => [cap1(c), COLOUR[c][1]]));
     };
     row('cMain', 'cMainCaps', MAIN);
     row('cMore', 'cMoreCaps', MORE, 'cMoreHead');
     const inv = set('inverse'), S = axis(inv, 'Style').filter((s) => s === 'Solid');
     $('cInvHead').hidden = $('cInvFig').hidden = !inv;
-    if (inv) { $('cInv').style.setProperty('--n', S.length); put('cInv', S.map((s) => C('inverse', 9, { Style: s }))); caps('cInvCaps', S.map((s) => ['Inverse', 'Stands out on the strong fill.'])); }
+    if (inv) { $('cInv').style.setProperty('--n', S.length); put('cInv', S.map((s) => line(WORD.inverse, C('inverse', 9, { Style: s }), 'on'))); caps('cInvCaps', S.map((s) => ['Inverse', 'Stands out on the strong fill.'])); }
   }
 
   function style() {
     const S = allStyles();
     $('styles').style.setProperty('--n', S.length);
-    put('styles', S.map((s) => { const c = axis(set('brand'), 'Style').includes(s) ? 'brand' : colours().find((x) => axis(set(x), 'Style').includes(s)); return C(c, 3, { Style: s, label: s === 'Dot' ? 'New' : '3 new' }); }));
+    put('styles', S.map((s) => { const c = axis(set('brand'), 'Style').includes(s) ? 'brand' : colours().find((x) => axis(set(x), 'Style').includes(s)); return line(s === 'Dot' ? 'Alerts' : 'Inbox', C(c, 3, { Style: s, label: s === 'Dot' ? 'New' : '3 new' })); }));
     caps('styleCaps', S.map((s) => [s, STYLE[s] || '']));
   }
 
   function number() {
     $('number').style.setProperty('--n', 3);
-    const zero = el('span', 'text-body-md mut', 'Archive');
-    put('number', [C('brand', 8), C('danger', 128, { label: '128 alerts' }), zero]);
+    put('number', [line('Inbox', C('brand', 8)), line('Mentions', C('danger', 128, { label: '128 mentions' })), line('Archive', null, false)]);
     caps('numberCaps', NUMBER);
   }
 
@@ -175,15 +178,17 @@ export function mountCounterPage(host) {
 
   function scenes() {
     // a tasks page: the tabs carry their counts, the current tab's list under them
-    const mine = List({ Size: 'Small', items: [{ title: 'Review the launch film', subtitle: 'Product tour · Friday' }, { title: 'Send the brand guidelines', subtitle: 'Brand refresh · Thursday' }, { title: 'Approve invoice INV-2042', subtitle: 'Atlas Partners · today' }, { title: 'Book the offsite venue', subtitle: 'Team offsite · next week' }] });
-    const tabs = Tabs({ label: 'Tasks', tabs: [{ label: 'Assigned to me', count: 4, content: mine }, { label: 'Waiting', count: 2, content: '' }, { label: 'Done', content: '' }] });
-    put('sTabs', ((f) => { f.querySelector('.scr-page').setAttribute('data-breakpoint', 'tablet'); return f; })(K.screen({ nav: false, crumbs: ['Projects', 'Spring launch'], title: 'Tasks', sub: '6 open', main: tabs })));
-    const head = el('div', 'lines');
-    head.innerHTML = '<span class="text-heading-md-strong">Messages</span><span class="text-body-md mut">2 unread</span>';
-    const people = [['Ana Silva', 2], ['Ben Okafor'], ['Chen Li', 1]];
-    const body = el('div', 'lines'); body.style.gap = 'var(--space-16)';
-    people.forEach(([n, c]) => { const r = el('div'); r.style.cssText = 'display:flex;align-items:center;gap:var(--space-12)'; r.append(Avatar({ name: n, count: c, ring: c != null, decorative: false }), el('span', 'text-body-md' + (c ? '-strong' : ''), n)); body.append(r); });
-    put('sPhone', K.phone(head, body));
+    // approvals: the side menu carries what waits in each place, the list of the current one beside it
+    const nav = List({ Size: 'Small', label: 'Places', items: [['Inbox', 'Inbox', 3], ['Approvals', 'CircleCheck', 2], ['Files', 'Folder'], ['Archive', 'Archive']].map(([title, icon, n], i) => ({ title, icon: ic(icon), counter: n, href: '#', selected: i === 1 })) });
+    const wait = List({ items: [['Invoice INV-2042', 'Atlas Partners · 1,240 €'], ['Brand guidelines v3', 'Ana Silva · for review']].map(([title, subtitle], i, a) => ({ title, subtitle, chevron: true, href: '#', divider: i < a.length - 1 })) });
+    const g = el('div'); g.style.cssText = 'display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:var(--layout-gutter);align-items:start';
+    g.append(K.card(null, quiet(nav), { Header: false, Padding: 'Small' }), K.card({ '✏️ Title': 'Waiting for you', Size: 'Small' }, quiet(wait)));
+    put('sTabs', K.screen({ links: ['Home', 'Approvals', 'Team'], current: 'Approvals', title: 'Approvals', sub: '2 waiting for you', main: g }));
+    // an inbox: each conversation with its photo, a line of the last message, the time, and its unread count
+    const head = el('div', 'ed-head'); head.append(el('div', 'text-heading-md-strong', 'Messages'), el('div', 'text-body-md mut', '3 unread'));
+    const rows = [['Ana Silva', 'Can you check the cover before Friday?', '10:42', 2], ['Ben Okafor', 'Thanks, the files are in the folder.', '09:15'], ['Chen Li', 'The client liked the second option.', 'Yesterday', 1], ['Dana Ruiz', 'See you at the workshop.', 'Mon'], ['Elif Kaya', 'Sent the invoice.', 'Mon'], ['Femi Ade', 'Running ten minutes late.', 'Sun']];
+    const inbox = List({ items: rows.map(([n, t, d, c], i, a) => ({ title: n, subtitle: t, value: d, counter: c, avatar: n.split(' ').map((x) => x[0]).join(''), divider: i < a.length - 1 })) });
+    put('sPhone', K.phone(head, quiet(inbox)));
   }
 
   // ---------- how it's built: measured on what is drawn ----------

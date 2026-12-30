@@ -7,6 +7,7 @@ import { CardReveal } from '../../src/components/Display.js';
 import { codeValue } from '../../src/naming.js';
 import { editorialKit, shell, esc, sorted, ORDER, chapter, bySize, quiet, kv, PLAYGROUND } from './kit.js';
 import { photo, putPhoto } from './photos.js';
+import { DataTable } from '../../src/components/Table.js';
 
 // ---------- guidance (the only hand-written part; reference copy) ----------
 const STYLE = { Outline: ['On the page', 'Default. An edge, no shadow.'], Elevated: ['Over busy areas', 'Lifted by a shadow.'], Filled: ['Inside another surface', 'A tint, no edge.'] };
@@ -56,7 +57,7 @@ const PAGE = shell({
       <div class="pair gap" data-id="photos"></div>` }) +
     chapter({ no: 6, id: 'ed-screens', title: 'In context', lead: 'A card can hold a whole task.', body: `
       <figure><div class="stage" data-id="sForm"></div>
-        <figcaption class="cap"><span class="text-heading-xs-strong">A task in a card</span><p class="text-body-md">Large padding, its fields and one action.</p></figcaption></figure>` }) +
+        <figcaption class="cap"><span class="text-heading-xs-strong">A task beside the content</span><p class="text-body-md">The invite in its own card, its one action at the end.</p></figcaption></figure>` }) +
     chapter({ no: 7, id: 'ed-built', title: 'Anatomy', lead: 'Measured from the component.', body: `
       <div class="stage anat cdanat" data-id="anat"></div>
       <ol class="parts" data-id="parts"></ol>
@@ -121,16 +122,16 @@ export function mountCardPage(host) {
   }
 
   function hero() {
-    const projects = [['Brand refresh', '12 tasks · due Friday'], ['Quarterly report', '8 pages · updated today'], ['Team offsite', 'Planning · next week']];
+    const projects = [['Loft room', 'Seats 12 · free after 14:00'], ['Quiet lounge', 'Seats 6 · free now'], ['Studio corridor', '4 desks · free tomorrow']];
     const g = el('div', 'cdhero');
-    projects.forEach(([t, s], i) => g.append(card({ href: '#', Arrow: true, media: photo(['shelf', 'room', 'harbour'][i], 800), Slot: false, Style: 'Elevated', header: { '✏️ Title': t, Subtitle: true, '✏️ Subtitle': s } })));
+    projects.forEach(([t, s], i) => g.append(card({ href: '#', Arrow: true, media: photo(['loft', 'lounge', 'studio'][i], 800), Slot: false, Style: 'Elevated', header: { '✏️ Title': t, Subtitle: true, '✏️ Subtitle': s } })));
     $('hero').className = 'stage canvas cdherostage';
     put('hero', g);
   }
 
   function styles() {
     const S = sorted('Style', axis(def(), 'Style'));
-    put('styles', S.map((s) => fig(card({ Style: s, header: { '✏️ Title': 'Storage', Size: 'Small' }, content: body('8.2 GB of 12 GB used.') }), s + ': ' + (STYLE[s] || [''])[0].toLowerCase(), (STYLE[s] || ['', ''])[1], s === 'Elevated' ? '' : 'paper')));
+    put('styles', S.map((s) => fig(card({ Style: s, header: { '✏️ Title': 'Team plan', Size: 'Small' }, content: body('12 of 20 seats used. Renews on 1 February.') }), s + ': ' + (STYLE[s] || [''])[0].toLowerCase(), (STYLE[s] || ['', ''])[1], '')));
     $('styles').style.setProperty('--n', S.length);
   }
 
@@ -138,7 +139,7 @@ export function mountCardPage(host) {
     const link = card({ href: '#', Arrow: true, header: { '✏️ Title': 'Quarterly report', Subtitle: true, '✏️ Subtitle': '8 pages · updated today' }, content: body('Results, highlights and what comes next.') });
     const box = card({ header: { '✏️ Title': 'Upgrade your plan', Subtitle: true, '✏️ Subtitle': 'More storage and admin controls' },
       content: [body('Everyone in the workspace gets it.'), actions(K.btnEl('Upgrade', { size: 'Small' }), K.btnEl('Details', { color: 'Neutral', style: 'Ghost', size: 'Small' }))] });
-    put('kinds', [fig(link, KIND[0][0], KIND[0][1], 'paper'), fig(box, KIND[1][0], KIND[1][1], 'paper')]);
+    put('kinds', [fig(link, KIND[0][0], KIND[0][1], ''), fig(box, KIND[1][0], KIND[1][1], '')]);
   }
 
   function recipes() {
@@ -151,13 +152,13 @@ export function mountCardPage(host) {
     const keys = ['Icon tile', 'Avatar', 'Date', 'Eyebrow'];
     const list = R.map(([h], i) => [h, i]).filter(([, i]) => hasHead(keys[i]));
     $('recipes').style.setProperty('--n', Math.min(list.length, 2));
-    put('recipes', list.map(([h, i]) => fig(card({ Slot: false, header: h }), RECIPES[i][0], RECIPES[i][1], 'paper')));
+    put('recipes', list.map(([h, i]) => fig(card({ Slot: false, header: h }), RECIPES[i][0], RECIPES[i][1], '')));
   }
 
   function pictures() {
     const L = axis(def(), 'Layout');
-    const f = (l) => card({ media: photo('ceramics', 800), Layout: l, header: { '✏️ Title': 'Team offsite', Subtitle: true, '✏️ Subtitle': 'Thursday · all day' }, content: body('Planning, workshops and dinner together.') });
-    put('pictures', L.map((l) => fig(f(l), PICTURE.find((x) => x[0] === l)[0], PICTURE.find((x) => x[0] === l)[1], 'paper')));
+    const f = (l) => card({ media: photo('lake', 800), Layout: l, header: { '✏️ Title': 'Team offsite', Subtitle: true, '✏️ Subtitle': 'Thursday · all day' }, content: body('Planning by the lake, a walk, dinner together.') });
+    put('pictures', L.map((l) => fig(f(l), PICTURE.find((x) => x[0] === l)[0], PICTURE.find((x) => x[0] === l)[1], '')));
   }
 
   function photos() {
@@ -169,37 +170,36 @@ export function mountCardPage(host) {
     $('photos').style.gridTemplateColumns = 'repeat(' + Math.min(list.length, 3) + ', 1fr)';
     put('photos', list.map(([n, st]) => {
       const c = K.comp(n), t = c.properties.texts, p = st ? { State: st } : {};
-      if ('✏️ Title' in t) p['✏️ Title'] = n === 'Card image' ? 'Brand refresh' : 'Everything your team needs';
-      if ('✏️ Eyebrow' in t) p['✏️ Eyebrow'] = 'Case study';
-      if ('✏️ Description' in t) p['✏️ Description'] = '12 tasks · due Friday';
+      if ('✏️ Title' in t) p['✏️ Title'] = n === 'Card image' ? 'A week in the forest' : 'Everything your team needs';
+      if ('✏️ Eyebrow' in t) p['✏️ Eyebrow'] = 'Story';
+      if ('✏️ Description' in t) p['✏️ Description'] = 'How the team planned its first retreat';
       if ('✏️ Label' in t) p['✏️ Label'] = 'GUIDES';
       if ('✏️ Link' in t) p['✏️ Link'] = 'Read the guide';
       if (n === 'Card reveal') {
-        const r = CardReveal({ label: 'GUIDES', title: 'Everything your team needs', link: 'Read the guide', image: photo('harbour', 900) });
+        const r = CardReveal({ label: 'GUIDES', title: 'Everything your team needs', link: 'Read the guide', image: photo('office', 900) });
         r.classList.add('ds-fluid'); if (st) r.dataset.state = 'hovered';
         return fig(r, st ? 'Card reveal, hovered or focused' : 'Card reveal, at rest', st ? 'The photo fades in and the words turn white over the scrim. On touch screens it always shows.' : 'Quiet until you point at it: hover it, or Tab to it.', 'paper');
       }
-      const r = K.render(n, p, { tag: 'a' }); r.href = '#'; r.classList.add('ds-fluid'); putPhoto(r, 'city');
+      const r = K.render(n, p, { tag: 'a' }); r.href = '#'; r.classList.add('ds-fluid'); putPhoto(r, 'forest');
       return fig(r, PHOTO_CARDS[n][0], PHOTO_CARDS[n][1], 'paper');
     }));
   }
 
   function scenes() {
-    const pad = axis(def(), 'Padding').includes('Large') ? 'Large' : undefined;
-    const send = K.btnEl('Send invite', {}); send.style.width = '100%'; send.style.justifyContent = 'center';
-    const form = el('div', 'cdform');
-    form.append(quiet(TextInput({ label: 'Email', type: 'email', placeholder: 'name@example.com' })), quiet(TextInput({ label: 'Name', autocomplete: 'name' })), send);
-    const c = card({ Padding: pad, header: { '✏️ Title': 'Invite a teammate', Subtitle: true, '✏️ Subtitle': 'They can see and edit this project.' }, content: form });
-    c.style.maxWidth = 'var(--d-span5)';
-    put('sForm', c);
-    $('sForm').className = 'stage canvas cdcentre';
+    // a team page: the members in a table, the invite as a card beside it, its fields and one action at its end
+    const form = K.stack(quiet(TextInput({ label: 'Name', value: 'Rui Santos' })), quiet(TextInput({ label: 'Email', type: 'email', placeholder: 'name@example.com' })), K.formEnd(K.btnEl('Send invite')));
+    const c = card({ header: { '✏️ Title': 'Invite a teammate', Subtitle: true, '✏️ Subtitle': 'They can see and edit this project.' }, content: form });
+    const M = [['Ana Lima', 'ana@example.com', 'Owner'], ['Ben Carter', 'ben@example.com', 'Editor'], ['Hana Sato', 'hana@example.com', 'Editor'], ['Kofi Mensah', 'kofi@example.com', 'Viewer']];
+    const tbl = DataTable({ caption: 'Members', Size: 'Small', rows: M.map(([n, e, r]) => ({ n, e, r })), columns: [{ key: 'n', label: 'Name', type: 'Text + description', desc: 'e', grow: 2 }, { key: 'r', label: 'Role' }] });
+    tbl.classList.add('ds-fluid');
+    put('sForm', K.screen({ links: ['Home', 'Projects', 'Team'], current: 'Team', crumbs: ['Projects', 'Brand refresh'], title: 'Members', sub: '4 people on this project', main: tbl, side: c }));
   }
 
   // ---------- how it's built: measured on what is drawn ----------
   function anatomy() {
     const stage = $('anat');
     stage.innerHTML = '<div class="big"></div><svg class="ink"></svg>';
-    const c = card({ href: '#', Arrow: true, media: photo('shelf', 800), header: { '✏️ Title': 'Brand refresh', Subtitle: true, '✏️ Subtitle': '12 tasks · due Friday' }, content: body('New logo, colours and type for every product.') });
+    const c = card({ href: '#', Arrow: true, media: photo('desk', 800), header: { '✏️ Title': 'Brand refresh', Subtitle: true, '✏️ Subtitle': '12 tasks · due Friday' }, content: body('New logo, colours and type for every product.') });
     c.inert = true; c.setAttribute('aria-hidden', 'true');
     const big = stage.querySelector('.big'); big.appendChild(c);
     const w = Math.min(stage.clientWidth * 0.36, T('size-target-touch') * 9);
@@ -236,7 +236,7 @@ export function mountCardPage(host) {
     $('pads').style.setProperty('--n', S.length);
     $('pads').replaceChildren(...S.map((s) => {
       const d = el('div');
-      const c = card({ Padding: s, header: { '✏️ Title': 'Storage', Size: 'Small' }, content: body('8.2 GB of 12 GB used.') });
+      const c = card({ Padding: s, header: { '✏️ Title': 'Team plan', Size: 'Small' }, content: body('12 of 20 seats used. Renews on 1 February.') });
       d.innerHTML = '<div class="num"><b class="text-heading-sm-strong" data-h></b><span class="text-body-md">px</span></div><div data-f></div><div class="spec"><span class="text-body-md-strong" style="color:var(--d-text)">' + s + '</span><span class="text-body-md">' + (PAD_USE[s] || '') + '</span><span class="text-body-md" data-st></span></div>';
       d.querySelector('[data-f]').appendChild(c);
       return d;
@@ -262,7 +262,7 @@ export function mountCardPage(host) {
         vue: '<Card\n  href="/reports/q3"\n  arrow\n  :header="{ title: \'Quarterly report\', subtitle: \'8 pages · updated today\' }"\n/>',
         js: "Card({\n  href: '/reports/q3',\n  arrow: true,\n  header: { title: 'Quarterly report', subtitle: '8 pages · updated today' },\n});" },
       { t: 'With a picture', d: 'The picture’s address; beside the content in a wide column.',
-        live: () => card({ media: photo('room', 800), Layout: 'Horizontal', header: { '✏️ Title': 'Team offsite', Subtitle: true, '✏️ Subtitle': 'Thursday · all day' } }),
+        live: () => card({ media: photo('valley', 800), Layout: 'Horizontal', header: { '✏️ Title': 'Team offsite', Subtitle: true, '✏️ Subtitle': 'Thursday · all day' } }),
         react: '<Card\n  media={photoUrl}\n  layout="horizontal"\n  header={{ title: \'Team offsite\', subtitle: \'Thursday · all day\' }}\n/>',
         vue: '<Card\n  :media="photoUrl"\n  layout="horizontal"\n  :header="{ title: \'Team offsite\', subtitle: \'Thursday · all day\' }"\n/>',
         js: "Card({\n  media: photoUrl,\n  layout: 'horizontal',\n  header: { title: 'Team offsite', subtitle: 'Thursday · all day' },\n});" },

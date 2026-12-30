@@ -51,7 +51,7 @@ const PAGE = shell({
       <ol class="parts" data-id="parts"></ol>
       <div class="sub"><h3 class="text-heading-md-strong" data-id="sizesTitle">Sizes</h3><p class="text-body-lg" data-id="sizesNote"></p></div>
       <div class="sizes" data-id="sizes"></div>
-      <div class="sub"><h3 class="text-heading-md-strong">States</h3><p class="text-body-lg">Shown on the second option. The label against what is behind it: 4.5:1 minimum.</p></div>
+      <div class="sub"><h3 class="text-heading-md-strong">States</h3><p class="text-body-lg">Shown on the third option. The label against what is behind it: 4.5:1 minimum.</p></div>
       <div data-id="stateRows"></div>` }),
   code: `
     <section class="chapter" id="ed-examples" data-title="Examples">
@@ -109,6 +109,7 @@ export function mountSegmentedPage(host) {
 
   // tasks done per period: the figure, the comparison, and the bars under it
   const DATA = { Day: ['14', '3 more than yesterday', [3, 5, 2, 6, 4, 7, 5, 8]], Week: ['86', '12 more than last week', [9, 14, 11, 16, 12, 10, 14]], Month: ['342', '8% more than last month', [62, 71, 80, 74, 86, 90]] };
+const TICKS = { Day: ['9', '10', '11', '12', '13', '14', '15', '16'], Week: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], Month: ['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'] };
   function hero() {
     // an overview page: the period switch at the end of the header changes every figure on the page
     const SIDE = { Day: [['Opened', '9'], ['Overdue', '1'], ['Busiest', 'Ana Lima']], Week: [['Opened', '61'], ['Overdue', '4'], ['Busiest', 'Rui Costa']], Month: [['Opened', '298'], ['Overdue', '11'], ['Busiest', 'Rui Costa']] };
@@ -116,15 +117,17 @@ export function mountSegmentedPage(host) {
     cmp.style.margin = '0';
     bars.style.cssText = 'display:flex;align-items:flex-end;gap:var(--space-12);height:calc(var(--space-64) * 2);margin-top:var(--space-16)';
     bars.setAttribute('aria-hidden', 'true');
+    const ticks = el('div'); ticks.style.cssText = 'display:flex;gap:var(--space-12);margin-top:var(--space-8)'; ticks.setAttribute('aria-hidden', 'true');
     const sideBox = el('div');
     const draw = (p) => {
       const [n, c, b] = DATA[p]; fig.textContent = n; cmp.textContent = c; const mx = Math.max(...b);
-      bars.replaceChildren(...b.map((v, i) => { const d = el('div'); d.style.cssText = 'flex:1;border-radius:var(--radius-xs);transition:height var(--motion-duration-medium) var(--motion-ease-standard);background:' + (i === b.length - 1 ? 'var(--chart-1)' : 'var(--background-neutral-moderate)') + ';height:' + Math.round((v / mx) * 100) + '%'; return d; }));
+      bars.replaceChildren(...b.map((v, i) => { const d = el('div'); d.style.cssText = 'flex:1;border-radius:var(--radius-xs);transition:height var(--motion-duration-medium) var(--motion-ease-standard);background:' + (i === b.length - 1 ? 'var(--background-brand-default)' : 'var(--background-neutral-moderate)') + ';height:' + Math.round((v / mx) * 100) + '%'; return d; }));
+      ticks.replaceChildren(...TICKS[p].map((t) => { const d = el('span', 'text-body-xs mut', t); d.style.cssText = 'flex:1;text-align:center'; return d; }));
       sideBox.replaceChildren(DescriptionList({ Size: 'Small', items: SIDE[p].map(([label, value]) => ({ label, value })) }));
     };
-    const main = K.card({ '✏️ Title': 'Tasks completed', Size: 'Small' }, K.stack(fig, cmp, bars));
+    const main = K.card({ '✏️ Title': 'Tasks completed', Size: 'Small' }, K.stack(fig, cmp, K.stack(bars, ticks)));
     const side = K.card({ '✏️ Title': 'Also this period', Size: 'Small' }, sideBox);
-    const seg = SegmentedControl({ label: 'Period', options: P3, value: 'Week', onChange: draw });
+    const seg = SegmentedControl({ label: 'Period', options: P3, value: 'Week', Size: axis(set(), 'Size').includes('Small') ? 'Small' : undefined, onChange: draw });
     draw('Week');
     $('hero').classList.add('whole');
     put('hero', K.screen({ current: 'Home', links: ['Home', 'Projects', 'Reports', 'Team'], crumbs: ['Home', 'Overview'], title: 'Overview', sub: 'Design team · 6 people', actions: [seg], main, side }));
@@ -167,14 +170,16 @@ export function mountSegmentedPage(host) {
     fill('Team');
     const head = el('div'); head.style.cssText = 'display:flex;justify-content:space-between;align-items:center;gap:var(--space-16);flex-wrap:wrap;margin-bottom:var(--space-8)';
     head.append(el('span', 'text-heading-xs-strong', 'Projects'), quiet(SegmentedControl({ label: 'Show', options: ['Team', 'Mine'], value: 'Team', Size: sm, onChange: fill })));
-    put('sCard', K.card(null, K.stack(head, list), { Padding: 'Small', Header: false }));
-    const ph = el('div', 'ed-head'); ph.append(el('div', 'text-heading-md-strong', 'Calendar'), el('div', 'text-body-md mut', 'December'));
+    const card = K.card(null, K.stack(head, list), { Padding: 'Small', Header: false });
+    const due = K.card({ '✏️ Title': 'Due this week', Size: 'Small' }, DescriptionList({ Size: 'Small', items: [{ label: 'Launch email', value: 'Friday' }, { label: 'Pricing page', value: 'Thursday' }, { label: 'Interview notes', value: 'Monday' }] }), { Padding: 'Small' });
+    put('sCard', K.screen({ links: ['Home', 'Projects', 'Reports', 'Team'], current: 'Home', title: 'Good morning, Ana', sub: 'Three projects need you this week.', main: card, side: due }));
+    const ph = el('div', 'ed-head'); ph.append(el('div', 'text-heading-md-strong', 'Calendar'), el('div', 'text-body-md mut', 'Tuesday, 16 December'));
     const pill = axis(set(), 'Shape').includes('Pill') ? 'Pill' : undefined;
-    const ctl = quiet(SegmentedControl({ label: 'View', options: P3, value: 'Week', Shape: pill }));
+    const ctl = quiet(SegmentedControl({ label: 'View', options: P3, value: 'Day', Shape: pill }));
     ctl.style.width = '100%';
     const c = ctlOf(ctl), os = opts(ctl); if (c && os[0]) { c.style.width = '100%'; let p = os[0].parentElement; while (p && p !== c.parentElement) { p.style.width = '100%'; p = p.parentElement; } os.forEach((b) => { b.style.flex = '1'; b.style.justifyContent = 'center'; }); }
     const day = el('div'); day.style.cssText = 'display:flex;flex-direction:column;gap:var(--space-8);margin-top:var(--space-16)';
-    [['09:00', 'Team standup'], ['11:30', 'Design review'], ['15:00', 'Client call']].forEach(([h, n]) => { const r = el('div'); r.style.cssText = 'display:flex;gap:var(--space-16);padding:var(--space-12) var(--space-16);border-radius:var(--radius-md);background:var(--background-neutral-subtle)'; r.append(el('span', 'text-body-sm mut', h), el('span', 'text-body-md', n)); day.appendChild(r); });
+    [['09:00', 'Team standup', '15 min'], ['10:00', 'Focus time', '2 h'], ['12:30', 'Lunch with Rui', '1 h'], ['14:00', 'Design review', '45 min'], ['15:30', 'Client call', '30 min'], ['17:00', 'Write the weekly update', '30 min']].forEach(([h, n, len]) => { const r = el('div'); r.style.cssText = 'display:grid;grid-template-columns:calc(var(--space-48) + var(--space-8)) 1fr;gap:var(--space-12);padding:var(--space-12) var(--space-16);border-radius:var(--radius-md);background:var(--background-neutral-subtle)'; const t = el('div'); t.append(el('div', 'text-body-md', n), el('div', 'text-body-sm mut', len)); r.append(el('span', 'text-body-sm mut', h), t); day.appendChild(r); });
     put('sPhone', K.phone(ph, ctl, day));
   }
 

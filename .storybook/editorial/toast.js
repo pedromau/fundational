@@ -3,6 +3,8 @@
 // pausing, stacking), and how it is built. Stills are the package's toastPreview; "Try it" shows real toasts.
 import { toast, toastPreview } from '../../src/index.js';
 import { List } from '../../src/components/Display.js';
+import { Banner, InlineMessage } from '../../src/components/Controls.js';
+import { WHICH } from './messagekit.js';
 import { codeValue } from '../../src/naming.js';
 import { editorialKit, shell, chapter, bySize, PLAYGROUND } from './kit.js';
 import { messageKit, STYLE_ORDER } from './messagekit.js';
@@ -12,10 +14,10 @@ const SAMPLE = {
   info: ['New version available', 'Reload to get the latest changes.'],
   success: ['Invitation sent', 'Ana can join the project now.'],
   warning: ['You’re offline', 'Changes are kept on this device.'],
-  danger: ['Payment failed', 'Your card was declined.'],
+  danger: ['Upload failed', 'The file is over 20 MB.'],
   neutral: ['', 'Conversation archived.'],
 };
-const STYLE = { Elevated: 'Default. Neutral, over any page.', Soft: 'A light tint of the intent.', Moderate: 'A stronger tint.', Strong: 'The intent’s full colour. Rarely.' };
+const STYLE = { Subtle: 'A light tint of the intent.', Solid: 'The intent’s full colour. Rarely.', Elevated: 'Default. Neutral, over any page.', Soft: 'A light tint of the intent.', Moderate: 'A stronger tint.', Strong: 'The intent’s full colour. Rarely.' };
 const WORDS = [
   ['One sentence', 'What happened, in a few words.'],
   ['A title when it helps', 'For news that needs a second line.'],
@@ -109,17 +111,30 @@ export function mountToastPage(host) {
 
   function hero() {
     // an inbox just after a conversation was archived: the toast at the bottom right of the page, Undo on it
-    const list = List({ Size: 'Small', items: [
-      { title: 'Marta Silva', subtitle: 'The new layouts are ready to review', value: '10:42' },
-      { title: 'Northwind Studio', subtitle: 'Invoice INV-2041 is paid', value: '09:15' },
-      { title: 'Atlas Partners', subtitle: 'Contract signed, 12 March', value: 'Mon' },
-      { title: 'Cobalt Labs', subtitle: 'Welcome to the team workspace', value: 'Sun' }] });
+    // three left after one was archived: each with its sender's initials, the unread one in bold weight by its count
+    const list = List({ items: [
+      { title: 'Marta Silva', subtitle: 'The new layouts are ready to review', value: '10:42', avatar: 'MS', counter: 1, divider: true },
+      { title: 'Northwind Studio', subtitle: 'Invoice INV-2041 is paid', value: '09:15', avatar: 'NS', divider: true },
+      { title: 'Cobalt Labs', subtitle: 'Welcome to the team workspace', value: 'Sun', avatar: 'CL' }] });
     const t = pic({ intent: M.setOf('neutral') ? 'neutral' : 'info', message: 'Conversation archived.', actions: ['Undo'] });
     const spot = el('div', 'msgtoast'); spot.appendChild(t);
     $('hero').className = 'stage whole';
-    const f = K.screen({ links: ['Inbox', 'Calendar', 'Projects', 'Team'], current: 'Inbox', title: 'Inbox', sub: '4 conversations', main: K.card(null, list, { Header: false }) });
-    const pg = f.querySelector('.scr-page'); pg.style.position = 'relative'; pg.style.paddingBottom = 'calc(var(--space-64) * 2)'; pg.appendChild(spot);
+    const f = K.screen({ links: ['Inbox', 'Calendar', 'Projects', 'Team'], current: 'Inbox', title: 'Inbox', sub: '3 conversations', main: K.card(null, list, { Header: false }) });
+    // the toast at the bottom right of the window, not of the list
+    const fb = f.querySelector('.frame-body') || f; fb.appendChild(spot); fb.style.paddingBottom = 'calc(var(--space-64) * 2)';
     put('hero', f);
+  }
+
+  function whichRows() {
+    const host = $('which'); host.className = ''; host.style.cssText = 'display:grid;gap:var(--space-16);margin-top:var(--d-near)';
+    const n = M.setOf('neutral') ? 'neutral' : 'info';
+    const pics = { Toast: () => pic({ intent: n, message: 'Link copied.' }), Banner: () => Banner({ intent: 'warning', message: 'Your trial ends in 3 days.', Breakpoint: 'Mobile' }), 'Inline message': () => InlineMessage({ intent: 'danger', message: 'This email is already in use.' }) };
+    WHICH.filter(([w]) => pics[w] && K.COMPS.some((c) => c.name.startsWith(w))).forEach(([w, d]) => {
+      const r = el('div'); r.style.cssText = 'display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:var(--d-gut);align-items:center';
+      const st = el('div', 'stage paper'); st.style.cssText += ';display:grid;justify-items:center;padding:var(--space-24)'; const p = pics[w](); p.style.maxWidth = '100%'; st.append(p);
+      const t = el('div'); t.innerHTML = '<span class="text-heading-xs-strong">' + w + (w === 'Toast' ? ' · this one' : '') + '</span><p class="text-body-md">' + d + '</p>';
+      r.append(st, t); host.append(r);
+    });
   }
 
   function intents() {
@@ -138,7 +153,7 @@ export function mountToastPage(host) {
       tile(pic({ intent: n, message: 'Link copied.' }), WORDS[0][0], WORDS[0][1]),
       tile(pic({ intent: 'success', ...sample('success') }), WORDS[1][0], WORDS[1][1]),
       tile(pic({ intent: n, message: 'Conversation archived.', actions: ['Undo'] }), WORDS[2][0], WORDS[2][1]),
-    ], 3);
+    ], 2);
   }
 
   function tryIt() {
@@ -147,7 +162,7 @@ export function mountToastPage(host) {
     const btns = [
       mk('Save', () => toast({ intent: 'success', message: 'Changes saved.' })),
       mk('Archive', () => toast({ intent: n, message: 'Conversation archived.', action: 'Undo', onAction: () => toast({ intent: n, message: 'Conversation restored.' }) })),
-      M.setOf('danger') && mk('Pay', () => toast({ intent: 'danger', title: 'Payment failed', message: 'Your card was declined.', action: 'Retry' })),
+      M.setOf('danger') && mk('Upload', () => toast({ intent: 'danger', title: 'Upload failed', message: 'The file is over 20 MB.', action: 'Retry' })),
       mk('Send three', () => { toast({ intent: n, message: 'Photo uploaded.' }); setTimeout(() => toast({ intent: n, message: 'Two photos uploaded.' }), 400); setTimeout(() => toast({ intent: 'success', message: 'All three photos uploaded.' }), 800); }),
     ].filter(Boolean);
     $('try').style.setProperty('--n', btns.length);
@@ -220,11 +235,11 @@ export function mountToastPage(host) {
     ready: () => !!M.base(),
     missing: 'This design system has no Toast set.',
     page: PAGE,
-    build() { cover(); hero(); M.which('which'); intents(); styles(); words(); tryIt(); setup(); examples(); playground(); props();
+    build() { cover(); hero(); whichRows(); intents(); styles(); words(); tryIt(); setup(); examples(); playground(); props();
       M.htmlCss({ intent: 'success', message: 'Changes saved.', actions: ['Undo'] }, [['.ds-toaster', 'The stack: a section named Notifications, fixed at the bottom right.'], ['__dismiss', 'A button named Dismiss.']]);
       K.a11y(A11Y); K.kin(KIN); K.figma(M.base().nodeId); },
     measure(design) {
-      if (design) { M.anatomy({ intent: 'success', title: 'Invitation sent', message: 'Ana can join the project now.', actions: ['View'] }, { Actions: 'A verb: “Undo”, “View”' }); M.sizes({ intent: 'success', message: 'Changes saved.' }, SIZE_USE); M.ratios('ratios', { message: 'Changes saved.' }); }
+      if (design) { M.anatomy({ intent: 'success', title: 'Invitation sent', message: 'Ana can join the project now.', actions: ['View'] }, { Actions: 'A verb: “Undo”, “View”' }); M.sizes({ intent: 'success', message: 'Changes saved.' }, SIZE_USE); M.ratios('ratios', (i) => ({ message: ({ info: 'New version available.', success: 'Changes saved.', warning: 'You’re offline.', danger: 'Upload failed.', neutral: 'Link copied.' })[i] || 'Changes saved.' })); }
       else if (K.isOpen('ed-tokens')) M.tokenTables({ title: 'Title', message: 'Message' });
     },
     onPick(k, v) { M.PICK[k] = v; if (K.isOpen('ed-tokens')) M.tokenTables({ title: 'Title', message: 'Message' }); },

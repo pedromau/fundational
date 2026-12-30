@@ -6,6 +6,7 @@ import { PhoneInput, COUNTRIES } from '../../src/components/Composite.js';
 import { TextInput } from '../../src/components/Field.js';
 import { List } from '../../src/components/Display.js';
 import { propsOf, codeValue } from '../../src/naming.js';
+import { Link } from '../../src/components/Controls.js';
 import { editorialKit, shell, stateTable, esc, q, sorted, ORDER, chapter, bySize, quiet, kv, PLAYGROUND } from './kit.js';
 
 const DEF = 'Phone input / Default label', FLOAT = 'Phone input / Floating label';
@@ -130,7 +131,7 @@ export function mountPhonePage(host) {
       const wr = r.querySelector('.popup-anchor'); if (!wr) return;
       const s = wr.querySelector('input'); if (s && query) { s.value = query; s.dispatchEvent(new Event('input', { bubbles: true })); }
       const c = wr.cloneNode(true), p = c.firstElementChild; wr.replaceWith(c);
-      if (p) { p.classList.remove('ds-floating'); ['position', 'left', 'top', 'right', 'zIndex', 'minWidth', 'transformOrigin'].forEach((k) => { p.style[k] = ''; }); }
+      if (p) { p.classList.remove('ds-floating'); ['position', 'left', 'top', 'right', 'zIndex', 'minWidth', 'transformOrigin', 'visibility', 'pointerEvents'].forEach((k) => { p.style[k] = ''; }); }
       if (s && query) { const cs = c.querySelector('input'); if (cs) cs.value = query; }
       if (document.activeElement && r.contains(document.activeElement)) document.activeElement.blur();
       K.wake(r, () => make(o));
@@ -150,7 +151,9 @@ export function mountPhonePage(host) {
     const hasB = !!K.bset('Text', 'Brand');
     const g = (node) => { node.style.gridColumn = '1 / -1'; return node; };
     const form = el('div', 'fgrid');
-    form.append(g(hold(TextInput({ label: 'Email', value: 'alex@example.com', State: 'Read Only' }))),
+    // who is signed in, said as a line of text: the number is the only field
+    const who = el('p', 'text-body-md mut', 'Signed in as alex@example.com'); who.style.margin = '0';
+    form.append(g(who),
       g(live({ label: 'Mobile number', country: 'GB', value: NUM.GB, message: 'We’ll text a code to this number.' })));
     // account security: the number in a card with its actions, the sign-in methods beside it
     const end = K.formEnd(); if (hasB) end.innerHTML = K.N('Not now', 'Outline') + btn('Send code');
@@ -168,6 +171,8 @@ export function mountPhonePage(host) {
   function pick() {
     put('pickA', opened({ label: 'Mobile number', country: 'PT' }, '', 'var(--d-span4)'));
     put('pickB', opened({ label: 'Mobile number', country: 'PT' }, 'united', 'var(--d-span4)'));
+    // both fields at the same inset, from the top
+    ['pickA', 'pickB'].forEach((k) => { const st = $(k); st.style.justifyItems = 'start'; st.style.justifyContent = 'start'; st.style.alignContent = 'start'; });
   }
 
   function openMeasure() {
@@ -185,7 +190,7 @@ export function mountPhonePage(host) {
     T2.push(['Help text', 'Why the number is needed.', [live({ label: 'Mobile number', message: 'For delivery updates only.' })]]);
     if (axis(c, 'State').includes('Error')) T2.push(['Error', 'Say what’s wrong.', [live({ label: 'Mobile number', value: '912 34', State: 'Error', message: 'Enter all 9 digits.' })]]);
     const f = flt();
-    if (f) T2.push(['Label inside', 'One style per form.', sorted('Style', axis(f, 'Style')).map((s) => live({ labelPlacement: 'inside', Style: s, label: s, value: NUM.PT }))]);
+    if (f) T2.push(['Label inside', 'One style per form: Outlined, Filled or Underlined, top to bottom.', sorted('Style', axis(f, 'Style')).map((s) => { const d = live({ labelPlacement: 'inside', Style: s, label: 'Mobile number', value: NUM.PT }); const n = el('div', 'text-body-sm mut', s); n.style.marginTop = 'var(--space-4)'; d.append(n); return d; })]);
     $('extras').replaceChildren(...T2.map(([n, why, nodes]) => {
       const t = el('figure', 'tile'), st = el('div', 'stage paper fields');
       st.append(...nodes); t.append(st);
@@ -203,11 +208,15 @@ export function mountPhonePage(host) {
     const body = el('div', ''); body.style.cssText = 'display:flex;flex-direction:column;gap:var(--space-16);padding-top:var(--space-12)';   // the card's title stands apart from the first label
     body.append(fields);
     if (hasB) body.insertAdjacentHTML('beforeend', '<div class="acts" style="display:flex;justify-content:flex-end">' + btn('Save', { size: small, color: 'Neutral', style: 'Outline' }) + '</div>');
-    put('sDense', K.card({ '✏️ Title': 'Contact', Meta: true, '✏️ Meta': 'Shown to your team', Size: 'Small' }, body, { Padding: 'Small' }));
+    const contact = K.card({ '✏️ Title': 'Contact', Meta: true, '✏️ Meta': 'Shown to your team', Size: 'Small' }, body, { Padding: 'Small' });
+    const prefs = K.card({ '✏️ Title': 'Texts we send', Size: 'Small' }, List({ Size: 'Small', label: 'Texts we send', items: [{ title: 'Sign-in codes', subtitle: 'Always on' }, { title: 'Delivery updates', subtitle: 'On' }, { title: 'Offers', subtitle: 'Off' }] }), { Padding: 'Small' });
+    put('sDense', K.screen({ links: ['Home', 'Projects', 'Team', 'Account'], current: 'Account', crumbs: ['Account', 'Profile'], title: 'Profile', sub: 'How the team reaches you', main: [contact, prefs] }));
     $('sPhoneFig').hidden = !flt();
     if (flt()) {
       const head = el('div', 'ed-head'); head.append(el('div', 'text-heading-md-strong', 'Verify your number'), el('div', 'text-body-md mut', 'We’ll text you a code'));
-      put('sPhone', K.phone(head, live({ labelPlacement: 'inside', label: 'Mobile number', country: 'PT', value: NUM.PT }), hasB ? K.btnEl('Send code', { fill: true }) : null));
+      const alt = el('p', 'text-body-sm mut', 'Standard text rates may apply. '); alt.style.margin = '0'; alt.append(Link({ label: 'Use email instead', href: '#' }));
+      const go = el('div', 'acts'); go.style.display = 'grid'; if (hasB) go.append(K.btnEl('Send code', { fill: true }));
+      put('sPhone', K.phone(head, K.stack(live({ labelPlacement: 'inside', label: 'Mobile number', country: 'PT', value: NUM.PT }), alt), go, { keyboard: 'Number pad' }));
     }
   }
 

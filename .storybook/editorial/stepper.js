@@ -2,6 +2,8 @@
 // time, near where it starts. Chapters: which control, limits, options, in context, anatomy. Every stepper is the package's
 // own NumberStepper, live or inert; every measurement comes from the loaded export.
 import { NumberStepper } from '../../src/components/Controls.js';
+import { Select } from '../../src/components/Select.js';
+import { Switch } from '../../src/components/Choice.js';
 import { NumberInput } from '../../src/components/Field.js';
 import { DescriptionList } from '../../src/components/Display.js';
 import { propsOf } from '../../src/naming.js';
@@ -42,7 +44,7 @@ const PAGE = shell({
         <figure><div class="stage" data-id="sDense"></div>
           <figcaption class="cap"><span class="text-heading-xs-strong">Dense layouts</span><p class="text-body-md">Small, beside what it changes.</p></figcaption></figure>
         <figure><div class="stage" data-id="sPhone"></div>
-          <figcaption class="cap"><span class="text-heading-xs-strong">Mobile</span><p class="text-body-md">Large buttons for thumbs; the value stays typeable.</p></figcaption></figure>
+          <figcaption class="cap"><span class="text-heading-xs-strong">Mobile</span><p class="text-body-md">Medium on phones; the value stays typeable.</p></figcaption></figure>
       </div>` }) +
     chapter({ no: 5, id: 'ed-built', title: 'Anatomy', lead: 'Measured from the component.', body: `
       <div class="stage anat" data-id="anat"></div>
@@ -109,13 +111,16 @@ export function mountStepperPage(host) {
   function totalOf(n) { return n * PRICE + ' € a month'; }
   function hero() {
     // the plan's seats: the stepper and the new total in a card, the actions at its end, the plan's facts beside it
-    const total = el('p', 'text-heading-sm-strong', totalOf(8)); total.style.margin = '0';
+    // 8 seats today: the stepper starts two above, the total and what changes follow each step
+    const total = el('p', 'text-heading-sm-strong', totalOf(10)); total.style.margin = '0';
+    const delta = el('span', 'text-body-sm mut'), diff = (v) => { const d = v - 8; delta.textContent = d > 0 ? '+' + d + ' seats, ' + d * PRICE + ' € more' : d < 0 ? d + ' seats, ' + -d * PRICE + ' € less' : 'No change'; };
+    diff(10);
     const tot = el('div', 'lines'); tot.style.cssText = 'gap:var(--space-4);justify-items:end;text-align:right';
-    tot.append(el('span', 'text-body-sm mut', 'New total'), total);
+    tot.append(el('span', 'text-body-sm mut', 'New total'), total, delta);
     const row = el('div'); row.style.cssText = 'display:grid;grid-template-columns:minmax(0, 1fr) max-content;align-items:start;gap:var(--space-24)';
-    row.append(live({ label: 'Seats', value: 8, min: 1, max: 50, message: 'Up to 50 on this plan.', onChange: (v) => { total.textContent = totalOf(v); } }), tot);
+    row.append(live({ label: 'Seats', value: 10, min: 1, max: 50, message: 'Up to 50 on this plan.', onChange: (v) => { total.textContent = totalOf(v); diff(v); } }), tot);
     const end = K.formEnd(); if (K.bset('Text', 'Brand')) end.innerHTML = K.N('Cancel', 'Outline') + K.btn('Update plan');
-    const plan = K.card({ '✏️ Title': 'Team plan', Size: 'Small' }, DescriptionList({ Size: 'Small', items: [{ label: 'Seats in use', value: '7 of 8' }, { label: 'Per seat', value: PRICE + '.00 €' }, { label: 'Renews', value: '1 January' }] }));
+    const plan = K.card({ '✏️ Title': 'Team plan', Size: 'Small' }, DescriptionList({ Size: 'Small', items: [{ label: 'Seats today', value: '8, 7 in use' }, { label: 'Today’s bill', value: totalOf(8) }, { label: 'Per seat', value: PRICE + '.00 €' }, { label: 'Renews', value: '1 January' }] }));
     $('hero').classList.add('whole');
     put('hero', K.screen({ links: ['Home', 'Projects', 'Team', 'Settings'], current: 'Settings', crumbs: ['Settings', 'Plan'], title: 'Add seats', sub: 'Each seat is ' + PRICE + ' € a month, from today.', main: K.card(null, K.stack(row, end), { Header: false }), side: plan }));
   }
@@ -139,8 +144,9 @@ export function mountStepperPage(host) {
   function extras() {
     const c = comp(), T2 = [];
     T2.push(['Help text', 'The limits, or what the number changes.', [live({ label: 'Copies', value: 2, min: 1, max: 20, message: 'Up to 20 at a time.' })]]);
-    if (has('Error')) T2.push(['Error', 'Say what’s wrong.', [live({ label: 'Seats', value: 3, min: 1, max: 50, State: 'Error', message: 'Add 2 more seats for your team of 5.' })]]);
-    if ('Label' in c.properties.booleans) T2.push(['Label hidden', 'When the row already names it. Still read.', [live({ label: 'Quantity', showLabel: false, value: 1 })]]);
+    if (has('Error')) T2.push(['Error', 'Say what’s wrong.', [live({ label: 'Seats', value: 3, min: 1, max: 50, State: 'Error', message: 'At least 5 seats.' })]]);
+    if ('Label' in c.properties.booleans) { const r = el('div'); r.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:var(--space-16);width:100%'; const t = el('div', 'lines'); t.append(el('span', 'text-body-md-strong', 'Extra storage'), el('span', 'text-body-sm mut', '100 GB each')); r.append(t, quiet(make({ label: 'Extra storage', showLabel: false, value: 1, min: 0, max: 10 }))); T2.push(['Label hidden', 'When the row already names it. Still read.', [r]]); }
+    $('extras').style.gridTemplateColumns = 'repeat(' + T2.length + ', minmax(0, 1fr))';
     $('extras').replaceChildren(...T2.map(([n, why, nodes]) => {
       const t = el('figure', 'tile'), st = el('div', 'stage paper fields');
       st.append(...nodes); t.append(st);
@@ -158,9 +164,13 @@ export function mountStepperPage(host) {
       r.append(txt, quiet(make({ label: t, showLabel: false, value: v, min: 0, max: 10, Size: small })));
       return r;
     });
-    put('sDense', K.card({ '✏️ Title': 'Add-ons', Meta: true, '✏️ Meta': 'Billed monthly', Size: 'Small' }, K.stack(...rows), { Padding: 'Small' }));
+    rows.forEach((r, i) => { if (i) r.style.borderTop = 'var(--size-border-thin) solid var(--border-neutral-divider)'; });
+    const card = K.card({ '✏️ Title': 'Add-ons', Meta: true, '✏️ Meta': 'Billed monthly', Size: 'Small' }, K.stack(...rows), { Padding: 'Small' });
+    put('sDense', K.screen({ breakpoint: 'tablet', links: ['Home', 'Projects', 'Settings'], current: 'Settings', crumbs: ['Settings', 'Plan'], title: 'Plan', sub: 'Team · 8 seats', main: card }));
+    // a print sheet: what to print, how many copies, the paper; Print docked at the bottom
     const head = el('div', 'ed-head'); head.append(el('div', 'text-heading-md-strong', 'Print'), el('div', 'text-body-md mut', 'Quarterly report · 12 pages'));
-    put('sPhone', K.phone(head, live({ label: 'Copies', value: 2, min: 1, max: 20 }), hasB ? K.btnEl('Print', { fill: true }) : null));
+    const form = K.stack(hold(Select({ label: 'Pages', value: 'all', options: [{ label: 'All 12 pages', value: 'all' }, { label: 'This page', value: 'one' }] })), live({ label: 'Copies', value: 2, min: 1, max: 20 }), hold(Select({ label: 'Paper', value: 'a4', options: [{ label: 'A4', value: 'a4' }, { label: 'Letter', value: 'letter' }] })), quiet(Switch({ label: 'Colour', description: 'Off prints in black and white.', checked: true })));
+    put('sPhone', K.phone(head, form, hasB ? K.btnEl('Print', { fill: true }) : null));
   }
 
   // ---------- how it's built ----------

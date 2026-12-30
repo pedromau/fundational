@@ -50,9 +50,9 @@ const PAGE = shell({
     chapter({ no: 4, id: 'ed-danger', title: 'Destructive rows', lead: 'Last, on their own, saying what they do.', body: `
       <figure><div class="stage ltcentre" data-id="danger"></div>
         <figcaption class="cap"><span class="text-heading-xs-strong">Danger</span><p class="text-body-md">Confirm before it acts.</p></figcaption></figure>` }) +
-    chapter({ no: 5, id: 'ed-screens', title: 'In context', lead: 'Large on phones, Small in dense panels.', body: `
+    chapter({ no: 5, id: 'ed-screens', title: 'In context', lead: 'Medium on phones, Small in dense panels.', body: `
       <div class="pair gap">
-        <figure><div class="stage ltphone" data-id="sPhone"></div><figcaption class="cap"><span class="text-heading-xs-strong">Phone</span><p class="text-body-md">People, one tap each.</p></figcaption></figure>
+        <figure><div class="stage ltphone" data-id="sPhone"></div><figcaption class="cap"><span class="text-heading-xs-strong">Phone</span><p class="text-body-md">Who can edit, set on each person’s row.</p></figcaption></figure>
         <figure><div class="stage" data-id="sSide"></div><figcaption class="cap"><span class="text-heading-xs-strong">Side panel</span><p class="text-body-md">The current row marked, counts at the end.</p></figcaption></figure>
       </div>` }) +
     chapter({ no: 6, id: 'ed-built', title: 'Anatomy', lead: 'Measured from the component.', body: `
@@ -123,8 +123,8 @@ export function mountListPage(host) {
     const inset = axis(def(), 'Style').includes('Inset') ? 'Inset' : undefined;
     // a settings screen: preferences in the main column, the account beside them
     const prefs = L({ header: 'Preferences', Style: inset, items: SETTINGS }), acct = L({ header: 'Account', Style: inset, items: [
-      { title: 'Personal details', icon: 'User', onSelect: noop }, { title: 'Plan', icon: 'Star', value: 'Premium', onSelect: noop },
-      { title: 'Reports', icon: 'FileText', badge: has('Badge') ? 'New' : undefined, onSelect: noop }, { title: 'Sign out', icon: 'LogOut', onSelect: noop, chevron: false }] });
+      { title: 'Personal details', icon: 'User', onSelect: noop }, { title: 'Connected apps', icon: 'Link', badge: has('Badge') ? 'New' : undefined, onSelect: noop },
+      { title: 'Data export', icon: 'Download', onSelect: noop }, { title: 'Sign out', icon: 'LogOut', onSelect: noop, chevron: false }] });
     [prefs, acct].forEach((x) => x.classList.add('ds-fluid'));
     $('hero').classList.add('whole');
     put('hero', K.screen({ links: ['Home', 'Projects', 'Team', 'Settings'], current: 'Settings', crumbs: ['Settings', 'General'], title: 'Settings', sub: 'Ana Silva · ana.silva@example.com', main: prefs, side: acct }));
@@ -141,25 +141,23 @@ export function mountListPage(host) {
   }
 
   function ends() {
-    const lead = [
-      [{ title: 'Notifications', icon: 'Bell', onSelect: noop }],
-      [{ title: 'Ana Silva', avatar: 'AS', onSelect: noop }],
-      [{ title: 'Notifications', onSelect: noop }],
-    ];
-    $('lead').style.setProperty('--n', 3);
-    put('lead', lead.map((items, i) => fig(L({ items }), LEAD[i][0], LEAD[i][1])));
-    const trail = [
-      [{ title: 'Language', icon: 'Globe', value: 'English', onSelect: noop }],
-      has('Badge') && [{ title: 'Reports', icon: 'FileText', badge: 'New', onSelect: noop }],
-      has('Counter') && [{ title: 'Inbox', icon: 'Inbox', counter: 3, onSelect: noop }],
-      [{ title: 'Security', icon: 'Lock', href: '#' }],
-    ];
-    put('trail', trail.map((items, i) => items && fig(L({ items }), TRAIL[i][0], TRAIL[i][1])).filter(Boolean));
+    // two short inset lists: what can start a row, what can end it, each row saying which it shows
+    const inset = axis(def(), 'Style').includes('Inset') ? 'Inset' : undefined;
+    const start = L({ header: 'Start', Style: inset, items: [{ title: 'Notifications', subtitle: 'Icon: settings and menus', icon: 'Bell', onSelect: noop }, { title: 'Ana Silva', subtitle: 'Avatar: people and teams', avatar: 'AS', onSelect: noop }, { title: 'Weekly summary', subtitle: 'Nothing: text alone is clear', onSelect: noop }] });
+    const end = L({ header: 'End', Style: inset, items: [{ title: 'Language', subtitle: 'Value: the current choice', icon: 'Globe', value: 'English', onSelect: noop }, has('Badge') && { title: 'Connected apps', subtitle: 'Badge: a status', icon: 'Link', badge: 'New', onSelect: noop }, has('Counter') && { title: 'Inbox', subtitle: 'Counter: new items', icon: 'Inbox', counter: 3, onSelect: noop }, { title: 'Security', subtitle: 'Chevron: leads somewhere', icon: 'Lock', href: '#' }].filter(Boolean) });
+    [start, end].forEach((x) => x.classList.add('ds-fluid'));
+    $('lead').style.setProperty('--n', 2);
+    put('lead', [fig(start, 'Start', 'What the row is.', 'ltcard'), fig(end, 'End', 'Its state, or where it leads.', 'ltcard')]);
+    put('trail', []);
+    $('trail').hidden = true;
+    const subs = $('lead').closest('.chapter').querySelectorAll('.sub'); subs.forEach((x) => { x.hidden = true; });
   }
 
   function styles() {
     const S = axis(def(), 'Style');
     put('styles', S.map((s) => fig(L({ header: 'Preferences', Style: s, items: SETTINGS.slice(0, 3) }), STYLE[s] ? STYLE[s][0] : s, STYLE[s] ? STYLE[s][1] : '', s === 'Inset' ? 'ltcard' : 'paper')));
+    // Plain sits on the page itself: no frame, its rows reaching the column's edges
+    $('styles').querySelectorAll('figure').forEach((fg, i) => { if (S[i] !== 'Plain') return; const st = fg.querySelector('.stage'); if (st) { st.style.setProperty('background', 'transparent', 'important'); st.style.setProperty('border', '0', 'important'); st.style.setProperty('box-shadow', 'none', 'important'); st.style.setProperty('padding-inline', '0', 'important'); } });
   }
 
   function danger() {
@@ -176,10 +174,9 @@ export function mountListPage(host) {
     const big = axis(def(), 'Size').includes('Large') ? 'Large' : undefined, small = axis(def(), 'Size').includes('Small') ? 'Small' : undefined;
     const top = el('div', 'ltphead');
     top.innerHTML = '<span class="text-heading-md-strong">Share</span><span class="text-body-md mut">Choose who can see this project.</span>';
-    const ph = K.phone(top, L({ header: 'Recent people', Size: big, items: [
-      { title: 'Ana Silva', subtitle: 'ana.silva@example.com', avatar: 'AS', href: '#' }, { title: 'Bruno Costa', subtitle: 'bruno.costa@example.com', avatar: 'BC', href: '#' },
-      { title: 'Carla Mendes', subtitle: 'carla.mendes@example.com', avatar: 'CM', href: '#' }, { title: 'Diogo Reis', subtitle: 'diogo.reis@example.com', avatar: 'DR', href: '#' },
-      { title: 'Eva Lopes', subtitle: 'eva.lopes@example.com', avatar: 'EL', href: '#' }] }));
+    // sharing: each person a switch row, "can edit" on or off; Medium rows on a phone
+    void big;
+    const ph = K.phone(top, L({ header: 'Can edit', items: [['Ana Silva', 'Owner', true], ['Bruno Costa', 'bruno.costa@example.com', true], ['Carla Mendes', 'carla.mendes@example.com', false], ['Diogo Reis', 'diogo.reis@example.com', false], ['Eva Lopes', 'eva.lopes@example.com', true], ['Filipa Rocha', 'filipa.rocha@example.com', false], ['Gui Matos', 'gui.matos@example.com', false]].map(([title, subtitle, checked], i, a) => ({ title, subtitle, avatar: title.split(' ').map((w) => w[0]).join(''), switch: true, checked, disabled: false, divider: i < a.length - 1 })) }), { tabs: false });
     ph.classList.add('flush');
     put('sPhone', ph);
     const nav = L({ label: 'Mail', Size: small, items: [
@@ -189,9 +186,13 @@ export function mountListPage(host) {
     const main = el('div', 'ltmain');
     const mh = el('div', 'ed-head'); mh.innerHTML = '<span class="text-heading-sm-strong">Inbox</span><span class="text-body-md mut">12 unread</span>';
     main.append(mh, L({ Size: small, items: [
-      { title: 'Bruno Costa', subtitle: 'Dinner on Friday', avatar: 'BC', value: '09:40', onSelect: noop, chevron: false },
-      { title: 'Carla Mendes', subtitle: 'The launch plan', avatar: 'CM', value: 'Yesterday', onSelect: noop, chevron: false },
-      { title: 'Diogo Reis', subtitle: 'Receipts for March', avatar: 'DR', value: 'Mon', onSelect: noop, chevron: false }] }));
+      { title: 'Bruno Costa', subtitle: 'Notes from the review', avatar: 'BC', value: '09:40', counter: has('Counter') ? 2 : undefined, onSelect: noop, chevron: false },
+      { title: 'Carla Mendes', subtitle: 'The launch plan', avatar: 'CM', value: '08:15', counter: has('Counter') ? 1 : undefined, onSelect: noop, chevron: false },
+      { title: 'Diogo Reis', subtitle: 'Receipts for March', avatar: 'DR', value: 'Yesterday', onSelect: noop, chevron: false },
+      { title: 'Eva Lopes', subtitle: 'Brand guide, last changes', avatar: 'EL', value: 'Yesterday', onSelect: noop, chevron: false },
+      { title: 'Filipa Rocha', subtitle: 'Invoice INV-2041', avatar: 'FR', value: 'Mon', onSelect: noop, chevron: false },
+      { title: 'Gui Matos', subtitle: 'Office move, the plan', avatar: 'GM', value: 'Mon', onSelect: noop, chevron: false },
+      { title: 'Hana Sato', subtitle: 'Interview notes', avatar: 'HS', value: '2 Dec', onSelect: noop, chevron: false }] }));
     const win = el('div', 'ltmail'); win.append(nav, main);
     const side = narrowScreen(K, { links: ['Home', 'Mail', 'Calendar', 'Files'], current: 'Mail', main: win });
     put('sSide', side);

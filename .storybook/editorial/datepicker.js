@@ -138,7 +138,7 @@ export function mountDatePickerPage(host) {
       b.click();
       const wr = r.querySelector('.popup-anchor'); if (!wr) return;
       const c = wr.cloneNode(true), p = c.firstElementChild; wr.replaceWith(c);
-      if (p) { p.classList.remove('ds-floating'); ['position', 'left', 'top', 'right', 'zIndex', 'minWidth', 'transformOrigin'].forEach((k) => { p.style[k] = ''; }); }
+      if (p) { p.classList.remove('ds-floating'); ['position', 'left', 'top', 'right', 'zIndex', 'minWidth', 'transformOrigin', 'visibility', 'pointerEvents'].forEach((k) => { p.style[k] = ''; }); }
       if (document.activeElement && r.contains(document.activeElement)) document.activeElement.blur();
       K.wake(r, () => make(o));
     };
@@ -231,12 +231,15 @@ export function mountDatePickerPage(host) {
   function extras() {
     const c = def(), T2 = [];
     if (hasProp(c, 'Leading Icon')) T2.push(['Leading icon', 'Decorative. Ignored by screen readers.', [live({ label: 'Due date', value: day(18), 'Leading Icon': true, '↳ Leading Icon': icon('Flag', 'Calendar') })]]);
-    if (hasProp(c, 'Clear')) T2.push(['Clear', 'Where no date is a valid answer.', [live({ label: 'Reminder', value: day(18), Clear: true })]]);
+    if (hasProp(c, 'Clear') && axis(c, 'State').includes('Active')) T2.push(['Clear', 'Shows while in use, where no date is a valid answer.', [(() => { const r = pic({ label: 'Reminder', value: '18/12/2026', state: 'Active', clear: true }); r.classList.add('ds-fluid'); return hold(r); })()]]);
     T2.push(['Help text', 'The range, or what the date is for.', [live({ label: 'Due date', value: day(18), message: 'Within this quarter.' })]]);
     const f = flt();
-    if (f) T2.push(['Label inside', 'One style per form.', sorted('Style', axis(f, 'Style')).map((s) => live({ labelPlacement: 'inside', Style: s, label: s, value: day(18) }))]);
-    $('extras').replaceChildren(...T2.map(([n, why, nodes]) => {
+    const styles = f ? sorted('Style', axis(f, 'Style')) : [];
+    if (f) T2.push(['Label inside', (styles.length > 1 ? styles.join(', ').replace(/, ([^,]*)$/, ' and $1') + ', left to right. ' : '') + 'One style per form.', styles.map((s) => live({ labelPlacement: 'inside', Style: s, label: 'Due date', value: day(18) })), true]);
+    $('extras').style.gridTemplateColumns = 'repeat(' + Math.max(2, Math.min(3, T2.filter((t) => !t[3]).length)) + ', minmax(0, 1fr))';
+    $('extras').replaceChildren(...T2.map(([n, why, nodes, wide]) => {
       const t = el('figure', 'tile'), st = el('div', 'stage paper fields');
+      if (wide) { t.style.gridColumn = '1 / -1'; st.style.gridTemplateColumns = 'repeat(' + nodes.length + ', minmax(0, 1fr))'; st.style.columnGap = 'var(--d-gut)'; }
       st.append(...nodes); t.append(st);
       t.insertAdjacentHTML('beforeend', '<figcaption class="t"><span class="text-heading-xs-strong">' + n + '</span><p class="text-body-md">' + why + '</p></figcaption>');
       return t;
@@ -248,12 +251,14 @@ export function mountDatePickerPage(host) {
     const row = el('div', 'frow');
     row.append(live({ label: 'From', value: day(1), Size: small }), live({ label: 'To', value: day(31), Size: small }));
     if (hasB) row.insertAdjacentHTML('beforeend', '<div class="acts">' + btn('Apply', { size: small, color: 'Neutral', style: 'Outline' }) + '</div>');
-    put('sDense', K.card({ '✏️ Title': 'Activity', Meta: true, '✏️ Meta': '128 events', Size: 'Small' }, row, { Padding: 'Small' }));
+    const EV = [['Ana Silva exported the invoices', '31 Dec · 16:20', 'AS'], ['Ben Okafor changed a role', '28 Dec · 11:05', 'BO'], ['Chen Li signed in from a new device', '19 Dec · 09:12', 'CL'], ['Hana Sato invited Rui Santos', '12 Dec · 14:40', 'HS'], ['Ana Silva created Brand refresh', '2 Dec · 10:02', 'AS']];
+    const list = List({ label: 'Activity', Size: small || 'Medium', items: EV.map(([t, sub, a]) => ({ title: t, subtitle: sub, avatar: a, chevron: false })) }); list.classList.add('ds-fluid');
+    put('sDense', K.screen({ links: ['Home', 'Projects', 'Settings'], current: 'Settings', crumbs: ['Settings', 'Activity'], title: 'Activity', sub: '128 events in December', main: [row, K.card(null, list, { Header: false, Padding: 'Small' })] }));
     $('sPhoneFig').hidden = !flt();
     if (flt()) {
       const head = el('div', 'ed-head'); head.append(el('div', 'text-heading-md-strong', 'Your profile'), el('div', 'text-body-md mut', 'So we can say happy birthday'));
       put('sPhone', K.phone(head, hold(TextInput({ labelPlacement: 'inside', label: 'Full name', value: 'Ana Lima' })),
-        live({ labelPlacement: 'inside', label: 'Date of birth', value: new Date(1990, 4, 12) }), hasB ? K.btnEl('Save', { fill: true }) : null));
+        live({ labelPlacement: 'inside', label: 'Date of birth', value: new Date(1990, 4, 12) }), hold(TextInput({ labelPlacement: 'inside', label: 'City', value: 'Porto' })), hold(TextInput({ labelPlacement: 'inside', label: 'Phone', value: '+351 912 345 678' })), hasB ? K.btnEl('Save', { fill: true }) : null));
     }
   }
 

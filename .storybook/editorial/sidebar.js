@@ -3,7 +3,22 @@
 // page and a phone (a menu instead), anatomy.
 import { Sidebar } from '../../src/components/Navigation.js';
 import { StatGroup, List } from '../../src/components/Display.js';
+import { DataTable } from '../../src/components/Table.js';
 import { simplePage } from './simple.js';
+
+const noop = () => {};
+// each chapter its own app and its own page, so no two scenes repeat
+const INV = (h) => h.fluid(DataTable({ caption: 'Invoices', Size: 'Small', rows: [['INV-2048', 'Atlas Partners', '12 Dec', '€1,240.00'], ['INV-2047', 'Northwind Studio', '9 Dec', '€860.00'], ['INV-2046', 'Harbour & Co', '4 Dec', '€2,100.00'], ['INV-2045', 'Atlas Partners', '1 Dec', '€480.00'], ['INV-2044', 'Lumen Books', '28 Nov', '€1,920.00'], ['INV-2043', 'Harbour & Co', '21 Nov', '€640.00']].map(([n, c, d, a]) => ({ n, c, d, a })), columns: [{ key: 'n', label: 'Invoice' }, { key: 'c', label: 'Client', grow: 2 }, { key: 'd', label: 'Sent' }, { key: 'a', label: 'Amount' }] }));
+const TASKS = (h) => h.fluid(List({ header: 'To do', items: [['Send the brand guidelines', 'Ana Silva · Thursday', true], ['Pick the new type pairing', 'Chen Li · Thursday', false], ['Logo files for print', 'Ben Okafor · Friday', false], ['Review the colour palette', 'Ana Silva · Friday', false], ['Write the launch note', 'Eva Lopes · Monday', false]].map(([title, subtitle, done]) => ({ title, subtitle, icon: h.ic(done ? 'CircleCheck' : 'Circle', 'Circle'), onSelect: noop })) }));
+const DUE = (h) => h.fluid(List({ header: 'Due this week', Size: 'Small', items: [{ title: 'Send the brand guidelines', subtitle: 'Thursday', icon: h.ic('CircleCheck', 'Circle'), onSelect: noop }, { title: 'Invoice INV-2042', subtitle: 'Friday', icon: h.ic('FileText', 'Circle'), onSelect: noop }, { title: 'Review the launch film', subtitle: 'Friday', icon: h.ic('Video', 'Circle'), onSelect: noop }] }));
+const PROJ = (h) => h.fluid(List({ items: [['Brand refresh', '12 tasks · due Friday'], ['Quarterly report', '5 tasks · due 9 Jan'], ['Team offsite', '8 tasks · due 20 Jan'], ['Product tour', '3 tasks · due 30 Jan']].map(([title, subtitle]) => ({ title, subtitle, icon: h.ic('Folder', 'Circle'), href: '#' })) }));
+const STUDIO = (h, cur) => [
+  { label: 'Inbox', icon: h.ic('Inbox', 'Circle'), current: cur === 'Inbox' },
+  { label: 'Calendar', icon: h.ic('Calendar', 'Circle'), current: cur === 'Calendar' },
+  { label: 'Projects', icon: h.ic('Folder', 'Circle'), current: cur === 'Projects' },
+  { label: 'Reports', icon: h.ic('ChartColumn', 'BarChart'), current: cur === 'Reports' },
+  { label: 'Settings', icon: h.ic('Settings', 'SlidersHorizontal'), current: cur === 'Settings' },
+];
 
 const ACT = { action: { label: 'New project' }, account: { name: 'Ana Silva', detail: 'Design team' } };
 const ITEMS = (h, cur = 'Home') => [
@@ -28,16 +43,10 @@ export const mountSidebarPage = simplePage({
   heroCap: ['An app’s places', 'Always in view; the page you’re on marked; sections open in place.'],
   hero: (h) => app(h, Sidebar({ ...ACT, items: ITEMS(h) }), [h.head('Good morning, Ana', 'Tuesday 16 December'), h.fluid(StatGroup({ label: 'This month', stats: [{ label: 'Open projects', value: '12', change: '+2', Trend: 'Positive', comparison: 'vs last month' }, { label: 'Invoices due', value: '3', change: '-1', Trend: 'Positive', comparison: 'vs last month' }, { label: 'Hours logged', value: '164', change: '+8%', Trend: 'Positive', comparison: 'vs last month' }] })), h.fluid(List({ header: 'Due this week', items: [{ title: 'Send the brand guidelines', subtitle: 'Brand refresh · Thursday', icon: h.ic('CircleCheck', 'Circle'), onSelect: () => {} }, { title: 'Invoice INV-2042', subtitle: 'Atlas Partners · Friday', icon: h.ic('FileText', 'Circle'), onSelect: () => {} }, { title: 'Review the launch film', subtitle: 'Product tour · Friday', icon: h.ic('Video', 'Circle'), onSelect: () => {} }] }))], 600),
   chapters: [
-    { id: 'ed-when', title: 'When a sidebar', lead: 'For an app with many places people move between all day. A website with a few pages uses the Navigation bar.', blocks: [{ one: (h) => app(h, Sidebar({ ...ACT, items: ITEMS(h, 'Invoices') }), [h.head('Invoices', '24 this quarter')], 420), title: 'An app’s main places', caption: 'Five to nine places, each with an icon; the one you’re on marked.' }] },
-    { id: 'ed-sections', title: 'Sections', lead: 'A place with pages of its own opens in place. One level deep: further levels belong on the page.', blocks: [{ one: (h) => app(h, Sidebar({ ...ACT, items: ITEMS(h, 'Brand refresh') }), [h.head('Brand refresh', '12 tasks · due Friday')], 460), title: 'A section open on its current page', caption: 'The chevron turns; the section slides open.' }] },
-    { id: 'ed-rail', title: 'The icon rail', lead: 'Collapsed, the sidebar keeps its icons and gives the page the room. Each icon says its name on hover and focus.', blocks: [{ pair: (h) => [
-      [app(h, Sidebar({ ...ACT, items: ITEMS(h) }), [h.head('Home', '')], 380), 'Open', 'Names and sections.'],
-      [app(h, Sidebar({ ...ACT, items: ITEMS(h), collapsed: true }), [h.head('Home', '')], 380), 'Collapsed', 'Icons only, for wide tables and editors.'],
-    ] }] },
-    { id: 'ed-ends', title: 'At its ends', lead: 'The logo at the top; the main action under it; the person at the bottom. Each can be turned off.', blocks: [{ pair: (h) => [
-      [app(h, Sidebar({ ...ACT, items: ITEMS(h) }), [h.head('With both', '')], 420), 'Action and account', 'The app’s one main action, and who is signed in.'],
-      [app(h, Sidebar({ ...ACT, items: ITEMS(h), 'Primary action': false, Account: false }), [h.head('Places only', '')], 420), 'Places only', 'When the action lives on the pages and the account in a header.'],
-    ] }] },
+    { id: 'ed-when', title: 'When a sidebar', lead: 'For an app with many places people move between all day. A website with a few pages uses the Navigation bar.', blocks: [{ one: (h) => app(h, Sidebar({ ...ACT, items: ITEMS(h, 'Invoices') }), [h.head('Invoices', '24 this quarter'), INV(h)], 520), title: 'An app’s main places', caption: 'Five to nine places, each with an icon; the one you’re on marked.' }] },
+    { id: 'ed-sections', title: 'Sections', lead: 'A place with pages of its own opens in place. One level deep: further levels belong on the page.', blocks: [{ one: (h) => app(h, Sidebar({ ...ACT, items: ITEMS(h, 'Brand refresh') }), [h.head('Brand refresh', '12 tasks · due Friday'), TASKS(h)], 620), title: 'A section open on its current page', caption: 'The chevron turns; the section slides open.' }] },
+    { id: 'ed-rail', title: 'The icon rail', lead: 'Collapsed, the sidebar keeps its icons and gives the page the room. Each icon says its name on hover and focus.', blocks: [{ one: (h) => app(h, Sidebar({ ...ACT, items: STUDIO(h, 'Inbox') }), [h.head('Good morning, Ana', 'Tuesday 16 December'), DUE(h)], 420), title: 'Open', caption: 'Names and sections.' }, { one: (h) => app(h, Sidebar({ ...ACT, items: STUDIO(h, 'Inbox'), collapsed: true }), [h.head('Good morning, Ana', 'Tuesday 16 December'), DUE(h)], 420), title: 'Collapsed', caption: 'The same page, with the room the names took.' }] },
+    { id: 'ed-ends', title: 'At its ends', lead: 'The logo at the top; the main action under it; the person at the bottom. Each can be turned off.', blocks: [{ one: (h) => app(h, Sidebar({ ...ACT, items: ITEMS(h, 'Projects') }), [h.head('Projects', '4 active'), PROJ(h)], 460), title: 'Action and account', caption: 'The app’s one main action, and who is signed in.' }, { one: (h) => app(h, Sidebar({ ...ACT, items: STUDIO(h, 'Projects'), 'Primary action': false, Account: false }), [h.head('Projects', '4 active'), PROJ(h)], 460), title: 'Places only', caption: 'When the action lives on the pages and the account in a header.' }] },
   ],
   anatomy: { make: (h) => { const d = h.el('div'); d.style.cssText = 'display:flex;height:560px'; d.append(Sidebar({ ...ACT, items: ITEMS(h, 'Brand refresh') })); return d; }, width: 0.25, scale: 1, parts: (r, h) => {
     const q = (n) => r.querySelector(':is([class$="__' + n + '"], [class*="__' + n + ' "])');
@@ -56,8 +65,8 @@ export const mountSidebarPage = simplePage({
   } },
   setup: 'Give the places; a place with children is a section. Mark the current one.',
   examples: (h) => [
-    { t: 'An app’s places', d: 'A section that opens.', wide: true, live: () => [app(h, Sidebar({ ...ACT, items: ITEMS(h) }), [h.head('Home', '')], 420)], react: "<Sidebar\n  action={{ label: 'New project', onClick: create }}\n  account={{ name: 'Ana Silva', detail: 'Design team' }}\n  items={[\n  { label: 'Home', icon: 'House', href: '/', current: true },\n  { label: 'Projects', icon: 'Folder', children: [\n    { label: 'Brand refresh', href: '/projects/brand' },\n  ] },\n  { label: 'Invoices', icon: 'FileText', href: '/invoices' },\n]} />", vue: '<Sidebar :items="places" />', js: "Sidebar({ items: [{ label: 'Home', icon: 'House', href: '/', current: true }, { label: 'Projects', icon: 'Folder', children: [{ label: 'Brand refresh', href: '/projects/brand' }] }] });" },
-    { t: 'The icon rail', d: 'Collapsed for wide pages.', live: () => [app(h, Sidebar({ ...ACT, items: ITEMS(h), collapsed: true }), [h.head('Home', '')], 360)], react: '<Sidebar items={places} collapsed />', vue: '<Sidebar :items="places" collapsed />', js: 'Sidebar({ items: places, collapsed: true });' },
+    { t: 'An app’s places', d: 'A section that opens.', wide: true, live: () => [app(h, Sidebar({ ...ACT, items: ITEMS(h) }), [h.head('Good morning, Ana', 'Tuesday 16 December'), DUE(h)], 480)], react: "<Sidebar\n  action={{ label: 'New project', onClick: create }}\n  account={{ name: 'Ana Silva', detail: 'Design team' }}\n  items={[\n  { label: 'Home', icon: 'House', href: '/', current: true },\n  { label: 'Projects', icon: 'Folder', children: [\n    { label: 'Brand refresh', href: '/projects/brand' },\n  ] },\n  { label: 'Invoices', icon: 'FileText', href: '/invoices' },\n]} />", vue: '<Sidebar :items="places" />', js: "Sidebar({ items: [{ label: 'Home', icon: 'House', href: '/', current: true }, { label: 'Projects', icon: 'Folder', children: [{ label: 'Brand refresh', href: '/projects/brand' }] }] });" },
+    { t: 'The icon rail', d: 'Collapsed for wide pages.', live: () => [app(h, Sidebar({ ...ACT, items: ITEMS(h), collapsed: true }), [h.head('Invoices', '24 this quarter'), INV(h)], 480)], react: '<Sidebar items={places} collapsed />', vue: '<Sidebar :items="places" collapsed />', js: 'Sidebar({ items: places, collapsed: true });' },
   ],
   props: () => [
     ['items', '[{ label, icon, href, current, children }]', '[]', 'The places; children make a section.', 'Scroll area slot'],

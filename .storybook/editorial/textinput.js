@@ -5,6 +5,9 @@
 // from the loaded export.
 import { TextInput, PasswordInput } from '../../src/components/Field.js';
 import { propsOf, codeValue } from '../../src/naming.js';
+import { Select } from '../../src/components/Select.js';
+import { DataTable } from '../../src/components/Table.js';
+import { Link } from '../../src/components/Controls.js';
 import { editorialKit, shell, stateTable, esc, q, sorted, ORDER, PLAYGROUND } from './kit.js';
 
 const DEF = 'Text input / Default label', FLOAT = 'Text input / Floating label';
@@ -226,9 +229,10 @@ export function mountTextInputPage(host) {
       g(6, { label: 'Email', type: 'email', value: 'ana.lima@northwind.app', message: 'Invoices are sent here.' }),
       head('Billing address'),
       g(6, { label: 'Full name', value: 'Ana Lima' }),
-      g(6, { label: 'Street and number', placeholder: '24 Main Street, 3rd floor' }),
-      g(2, { label: 'Postcode', placeholder: '10115' }),
-      g(4, { label: 'City', placeholder: 'Berlin' }),
+      g(6, { label: 'Street and number', value: '24 Harbour Road, 3rd floor' }),
+      g(2, { label: 'Postcode', value: '10115' }),
+      g(4, { label: 'City', value: 'Berlin' }),
+      ((d) => { d.style.gridColumn = 'span 6'; return d; })(wrap(Select({ label: 'Country', value: 'de', options: [{ label: 'Germany', value: 'de' }, { label: 'Netherlands', value: 'nl' }, { label: 'Portugal', value: 'pt' }] }))),
       g(6, { label: 'Purchase order number', placeholder: 'For your finance team', maxLength: 40, optional: true }),
     );
     // a checkout step: the billing form in a card, the order summary beside it with the next step, Back in the header
@@ -265,7 +269,7 @@ export function mountTextInputPage(host) {
     const f = flt();
     $('placeCh').hidden = !f; if (!f) return;
     const form = (inside) => { const d = el('div', 'mini'); const o = inside ? { labelPlacement: 'inside' } : {};
-      d.append(live(Object.assign({ label: 'Full name', value: 'Ana Lima' }, o)), live(Object.assign({ label: 'Email', type: 'email', value: 'ana@lima.pt' }, o)), live(Object.assign({ label: 'Phone', type: 'tel', value: '912 345 678' }, o)));
+      d.append(live(Object.assign({ label: 'Full name', value: 'Ana Lima' }, o)), live(Object.assign({ label: 'Email', type: 'email', value: 'ana@lima.pt' }, o)), live(Object.assign({ label: 'Job title', value: 'Product designer' }, o)));
       return d; };
     put('cmpA', form(false)); put('cmpB', form(true));
     const looks = sorted('Style', axis(f, 'Style'));
@@ -297,25 +301,30 @@ export function mountTextInputPage(host) {
     const hasB = !!K.bset('Text', 'Brand');
     // read only, with a copy action
     const read = K.card({ '✏️ Title': 'API access', Subtitle: true, '✏️ Subtitle': 'Use this key in your app’s settings.' }, K.stack(
-      live({ label: 'Workspace key', value: 'nw_live_8KQ2ZX41', State: 'Read Only', action: { label: 'Copy key', icon: 'Copy', onPress: (v) => navigator.clipboard && navigator.clipboard.writeText(v) } }),
+      live({ label: 'Workspace key', value: 'nw_live_••••••••ZX41', State: 'Read Only', action: { label: 'Copy key', icon: 'Copy', onPress: (v) => navigator.clipboard && navigator.clipboard.writeText(v) } }),
       live({ label: 'Created by', value: 'Ana Lima, 3 March', State: 'Read Only' })));
-    read.style.maxWidth = 'var(--d-span6)';
-    put('sRead', read);
+    // the key on its settings page, masked as live keys are; who can use it beside it
+    put('sRead', K.screen({ links: ['Home', 'Projects', 'Team', 'Settings'], current: 'Settings', crumbs: ['Settings', 'Developers'], title: 'Developers', sub: 'Keys and webhooks for this workspace', main: [read, K.card({ '✏️ Title': 'Webhooks', Subtitle: true, '✏️ Subtitle': 'Where events are sent.' }, K.stack(live({ label: 'Invoice paid', value: 'https://hooks.northwind.app/paid', State: 'Read Only' }), live({ label: 'Project created', value: 'https://hooks.northwind.app/new', State: 'Read Only' })))] }));
     // a dense filter bar: Small fields and Small buttons, edges in line
     const small = axis(def(), 'Size').includes('Small') ? 'Small' : undefined;
     const row = el('div', 'frow');
     row.append(live({ label: 'Customer', placeholder: 'Name or email', Size: small, 'Leading Icon': hasProp(def(), 'Leading Icon'), '↳ Leading Icon': 'Search' }),
       live({ label: 'From', placeholder: '0', Size: small, Prefix: hasProp(def(), 'Prefix'), '↳ ✏️ Prefix': '€' }), live({ label: 'To', placeholder: '500', Size: small, Prefix: hasProp(def(), 'Prefix'), '↳ ✏️ Prefix': '€' }));
     if (hasB) row.insertAdjacentHTML('beforeend', '<div class="acts">' + N('Reset', 'Ghost', { size: small }) + btn('Apply', { size: small }) + '</div>');
-    const bar = K.card({ '✏️ Title': 'Filter invoices', Meta: true, '✏️ Meta': '1,284 invoices', Size: 'Small' }, K.stack(row), { Padding: 'Small' });
-    put('sDense', bar);
+    // the filters over the invoices they narrow, on the invoices page
+    const tbl = DataTable({ caption: 'Invoices', Size: small || 'Medium', rows: [['INV-2048', 'Atlas Partners', '€1,240.00'], ['INV-2047', 'Northwind Studio', '€860.00'], ['INV-2046', 'Harbour & Co', '€2,100.00'], ['INV-2045', 'Atlas Partners', '€480.00']].map(([n, c, a]) => ({ n, c, a })), columns: [{ key: 'n', label: 'Invoice' }, { key: 'c', label: 'Customer', grow: 2 }, { key: 'a', label: 'Amount', type: 'Number' }] });
+    tbl.classList.add('ds-fluid');
+    put('sDense', K.screen({ links: ['Home', 'Projects', 'Invoices', 'Team'], current: 'Invoices', title: 'Invoices', sub: '1,284 this year', main: [K.card(null, K.stack(row), { Header: false, Padding: 'Small' }), tbl] }));
     // the floating version on a phone
     $('sPhoneFig').hidden = !flt();
     if (flt()) {
       const pin = K.has('Password input / Floating label') ? PasswordInput({ labelPlacement: 'inside', label: 'Password', value: 'linen-and-sand' }) : TextInput({ labelPlacement: 'inside', label: 'Password', type: 'password', value: 'linen-and-sand' });
       const head = el('div', 'ed-head'); head.append(el('div', 'text-heading-md-strong', 'Sign in'), el('div', 'text-body-md mut', 'Welcome back.'));
       const go = hasB ? K.btnEl('Sign in', { fill: true }) : null;
-      const ph = K.phone(head, live({ labelPlacement: 'inside', label: 'Email', type: 'email', value: 'ana.lima@northwind.app' }), wrap(pin), go);
+      const forgot = el('div'); forgot.style.cssText = 'display:flex;justify-content:flex-end'; forgot.append(Link({ label: 'Forgot password?', href: '#' }));
+      const join = el('p', 'text-body-md mut', 'New here? '); join.style.cssText = 'margin:0;text-align:center'; join.append(Link({ label: 'Create an account', href: '#' }));
+      const end = el('div', 'acts'); end.style.cssText = 'display:grid;gap:var(--space-16)'; if (go) end.append(go); end.append(join);
+      const ph = K.phone(head, K.stack(live({ labelPlacement: 'inside', label: 'Email', type: 'email', value: 'ana.lima@northwind.app' }), wrap(pin), forgot), end);
       put('sPhone', ph);
     }
   }
@@ -410,7 +419,7 @@ export function mountTextInputPage(host) {
     rows.forEach((list, i) => {
       const st = $('states' + (i + 1)), cp = $('stateCaps' + (i + 1));
       st.style.setProperty('--n', list.length); cp.style.setProperty('--n', list.length);
-      st.replaceChildren(...list.map((s) => wrap(still({ label: 'Email', value: s === 'Enabled' || s === 'Hovered' || s === 'Focused' ? '' : 'ana@northwind.app', placeholder: 'name@example.com', state: s, message: s === 'Error' ? 'Add the domain, e.g. northwind.app.' : s === 'Success' ? 'This address is free.' : '', structure: /Active|Error/.test(s) ? s : undefined }))));
+      st.replaceChildren(...list.map((s) => wrap(still({ label: 'Email', value: s === 'Enabled' || s === 'Hovered' ? '' : s === 'Error' ? 'ana@northwind' : 'ana@northwind.app', placeholder: 'name@example.com', state: s, message: s === 'Error' ? 'Add the ending, like .com.' : s === 'Success' ? 'This address is free.' : '', structure: /Active|Error/.test(s) ? s : undefined }))));
       cp.innerHTML = list.map((s, j) => {
         const f = box(st.children[j].firstChild), e = f && edge(f);
         const r = e ? K.ratio(K.over(e, K.backOf(f)), K.backOf(f)) : 0;

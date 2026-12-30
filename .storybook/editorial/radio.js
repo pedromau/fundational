@@ -2,6 +2,7 @@
 // choicekit.js). Chapters chosen for what a radio is about: which control (radio, select, segmented), the options and
 // whether to preselect, groups, cards, in context, anatomy. Every radio is the package's own, live.
 import { Radio, RadioGroup, RadioCard } from '../../src/components/Choice.js';
+import { DataTable } from '../../src/components/Table.js';
 import { Select } from '../../src/components/Select.js';
 import { SegmentedControl } from '../../src/components/Disclosure.js';
 import { DescriptionList } from '../../src/components/Display.js';
@@ -99,11 +100,10 @@ export function mountRadioPage(host) {
         cardsCol.append(quiet(RadioCard(Object.assign({ label: t, description: d, checked: on, group: 'hero-pay', value: t }, 'Icon' in B ? { Icon: true, '↳ Icon': K.hasIcon(i) ? i : 'Plus' } : {})))));
       body.append(cardsCol);
     }
-    // a new workspace, step 2: the two groups in a card with Back and Continue at its end, the workspace so far beside it
+    // setting up a new workspace: a focused task, no app around it; Back and Continue at the end of the form
     const end = K.formEnd(); if (hasB) end.innerHTML = N('Back', 'Outline') + btn('Continue');
-    const side = K.card({ '✏️ Title': 'Your workspace', Size: 'Small' }, DescriptionList({ Size: 'Small', items: [{ label: 'Name', value: 'Studio North' }, { label: 'People', value: '5' }, { label: 'Plan', value: 'Team' }] }));
     $('hero').classList.add('whole');
-    put('hero', K.screen({ links: ['Home', 'Projects', 'Team', 'Settings'], current: 'Settings', crumbs: ['Settings', 'New workspace'], title: 'Notifications and billing', sub: 'Step 2 of 3. Both can be changed later.', main: K.card(null, K.stack(body, end), { Header: false }), side }));
+    put('hero', K.screen({ center: true, title: 'Notifications and billing', sub: 'Step 2 of 3 · both can be changed later.', main: [body, end] }));
   }
 
 
@@ -122,8 +122,8 @@ export function mountRadioPage(host) {
     $('options').style.setProperty('--n', 3);
     put('options', [
       grp({ label: 'Updates', options: ['Every update', 'Daily digest'], value: 'Every update' }),
-      grp({ label: 'Title', options: ['Mr', 'Ms', 'Mx'] }),
-      grp({ label: 'Theme', options: ['Light', 'Dark', 'Same as system'], value: 'Same as system' }),
+      grp({ label: 'Team size', options: ['1 to 10', '11 to 50', '51 or more'] }),
+      grp({ label: 'Dietary needs', options: ['Vegetarian', 'Vegan', 'None'], value: 'None' }),
     ]);
     caps('optionCaps', OPTIONS);
   }
@@ -132,7 +132,7 @@ export function mountRadioPage(host) {
     if (!has(GROUP)) { $('groups').closest('.chapter').hidden = true; return; }
     const nodes = [], list = [];
     nodes.push(grp({ label: 'Plan', options: ['Monthly', 'Yearly', 'Lifetime'], value: 'Monthly' })); list.push(GROUPS[0]);
-    if (axis(K.comp(GROUP), 'Orientation').includes('Horizontal')) { nodes.push(grp({ label: 'View', options: ['List', 'Grid'], value: 'List', Orientation: 'Horizontal' })); list.push(GROUPS[1]); }
+    if (axis(K.comp(GROUP), 'Orientation').includes('Horizontal')) { nodes.push(grp({ label: 'Billing', options: ['Monthly', 'Yearly'], value: 'Yearly', Orientation: 'Horizontal' })); list.push(GROUPS[1]); }
     nodes.push(grp({ label: 'How did you hear about us?', options: ['A friend', 'Search results', 'Social media'], State: 'Error', message: 'Choose one to continue.' })); list.push(GROUPS[2]);
     $('groups').style.setProperty('--n', nodes.length);
     put('groups', nodes);
@@ -146,10 +146,13 @@ export function mountRadioPage(host) {
   function scenes() {
     const hasB = !!K.bset('Text', 'Brand'), small = axis(C.comp(), 'Size').includes('Small') ? 'Small' : undefined;
     const head = el('div', 'ed-head'); head.append(el('div', 'text-heading-md-strong', 'Your plan'), el('div', 'text-body-md mut', 'Team, 5 people'));
-    put('sPhone', K.phone(head, has(GROUP) ? quiet(RadioGroup({ label: 'Billing', options: BILLING, value: 'year' })) : null, hasB ? K.btnEl('Continue', { fill: true }) : null));
+    // the billing choice, then what it adds up to; Continue docked at the bottom
+    const sum = K.card({ '✏️ Title': 'Summary', Size: 'Small' }, DescriptionList({ Size: 'Small', items: [{ label: 'Plan', value: 'Team' }, { label: 'People', value: '5' }, { label: 'Yearly', value: '600 €' }, { label: 'You save', value: '120 € a year' }] }));
+    put('sPhone', K.phone(head, has(GROUP) ? quiet(RadioGroup({ label: 'Billing', options: BILLING, value: 'year' })) : null, sum, hasB ? K.btnEl('Continue', { fill: true }) : null));
     const f = K.card({ '✏️ Title': 'Display', Meta: true, '✏️ Meta': 'Saved', Size: 'Small' }, has(GROUP) ? K.stack(quiet(RadioGroup({ label: 'Sort by', options: ['Newest first', 'Oldest first', 'Amount'], value: 'Newest first', Size: small })), quiet(RadioGroup({ label: 'Density', options: ['Comfortable', 'Compact'], value: 'Compact', Size: small }))) : null, { Padding: 'Small' });
-    f.style.maxWidth = 'var(--d-span4)';
-    put('sDense', f);
+    // invoices at tablet width, how they are shown set in the panel beside them
+    const tbl = DataTable({ caption: 'Invoices', Size: small || 'Medium', rows: [{ c: 'Northwind Studio', a: '1,240.00 €' }, { c: 'Bluebird Café', a: '86.40 €' }, { c: 'Atlas Partners', a: '3,920.00 €' }, { c: 'Lumen Books', a: '610.00 €' }], columns: [{ key: 'c', label: 'Client', grow: 2 }, { key: 'a', label: 'Amount', type: 'Number' }] }); tbl.classList.add('ds-fluid');
+    put('sDense', K.screen({ breakpoint: 'tablet', links: ['Home', 'Invoices', 'Clients'], current: 'Invoices', title: 'Invoices', sub: '248 this year', main: K.card(null, tbl, { Header: false, Padding: 'Small' }), side: f }));
   }
 
   // ---------- code ----------
@@ -173,7 +176,7 @@ export function mountRadioPage(host) {
         vue: "<RadioGroup label=\"Updates\" v-model=\"updates\" :options=\"[\n  { label: 'Every update', value: 'all', description: 'Each comment and change.' },\n  { label: 'Daily digest', value: 'day', description: 'One email, each morning.' },\n]\" />",
         js: "RadioGroup({ label: 'Updates', value: 'all', options: [\n  { label: 'Every update', value: 'all', description: 'Each comment and change.' },\n  { label: 'Daily digest', value: 'day', description: 'One email, each morning.' },\n] });" },
       has(GROUP) && { t: 'Required', d: 'Nothing selected on submit: say what to choose.',
-        live: () => fd([RadioGroup({ label: 'Title', options: ['Mr', 'Ms', 'Mx'], State: 'Error', message: 'Choose a title.' })]),
+        live: () => fd([RadioGroup({ label: 'Team size', options: ['1 to 10', '11 to 50', '51 or more'], State: 'Error', message: 'Choose a team size.' })]),
         react: "<RadioGroup label=\"Title\" options={titles}\n            state={error ? 'error' : undefined} message={error} />",
         vue: "<RadioGroup label=\"Title\" :options=\"titles\"\n            :state=\"error ? 'error' : undefined\" :message=\"error\" />",
         js: "RadioGroup({ label: 'Title', options: titles, state: 'error',\n  message: 'Choose a title.' });" },

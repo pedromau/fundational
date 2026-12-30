@@ -1,10 +1,10 @@
 // The Accordion's docs page (2026-12-17, on simple.js): long content folded into named sections. The two styles, one
 // open or several (live), what a title can carry, a help page's questions and a phone's settings, anatomy, sizes.
 import { Accordion, AccordionGroup } from '../../src/components/Disclosure.js';
-import { Button } from '../../src/components/Button.js';
 import { Link } from '../../src/components/Controls.js';
 import { CheckboxGroup } from '../../src/components/Choice.js';
 import { List } from '../../src/components/Display.js';
+import { DataTable } from '../../src/components/Table.js';
 import { simplePage } from './simple.js';
 
 const p = (t) => Object.assign(document.createElement('p'), { className: 'text-body-md', textContent: t });
@@ -28,17 +28,16 @@ export const mountAccordionPage = simplePage({
   hero: (h) => {
     const help = h.col(h.text('Answers usually come within a working day.', 'text-body-md mut'), Link({ label: 'Send us a message', href: '#' }));
     return h.K.screen({ links: ['Home', 'Projects', 'Help', 'Team'], current: 'Help', crumbs: ['Help', 'Billing'], title: 'Billing and plans', sub: 'What people ask most about paying for the product.',
-      actions: [Button({ Label: 'Contact support', Color: 'Neutral', Style: 'Outline' })],
       main: h.fluid(AccordionGroup({ Style: 'underline', items: faq() })), side: h.K.card({ '✏️ Title': 'Still stuck?', Size: 'Small' }, help) });
   },
   chapters: [
-    { id: 'ed-style', title: 'Style', lead: 'Lines for a page of questions; boxes when the sections sit on a busy surface.', blocks: [{ pair: (h) => [
+    { id: 'ed-style', title: 'Style', lead: 'Lines for a page of questions; boxes when the sections sit on a busy surface.', blocks: [{ top: true, pair: (h) => [
       [h.wide(AccordionGroup({ Style: 'underline', items: faq().slice(1, 4) }), 5), 'Underline', 'A line between sections. Default.'],
       [h.wide(AccordionGroup({ Style: 'outline', items: faq().slice(1, 4) }), 5), 'Outline', 'Each section its own box, a gap between them.'],
     ] }] },
-    { id: 'ed-open', title: 'One open or several', lead: 'Several by default, so people can compare. One at a time when the sections are steps of one thing.', blocks: [{ pair: (h) => [
-      [h.wide(AccordionGroup({ Style: 'outline', items: [{ title: 'Shipping', content: p('2 to 4 working days.'), open: true }, { title: 'Returns', content: p('Free within 30 days.'), open: true }, { title: 'Warranty', content: p('Two years.') }] }), 5), 'Several', 'Open as many as you like. Try it.'],
-      [h.wide(AccordionGroup({ Style: 'outline', single: true, items: [{ title: '1. Your details', content: p('Name and email.'), open: true }, { title: '2. Delivery', content: p('Address and time.') }, { title: '3. Payment', content: p('Card or transfer.') }] }), 5), 'One at a time', 'Opening one closes the rest. Try it.'],
+    { id: 'ed-open', title: 'One open or several', lead: 'Several by default, so people can compare. One at a time when the sections are steps of one thing.', blocks: [{ top: true, pair: (h) => [
+      [h.wide(AccordionGroup({ Style: 'outline', items: [{ title: 'Plans', content: p('Starter, Team and Studio. Every plan has the same tools; they differ in seats and storage.'), open: true }, { title: 'Seats', content: p('Add a seat any time; it is billed for the days left in the period.'), open: true }, { title: 'Invoices', content: p('Each payment sends one to the billing email, and all of them stay under Billing.') }] }), 5), 'Several', 'Open as many as you like. Try it.'],
+      [h.wide(AccordionGroup({ Style: 'outline', single: true, items: [{ title: '1. Workspace name', content: p('What your team calls itself. You can change it later.'), open: true }, { title: '2. Invite people', content: p('Add their emails; they get an invitation right away.') }, { title: '3. Connect calendar', content: p('Due dates show up next to your meetings.') }] }), 5), 'One at a time', 'Opening one closes the rest. Try it.'],
     ] }] },
     { id: 'ed-title', title: 'What a title carries', lead: 'The question or section name. An icon or a badge only when they help pick the right one.', blocks: [{ lineup: (h) => [
       [h.fluid(Accordion({ title: 'Notifications' })), 'Text', 'Most sections.'],
@@ -49,14 +48,15 @@ export const mountAccordionPage = simplePage({
       // a file list filtered from the side: each filter folded under its name, the one in use open
       { one: (h) => {
         const filters = AccordionGroup({ Style: 'underline', items: [{ title: 'Type', content: unlabelled(CheckboxGroup({ label: 'Type', Size: 'Small', options: ['Documents', 'Images', 'Spreadsheets'], values: ['Images'] }), 'Type'), open: true }, { title: 'Owner', content: p('Anyone') }, { title: 'Modified', content: p('Any time') }] });
-        const files = List({ items: [{ title: 'Bowls 04.jpg', subtitle: '4.2 MB · Chen Li', icon: h.ic('Image', 'File') }, { title: 'Studio, morning.jpg', subtitle: '3.8 MB · Ana Silva', icon: h.ic('Image', 'File') }, { title: 'Shelf detail.jpg', subtitle: '2.9 MB · Chen Li', icon: h.ic('Image', 'File') }, { title: 'Moodboard cover.jpg', subtitle: '5.1 MB · Ben Okafor', icon: h.ic('Image', 'File') }] });
-        const scr = h.K.screen({ current: 'Projects', crumbs: ['Projects', 'Product shoot'], title: 'Files', sub: '4 images, filtered by type', main: h.fluid(files), side: h.fluid(filters) });
+        const files = DataTable({ caption: 'Images', Size: 'Small', rows: [['Bowls 04.jpg', 'Chen Li', '4.2 MB', 'Today'], ['Studio, morning.jpg', 'Ana Silva', '3.8 MB', 'Today'], ['Shelf detail.jpg', 'Chen Li', '2.9 MB', 'Yesterday'], ['Moodboard cover.jpg', 'Ben Okafor', '5.1 MB', 'Mon'], ['Glaze tests.jpg', 'Ana Silva', '3.1 MB', 'Mon'], ['Packshot 12.jpg', 'Chen Li', '4.6 MB', '2 Dec']].map(([n, o, z, m]) => ({ n, o, z, m })), columns: [{ key: 'n', label: 'Name', grow: 2 }, { key: 'o', label: 'Owner' }, { key: 'z', label: 'Size' }, { key: 'm', label: 'Modified' }] });
+        const scr = h.K.screen({ current: 'Projects', crumbs: ['Projects', 'Product shoot'], title: 'Files', sub: '6 images, filtered by type', main: h.fluid(files), side: h.fluid(filters) });
         scr.querySelector('.scr-grid').insertBefore(scr.querySelector('.scr-side'), scr.querySelector('.scr-main'));
         return scene(scr);
       }, title: 'Filters beside a list', caption: 'Each filter folded under its name; the one in use open.' },
       { one: (h) => {
-        const set = AccordionGroup({ Style: 'underline', items: [{ title: 'Notifications', content: p('Email, push and in-app alerts.') }, { title: 'Privacy', content: p('Who can find you and see your activity.'), open: true }, { title: 'Language and region', content: p('English (UK), Lisbon time.') }] });
-        const ph = h.K.phone(h.phoneHead('Settings'), set); requestAnimationFrame(() => { const st = ph.closest('.paper') || ph.parentElement; if (st) st.classList.remove('paper'); }); return ph;
+        const sw = (rows) => { const l = List({ items: rows.map(([title, checked], i) => ({ title, switch: true, checked, divider: false })) }); l.classList.add('ds-fluid'); return l; };
+        const set = AccordionGroup({ Style: 'underline', items: [{ title: 'Notifications', content: p('Email, push and in-app alerts.') }, { title: 'Privacy', content: sw([['Show me in search', true], ['Show my activity', false], ['Read receipts', true]]), open: true }, { title: 'Language and region', content: p('English (UK), Lisbon time.') }, { title: 'Storage', content: p('12.4 GB of 50 GB used.') }, { title: 'Connected apps', content: p('Calendar and two others.') }, { title: 'Accessibility', content: p('Larger text, reduced motion.') }].map((x) => Object.assign(x, { Size: 'Medium' })) });
+        const ph = h.K.phone(h.phoneHead('Settings'), set, { tabs: false }); requestAnimationFrame(() => { const st = ph.closest('.paper') || ph.parentElement; if (st) st.classList.remove('paper'); }); return ph;
       }, title: 'Mobile', caption: 'Settings folded so the list stays short.' },
     ] },
   ],
@@ -75,7 +75,7 @@ export const mountAccordionPage = simplePage({
   setup: 'Give a title and the content to fold; a group makes the sections one block.',
   examples: (h) => [
     { t: 'Questions', d: 'Several can be open.', wide: true, live: () => [h.wide(AccordionGroup({ Style: 'underline', items: faq().slice(0, 2) }), 6)], react: "<AccordionGroup variant=\"underline\" items={[\n  { title: 'Can I change my plan later?', content: <p>Yes…</p>, open: true },\n  { title: 'Who can see my projects?', content: <p>Only the people you invite.</p> },\n]} />", vue: '<AccordionGroup variant="underline" :items="faq" />', js: "AccordionGroup({ variant: 'underline', items: [{ title: 'Can I change my plan later?', content: answer, open: true }, { title: 'Who can see my projects?', content: answer2 }] });" },
-    { t: 'Steps, one at a time', d: 'Opening one closes the others.', live: () => [h.wide(AccordionGroup({ Style: 'outline', single: true, items: [{ title: '1. Your details', content: p('Name and email.'), open: true }, { title: '2. Delivery', content: p('Address and time.') }] }), 5)], react: '<AccordionGroup variant="outline" single items={steps} />', vue: '<AccordionGroup variant="outline" single :items="steps" />', js: "AccordionGroup({ variant: 'outline', single: true, items: steps });" },
+    { t: 'Steps, one at a time', d: 'Opening one closes the others.', live: () => [h.wide(AccordionGroup({ Style: 'outline', single: true, items: [{ title: '1. Workspace name', content: p('What your team calls itself.'), open: true }, { title: '2. Invite people', content: p('Add their emails.') }] }), 5)], react: '<AccordionGroup variant="outline" single items={steps} />', vue: '<AccordionGroup variant="outline" single :items="steps" />', js: "AccordionGroup({ variant: 'outline', single: true, items: steps });" },
   ],
   playground: () => ({ sets: ['Accordion'], comp: 'Accordion', hide: ['Hovered', 'Focused'],
     texts: { '✏️ Title': 'Can I change my plan later?' }, rename: { '✏️ Title': 'title' },

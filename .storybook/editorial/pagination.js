@@ -4,6 +4,10 @@
 import { Pagination } from '../../src/components/Navigation.js';
 import { Button } from '../../src/components/Button.js';
 import { List } from '../../src/components/Display.js';
+import { Checkbox } from '../../src/components/Choice.js';
+import { quiet } from './kit.js';
+// Small under lists in desktop apps; Medium (44 px targets) on touch screens
+const small = (h) => (h.axis('Size').includes('Small') ? 'Small' : undefined);
 import { simplePage } from './simple.js';
 
 // a desktop screen given a whole chapter block: the hero's grey stage and padding, not the white lineup
@@ -22,8 +26,9 @@ export const mountPaginationPage = simplePage({
   // a search results page: the results, then the pages under them; a way to narrow the search beside
   hero: (h) => {
     const list = h.col(...RESULTS.map(([t, d]) => result(h, t, d))); list.style.gap = '0';
-    const pages = Pagination({ pages: 9, current: 3, label: 'Result pages' }); pages.style.marginTop = 'var(--space-8)';
-    const kinds = h.K.card({ '✏️ Title': 'Narrow down', Size: 'Small' }, h.fluid(List({ Size: 'Small', items: [{ title: 'Documents', subtitle: '41 files' }, { title: 'Images', subtitle: '28 files' }, { title: 'Spreadsheets', subtitle: '17 files' }] })));
+    const pages = Pagination({ pages: 9, current: 3, label: 'Result pages', Size: small(h) }); pages.style.marginTop = 'var(--space-8)';
+    // filters people tick to narrow the results, each with its count
+    const kinds = h.K.card({ '✏️ Title': 'Narrow down', Size: 'Small' }, h.K.stack(...[['Documents', '41 files', true], ['Images', '28 files', false], ['Spreadsheets', '17 files', false]].map(([label, description, checked]) => quiet(Checkbox({ label, description, checked, Size: small(h) })))));
     return h.K.screen({ links: ['Home', 'Projects', 'Files', 'Team'], current: 'Files', title: 'Results for “brand”', sub: '86 files · page 3 of 9', main: h.col(list, flush(pages)), side: kinds });
   },
   chapters: [
@@ -37,30 +42,29 @@ export const mountPaginationPage = simplePage({
       row('Dots', still(h, 'Pagination dots'), 'Slides of a carousel, a few at most.');
       return g;
     }, title: 'Five kinds, one family', caption: 'Each its own component in Figma.' }] },
-    { id: 'ed-count', title: 'How many pages show', lead: 'Seven slots at most: the ends, the pages around you, and a gap where pages are skipped.', blocks: [{ lineup: (h) => [
-      [Pagination({ pages: 5, current: 2 }), 'A few pages', 'All of them, no gaps.'],
-      [Pagination({ pages: 24, current: 1 }), 'At the start', 'The first pages, then the last.'],
-      [Pagination({ pages: 24, current: 12 }), 'In the middle', 'Your page with one each side.'],
-    ], cols: 1 }] },
+    { id: 'ed-count', title: 'How many pages show', lead: 'Seven slots at most: the ends, the pages around you, and a gap where pages are skipped.', blocks: [{ one: (h) => {
+      // each case on its own row, its words beside it
+      const g = h.el('div'); g.style.cssText = 'display:grid;grid-template-columns:minmax(160px,max-content) 1fr;gap:var(--space-24) var(--space-32);align-items:center;justify-self:stretch';
+      [[Pagination({ pages: 5, current: 2 }), 'A few pages', 'All of them, no gaps.'], [Pagination({ pages: 24, current: 1 }), 'At the start', 'The first pages, then the last.'], [Pagination({ pages: 24, current: 12 }), 'In the middle', 'Your page with one each side.']]
+        .forEach(([node, n, why]) => { const t = h.el('div'); t.append(h.el('div', 'text-heading-xs-strong', n), h.el('div', 'text-body-sm mut', why)); node.style.justifySelf = 'start'; g.append(t, node); });
+      return g;
+    }, title: 'Seven slots', caption: 'The count never changes, so the row never jumps.' }] },
     { id: 'ed-color', title: 'Colour', lead: 'Brand where the pages are the point; Neutral under tables and in tools.', blocks: [{ pair: (h) => h.axis('Color').slice(0, 2).map((c) => [Pagination({ pages: 9, current: 3, Color: c }), c, c === 'Brand' ? 'Results and catalogues.' : 'Tables and dense tools.']) }] },
-    { id: 'ed-screens', title: 'In context', lead: 'Under what it splits, never above it.', blocks: [
-      // a page of records: Neutral pages under the list, so the brand colour stays for the page's own action
-      { one: (h) => {
-        const list = h.col(...[['INV-2048', 'Atlas Partners · 1,240.00 € · due 20 Dec'], ['INV-2047', 'Northwind Studio · 860.00 € · paid'], ['INV-2046', 'Harbour & Co · 2,100.00 € · paid'], ['INV-2045', 'Atlas Partners · 480.00 € · paid']].map(([t, d]) => result(h, t, d))); list.style.gap = '0';
-        const pages = Pagination({ pages: 12, current: 1, Color: h.axis('Color').includes('Neutral') ? 'Neutral' : undefined, label: 'Invoice pages' }); pages.style.marginTop = 'var(--space-8)';
-        return scene(h.K.screen({ links: ['Home', 'Projects', 'Invoices', 'Team'], current: 'Invoices', title: 'Invoices', sub: '47 this year', actions: [Button({ Label: 'New invoice' })], main: h.col(list, flush(pages)),
-          side: h.K.card({ '✏️ Title': 'This year', Size: 'Small' }, h.col(h.el('span', 'text-heading-sm-strong', '48,600.00 €'), h.el('span', 'text-body-sm mut', 'Invoiced, 2,340.00 € still due'))) }));
-      }, title: 'Records', caption: 'Neutral pages under the list; the brand colour stays for the page’s action.' },
-      { one: (h) => {
-        const feed = h.col(h.phoneHead('Activity'), ...[['Ana Silva shared a file', '10 min'], ['Ben Okafor commented', '1 h'], ['Chen Li joined', 'Yesterday']].map(([t, d]) => result(h, t, d)));
+    { id: 'ed-screens', title: 'In context', lead: 'Under what it splits, never above it.', blocks: [{ pair: (h) => [[(() => {
+        const list = h.col(...[['INV-2048', 'Atlas Partners · 1,240.00 € · due 20 Dec'], ['INV-2047', 'Northwind Studio · 860.00 € · paid'], ['INV-2046', 'Harbour & Co · 2,100.00 € · paid'], ['INV-2045', 'Atlas Partners · 480.00 € · paid'], ['INV-2044', 'Lumen Books · 1,920.00 € · paid'], ['INV-2043', 'Northwind Studio · 740.00 € · paid'], ['INV-2042', 'Harbour & Co · 3,300.00 € · paid'], ['INV-2041', 'Atlas Partners · 610.00 € · paid']].map(([t, d]) => result(h, t, d))); list.style.gap = '0';
+        const pages = Pagination({ pages: 12, current: 1, Color: h.axis('Color').includes('Neutral') ? 'Neutral' : undefined, label: 'Invoice pages', Size: small(h) }); pages.style.marginTop = 'var(--space-8)';
+        return h.K.screen({ links: ['Home', 'Projects', 'Invoices', 'Team'], current: 'Invoices', title: 'Invoices', sub: '47 this year', actions: [Button({ Label: 'New invoice', Size: small(h) })], main: h.col(list, flush(pages)) });
+      })(), 'Records', 'Neutral, Small pages under the list; the brand colour stays for the page’s action.'],
+      [(() => {
+        // a feed: people's activity, then Show more at its end
+        const feed = h.fluid(List({ items: [['Ana Silva', 'Shared Brand guide', '10 min'], ['Ben Okafor', 'Commented on Pitch deck', '1 h'], ['Chen Li', 'Joined the team', '3 h'], ['Dana Ruiz', 'Edited Spring menu', 'Yesterday'], ['Elif Kaya', 'Uploaded 12 photos', 'Yesterday'], ['Femi Ade', 'Closed 3 tasks', 'Mon'], ['Gil Moreno', 'Renamed Office plan', 'Mon']].map(([n, t, d], i, a) => ({ title: n, subtitle: t, value: d, avatar: n.split(' ').map((x) => x[0]).join(''), divider: i < a.length - 1 })) }));
         const more = h.el('div'); more.style.cssText = 'display:grid'; more.append(Button({ Label: 'Show more', Color: 'Neutral', Style: 'Tonal' }));
-        feed.append(more);
-        return greyStage(h.K.phone(feed));
-      }, title: 'Mobile', caption: 'A feed loads more below; page numbers are hard to hit on a phone.' },
-    ] },
+        return h.K.phone(h.phoneHead('Activity'), feed, more, { tab: 3, pin: false });
+      })(), 'Mobile', 'A feed loads more below; page numbers are hard to hit on a phone.'],
+    ] }] },
   ],
   anatomy: { make: () => Pagination({ pages: 24, current: 12 }), scale: 1.4, parts: (r, h) => {
-    const cur = r.querySelector('[aria-current="page"]'), gap = r.querySelector('[aria-hidden="true"]'), next = r.querySelector('[aria-label="Next page"]'), last = r.querySelector('[aria-label="Last page"]');
+    const cur = r.querySelector('[aria-current="page"]'), gap = [...r.querySelectorAll('*')].find((e) => !e.children.length && /^(…|\.\.\.)$/.test(e.textContent.trim())) || r.querySelector('[aria-hidden="true"]'), next = r.querySelector('[aria-label="Next page"]'), last = r.querySelector('[aria-label="Last page"]');
     return [
       { n: 'Current page', el: cur, side: 'up', kv: [['Fill', h.tk(h.tok(cur, 'background-color'))]] },
       { n: 'Gap', el: gap, side: 'down', kv: [['Means', 'Pages skipped']] },

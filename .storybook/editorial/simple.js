@@ -99,6 +99,7 @@ export function simplePage(cfg) {
             const items = b.lineup(h).filter(Boolean);
             $(id + 'Fig').hidden = !items.length; if ($(id + 'Head')) $(id + 'Head').hidden = !items.length;
             const n = b.cols || items.length;
+            if (b.top) $(id).style.alignItems = "start";   // pictures of different heights start on one line
             $(id).style.setProperty('--n', n);
             put(id, items.map((x) => x[0]));
             caps(id + 'Caps', items.map((x) => [x[1], x[2]]));
@@ -106,9 +107,9 @@ export function simplePage(cfg) {
           } else if (b.pair) {
             const items = b.pair(h).filter(Boolean);
             $(id + 'Fig').hidden = !items.length;
-            items.forEach((x, i) => { put(id + 'p' + i, x[0]); $(id + 't' + i).textContent = x[1]; $(id + 'c' + i).textContent = x[2] || ''; });
+            items.forEach((x, i) => { if (b.top) { $(id + 'p' + i).style.alignItems = 'start'; $(id + 'p' + i).style.alignContent = 'start'; } put(id + 'p' + i, x[0]); $(id + 't' + i).textContent = x[1]; $(id + 'c' + i).textContent = x[2] || ''; });
           } else {
-            const node = b.one(h);
+            const node = b.when && !b.when(h) ? null : b.one(h);   // when(h): a block only some files have
             $(id + 'Fig').hidden = !node;
             if (node) put(id, node);
           }

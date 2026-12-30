@@ -69,7 +69,7 @@ export function mountNumberPage(host) {
     let budget = 1200, at = 80;
     const say = () => { note.textContent = 'You’ll get an email when the team has spent ' + Math.round(budget * at / 100).toLocaleString('en-GB') + ' €.'; };
     const row = el('div'); row.style.cssText = 'display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:var(--space-16);width:100%;justify-self:stretch';
-    row.append(live(Object.assign({ label: 'Monthly budget', value: String(budget), Stepper: false, min: 0, onInput: (v) => { budget = parseInt(String(v).replace(/\D/g, ''), 10) || 0; say(); } }, unit('Prefix', '€'))),
+    row.append(live(Object.assign({ label: 'Monthly budget', value: budget.toLocaleString('en-GB'), Stepper: false, min: 0, onInput: (v) => { budget = parseInt(String(v).replace(/\D/g, ''), 10) || 0; say(); } }, unit('Suffix', '€'))),
       live(Object.assign({ label: 'Alert at', value: String(at), Stepper: false, min: 1, max: 100, onInput: (v) => { at = Math.min(100, parseInt(v, 10) || 0); say(); } }, unit('Suffix', '%'))));
     [...row.children].forEach((f) => { f.style.width = '100%'; f.style.minWidth = '0'; });
     say();
@@ -82,19 +82,24 @@ export function mountNumberPage(host) {
 
   function purpose() {
     const card = (title, ...nodes) => { const c = K.card({ '✏️ Title': title, Size: 'Small' }, K.stack(...nodes)); c.style.maxWidth = 'var(--d-span5)'; return c; };
-    put('count', card('Invite your team', live({ label: 'Seats', value: '3', min: 1, max: 50 }), live({ label: 'Guest seats', value: '0', min: 0, max: 10 })));
-    put('amount', card('New client', live(Object.assign({ label: 'Hourly rate', value: '85', Stepper: false, min: 0 }, unit('Prefix', '€'))), live(Object.assign({ label: 'Discount', value: '10', Stepper: false, min: 0, max: 100 }, unit('Suffix', '%')))));
+    // a count holds a few digits: the fields as wide as that, side by side
+    const pair = el('div'); pair.style.cssText = 'display:flex;flex-wrap:wrap;gap:var(--space-16)';
+    pair.append(live({ label: 'Seats', value: '3', min: 1, max: 50 }, '200px'), live({ label: 'Guest seats', value: '0', min: 0, max: 10 }, '200px'));
+    put('count', card('Invite your team', pair));
+    const pair2 = el('div'); pair2.style.cssText = 'display:flex;flex-wrap:wrap;gap:var(--space-16)';
+    pair2.append(live(Object.assign({ label: 'Hourly rate', value: '85', Stepper: false, min: 0 }, unit('Suffix', '€')), '200px'), live(Object.assign({ label: 'Discount', value: '10', Stepper: false, min: 0, max: 100 }, unit('Suffix', '%')), '200px'));
+    put('amount', card('New client', pair2));
   }
 
   function limits() {
     $('limits').style.setProperty('--n', 3);
-    put('limits', [['1', ''], ['12', ''], ['50', 'Up to 50 on this plan.']].map(([v, m]) => live({ label: 'Seats', value: v, min: 1, max: 50, message: m || undefined })));
-    caps('limitCaps', [['At the minimum', '− stops.'], ['Between', 'Both step.'], ['At the maximum', '+ stops. Say the limit.']]);
+    put('limits', [['1', 'At least 1 seat.'], ['12', ''], ['50', 'Up to 50 on this plan.']].map(([v, m]) => live({ label: 'Seats', value: v, min: 1, max: 50, message: m || undefined })));
+    caps('limitCaps', [['At the minimum', '− stops. Say why.'], ['Between', 'Both step.'], ['At the maximum', '+ stops. Say the limit.']]);
   }
 
   function units() {
     const list = [
-      has('Prefix') && ['Budget', '1200', unit('Prefix', '€'), 'Before', 'Currency symbols, where the language puts them first.'],
+      has('Prefix') && ['Monthly fee', '40', unit('Prefix', '£'), 'Before', 'Currency symbols, where the language puts them first.'],
       has('Suffix') && ['Alert threshold', '80', unit('Suffix', '%'), 'After', 'Percentages and symbols written after the number.'],
       has('Suffix') && ['Keep files for', '30', unit('Suffix', 'days'), 'A word', 'Time and size: days, GB.'],
     ].filter(Boolean);

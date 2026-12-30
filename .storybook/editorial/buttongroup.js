@@ -1,7 +1,8 @@
 // The Button group's docs page, editorial (2026-12-16). Chosen for what it is for: a few related actions of equal weight,
 // joined so they read as one set. Chapters: when a group, what a button shows, colours and styles, orientation, in
 // context, anatomy, sizes, states. Every group is the package's own ButtonGroup; every measurement comes from the export.
-import { List } from '../../src/components/Display.js';
+import { List, DescriptionList } from '../../src/components/Display.js';
+import { photo } from './photos.js';
 import { ButtonGroup } from '../../src/components/Controls.js';
 import { propsOf } from '../../src/naming.js';
 import { editorialKit, shell, stateTable, esc, chapter, bySize, quiet, kv, PLAYGROUND } from './kit.js';
@@ -12,6 +13,7 @@ const setOf = (c) => 'Button group / ' + c, itemOf = (c) => '_parts / Button gro
 // ---------- guidance (the only hand-written part; reference copy) ----------
 const USES = [['Actions on one thing', 'Reply, forward, archive: each does it once.'], ['An action and its count', 'The count says how many; only the action is pressed.'], ['Steps of one setting', 'Out, the value, in.']];
 const SHOWS = { Text: 'The default. Short verbs.', 'Icon and text': 'The icon helps the eye find it.', Icon: 'Only for icons everyone knows; named for screen readers.', Count: 'A number beside its action. Not pressed.' };
+const COLOR_ACTS = { Neutral: ['Copy', 'Duplicate', 'Move'], Brand: ['Save', 'Save as copy', 'Export'], Accent: ['Upgrade', 'Compare plans', 'Ask us'], Elevated: ['Crop', 'Adjust', 'Filters'] };
 const COLOR_USE = { Neutral: 'Most groups.', Brand: 'The view’s main thing to do.', Accent: 'Beside the brand, for a second family.', Elevated: 'Over images and maps.' };
 const STYLE_USE = { Solid: 'Strongest.', Strong: 'The deep fill.', Tonal: 'On busy surfaces.', Outline: 'Lightest.' };
 const STYLE_BY = { Outline: { Neutral: 'The default.' } };
@@ -45,12 +47,12 @@ const PAGE = shell({
         <figure><div class="stage paper" data-id="oH"></div>
           <figcaption class="cap"><span class="text-heading-xs-strong">Horizontal</span><p class="text-body-md">Under or beside what it acts on.</p></figcaption></figure>
         <figure><div class="stage" data-id="oV"></div>
-          <figcaption class="cap"><span class="text-heading-xs-strong">Vertical</span><p class="text-body-md">At the edge of a canvas or map.</p></figcaption></figure>
+          <figcaption class="cap"><span class="text-heading-xs-strong">Vertical</span><p class="text-body-md">At the edge of a photo or a canvas.</p></figcaption></figure>
       </div>` }) +
     chapter({ no: 5, id: 'ed-screens', title: 'In context', lead: 'Next to what the actions change.', body: `
       <div class="pair gap">
         <figure><div class="stage" data-id="sCard"></div>
-          <figcaption class="cap"><span class="text-heading-xs-strong">A file</span><p class="text-body-md">Small, under the file it acts on.</p></figcaption></figure>
+          <figcaption class="cap"><span class="text-heading-xs-strong">A file</span><p class="text-body-md">Small, under the preview of the file it acts on.</p></figcaption></figure>
         <figure><div class="stage" data-id="sPhone"></div>
           <figcaption class="cap"><span class="text-heading-xs-strong">Mobile</span><p class="text-body-md">Medium, on top of an image.</p></figcaption></figure>
       </div>` }) +
@@ -159,7 +161,7 @@ export function mountButtonGroupPage(host) {
       const S = axis(set(c), 'Style'), list = S.length ? S : [null];
       const st = el('div', 'stage paper lineup short'); st.style.setProperty('--n', Math.max(list.length, 3));
       if (c === 'Elevated') { st.style.background = 'var(--ed-photo-dark)'; st.style.backgroundSize = "cover"; st.style.backgroundPosition = "center"; }
-      st.replaceChildren(...list.map((s) => cell(live({ label: c + ' group', Color: c, Style: s || undefined, buttons: [{ label: 'Download' }, { label: 'Print' }, { label: 'Share' }] }))));
+      st.replaceChildren(...list.map((s) => cell(live({ label: c + ' group', Color: c, Style: s || undefined, buttons: (COLOR_ACTS[c] || COLOR_ACTS.Neutral).map((label) => ({ label })) }))));
       const cp = el('div', 'cols'); cp.style.setProperty('--n', Math.max(list.length, 3));
       cp.innerHTML = list.map((s) => '<div><span class="text-heading-xs-strong">' + (s || 'One look') + '</span><p class="text-body-md">' + (s ? (STYLE_BY[s] && STYLE_BY[s][c]) || STYLE_USE[s] || '' : 'White, with a lift.') + '</p></div>').join('');
       fig.append(hd, st, cp);
@@ -172,7 +174,7 @@ export function mountButtonGroupPage(host) {
     put('oH', live({ label: 'Message actions', buttons: PLAIN }));
     if (!axis(set(), 'Orientation').includes('Vertical')) { $('oV').closest('figure').hidden = true; return; }
     const ev = K.comp(setOf('Elevated')) ? 'Elevated' : base();
-    const map = el('div'); map.style.cssText = 'position:relative;width:100%;height:calc(var(--space-64) * 4);border-radius:var(--radius-card);background:var(--ed-photo-dark);background-size:cover;background-position:center;overflow:hidden';
+    const map = el('div'); map.style.cssText = 'position:relative;width:100%;height:calc(var(--space-64) * 4);border-radius:var(--radius-card);background:url(' + photo('valley', 1200) + ');background-size:cover;background-position:center;overflow:hidden';
     const tools = ButtonGroup({ label: 'Zoom', Color: ev, Orientation: 'Vertical', Style: ev === 'Elevated' ? undefined : 'Tonal', buttons: [{ label: 'Zoom in', icon: 'Plus', iconOnly: true }, { label: 'Zoom out', icon: 'Minus', iconOnly: true }] });
     tools.style.cssText += ';position:absolute;right:var(--space-16);bottom:var(--space-16)';
     map.appendChild(tools);
@@ -181,21 +183,21 @@ export function mountButtonGroupPage(host) {
 
   function scenes() {
     const sm = axis(set(), 'Size').includes('Small') ? 'Small' : undefined;
-    const row = el('div'); row.style.cssText = 'display:flex;gap:var(--space-12);align-items:center;margin-bottom:var(--space-16)';
-    const t = el('div'); t.append(el('div', 'text-body-md-strong', 'Brand guidelines.pdf'), el('div', 'text-body-sm mut', '4.2 MB · edited yesterday'));
-    row.append(t);
-    const note = el('p', 'text-body-sm mut'); note.setAttribute('role', 'status'); note.style.marginTop = 'var(--space-12)';
+    const prev = el('div'); prev.style.cssText = 'aspect-ratio:16/9;border-radius:var(--radius-card);background:url(' + photo('notes', 1200) + ') center / cover';
+    const note = el('p', 'text-body-sm mut'); note.setAttribute('role', 'status'); note.style.margin = '0';
     const said = { Download: 'Downloading…', Share: 'Link copied.', Rename: 'Renaming…' };
-    const grp = quiet(ButtonGroup({ label: 'File actions', Color: base(), Style: 'Outline', Size: sm, buttons: [{ label: 'Download', icon: 'Download' }, { label: 'Share', icon: 'Share2' }, { label: 'Rename' }].map((b) => Object.assign({}, b, { onClick: () => { note.textContent = said[b.label]; } })) }));
-    put('sCard', K.card(null, K.stack(row, grp, note), { Padding: 'Small', Header: false }));
+    const grp = quiet(ButtonGroup({ label: 'File actions', Color: base(), Style: 'Outline', Size: sm, buttons: [{ label: 'Download', icon: 'Download' }, { label: 'Share', icon: 'Share2' }, { label: 'Rename' }].map((x) => Object.assign({}, x, { onClick: () => { note.textContent = said[x.label]; } })) }));
+    const details = K.card({ '✏️ Title': 'Details', Size: 'Small' }, DescriptionList({ Size: 'Small', items: [{ label: 'Size', value: '4.2 MB' }, { label: 'Type', value: 'PDF, 24 pages' }, { label: 'Owner', value: 'Ana Silva' }, { label: 'Edited', value: 'Yesterday' }] }), { Padding: 'Small' });
+    put('sCard', K.screen({ links: ['Home', 'Files', 'Projects', 'Team'], current: 'Files', crumbs: ['Files', 'Brand refresh'], title: 'Brand guidelines.pdf', sub: 'Shared with the design team', main: K.card(null, K.stack(prev, grp, note), { Padding: 'Small', Header: false }), side: details }));
     const ev = K.comp(setOf('Elevated')) ? 'Elevated' : base();
-    const img = el('div'); img.style.cssText = 'position:relative;height:calc(var(--space-64) * 5);border-radius:var(--radius-card);background:var(--ed-photo-dark);background-size:cover;background-position:center;margin-top:var(--space-16)';
-    const over = ButtonGroup({ label: 'Photo actions', Color: ev, Style: ev === 'Elevated' ? undefined : 'Tonal', buttons: [{ label: 'Edit', icon: 'Pencil' }, { label: 'Rotate', icon: 'RotateCw', iconOnly: true }, { label: 'Delete', icon: 'Trash', iconOnly: true }] });
+    const img = el('div'); img.style.cssText = 'position:relative;aspect-ratio:3/4;border-radius:var(--radius-card);background:url(' + photo('lake', 900) + ') center / cover';
+    const over = ButtonGroup({ label: 'Photo tools', Color: ev, Size: axis(set(ev), 'Size').includes('Medium') ? 'Medium' : undefined, Style: ev === 'Elevated' ? undefined : 'Tonal', buttons: [{ label: 'Crop', icon: K.hasIcon('Crop') ? 'Crop' : undefined }, { label: 'Adjust' }, { label: 'Filters' }] });
     over.style.cssText += ';position:absolute;left:50%;transform:translateX(-50%);bottom:var(--space-16)';
     img.appendChild(over);
-    const head = el('div', 'ed-head'); head.append(el('div', 'text-heading-md-strong', 'Edit photo'), el('div', 'text-body-md mut', 'Cover image'));
-    put('sPhone', K.phone(head, img));
+    const head = el('div', 'ed-head'); head.append(el('div', 'text-heading-md-strong', 'Edit photo'), el('div', 'text-body-md mut', 'Cover of the team page'));
+    put('sPhone', K.phone(head, img, K.btnEl('Save', { fill: true })));
   }
+
 
   // ---------- how it's built ----------
   function anatomy() {

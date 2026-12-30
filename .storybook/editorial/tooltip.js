@@ -4,7 +4,7 @@
 import { tooltip } from '../../src/components/Popups.js';
 import { IconButton, Button } from '../../src/components/Button.js';
 import { tipStill } from './overlaykit.js';
-import { DescriptionList } from '../../src/components/Display.js';
+import { DescriptionList, List } from '../../src/components/Display.js';
 import { simplePage } from './simple.js';
 
 // a desktop screen given a whole chapter block: the hero's grey stage and padding, not the white lineup
@@ -29,12 +29,13 @@ export const mountTooltipPage = simplePage({
   chapters: [
     { id: 'ed-when', title: 'When to use one', lead: 'To name a control that shows only an icon, or to add its shortcut. Never for something people must read: it hides again, and touch screens can’t hover.', blocks: [{ pair: (h) => [
       [h.room(bar(h, ib('Copy link', h.ic('Link', 'Circle')), tipStill(ib('Download', h.ic('Download', 'Circle')), 'Download', { live: true }), ib('Share', h.ic('Share2', 'Circle')))), 'Naming an icon', 'The button’s own name, said on hover and focus.'],
-      [h.room(tipStill(Button({ Label: 'Save', Color: 'Neutral', Style: 'Outline' }), 'Save  ⌘S', { live: true })), 'A shortcut', 'What the keyboard can do instead.'],
+      [h.room(bar(h, ib('Undo', h.ic('Undo2', 'Undo')), tipStill(ib('Save', h.ic('Save', 'Download')), 'Save  ⌘S', { live: true }), ib('Print', h.ic('Printer', 'Circle')))), 'With its shortcut', 'The name, then what the keyboard can do instead.'],
     ] }] },
-    { id: 'ed-place', title: 'Where it opens', lead: 'Above by default; on the side with room, never over what people are reading.', blocks: [{ one: (h) => { const r = h.row(...['Top', 'Bottom', 'Left', 'Right'].map((p) => tipStill(Button({ Label: p, Color: 'Neutral', Style: 'Outline', Size: 'Small' }), 'On the ' + p.toLowerCase(), { side: p, inFlow: true, live: true }))); r.style.gap = 'var(--space-48)'; r.style.justifyContent = 'center'; return r; }, title: 'Four sides', caption: 'The code flips it when there’s no room on the side asked for.' }] },
+    { id: 'ed-place', title: 'Where it opens', lead: 'Above by default; on the side with room, never over what people are reading.', blocks: [{ one: (h) => { const g = h.el('div'); g.style.cssText = 'display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));grid-auto-rows:calc(var(--space-64) * 2);gap:var(--space-16);justify-self:stretch;width:100%;max-width:calc(var(--space-64) * 10);margin-inline:auto';
+      g.append(...['Top', 'Bottom', 'Left', 'Right'].map((p) => { const c = h.el('div'); c.style.cssText = 'display:grid;place-items:center'; c.append(tipStill(Button({ Label: p, Color: 'Neutral', Style: 'Outline', Size: 'Small' }), 'On the ' + p.toLowerCase(), { side: p, inFlow: true, live: true })); return c; })); return g; }, title: 'Four sides', caption: 'The code flips it when there’s no room on the side asked for.' }] },
     { id: 'ed-arrow', title: 'The arrow', lead: 'Points at what it names; off in dense rows of controls where it would clutter.', blocks: [{ pair: (h) => [
-      [h.room(tipStill(ib('Settings', h.ic('Settings', 'Circle')), 'Settings', { arrow: true, live: true })), 'With the arrow', 'Default.'],
-      [h.room(tipStill(ib('Settings', h.ic('Settings', 'Circle')), 'Settings', { arrow: false, live: true })), 'Without', 'Tight toolbars.'],
+      [h.room(bar(h, ib('Filter', h.ic('Filter', 'Circle')), tipStill(ib('Settings', h.ic('Settings', 'Circle')), 'Settings', { arrow: true, live: true }), ib('Help', h.ic('CircleHelp', 'Circle')))), 'With the arrow', 'Default.'],
+      [h.room(bar(h, ib('Filter', h.ic('Filter', 'Circle')), tipStill(ib('Settings', h.ic('Settings', 'Circle')), 'Settings', { arrow: false, live: true }), ib('Help', h.ic('CircleHelp', 'Circle')))), 'Without', 'Tight toolbars.'],
     ] }] },
     { id: 'ed-screens', title: 'In context', lead: 'On computers. On a phone there’s no hover, so the words go on the screen.', blocks: [
       // a file list: each row's actions are icons, the one pointed at names itself
@@ -43,17 +44,18 @@ export const mountTooltipPage = simplePage({
           const r = h.el('div'); r.style.cssText = 'display:grid;grid-template-columns:minmax(0, 1fr) max-content;align-items:center;gap:var(--space-16);padding-block:var(--space-8);border-bottom:var(--size-border-thin) solid var(--border-neutral-divider)';
           const t = h.el('div', 'lines'); t.style.gap = 'var(--space-2)'; t.append(h.el('span', 'text-body-md-strong', name), h.el('span', 'text-body-sm mut', meta));
           const dl = ib('Download', h.ic('Download', 'Circle')), sh = ib('Share', h.ic('Share2', 'Circle'));
-          const acts = h.el('div'); acts.style.cssText = 'display:flex;gap:var(--space-4)'; acts.append(tip ? tipStill(dl, 'Download  ⌘D', { side: 'Left', live: true }) : dl, sh);
+          const acts = h.el('div'); acts.style.cssText = 'display:flex;gap:var(--space-4)'; acts.append(tip ? tipStill(dl, 'Download', { side: 'Left', live: true }) : dl, sh);
           r.append(t, acts); return r;
         };
-        const list = h.col(row('Brand guidelines.pdf', '2.4 MB · yesterday'), row('Budget 2027.xlsx', '86 KB · Monday', true), row('Kick-off notes.docx', '40 KB · last week')); list.style.gap = '0';
-        return scene(h.K.screen({ current: 'Projects', crumbs: ['Projects', 'Spring launch'], title: 'Files', sub: '3 files', actions: [Button({ Label: 'Upload' })], main: list,
-          side: h.K.card({ '✏️ Title': 'Storage', Size: 'Small' }, h.col(h.el('span', 'text-heading-sm-strong', '2.5 MB'), h.el('span', 'text-body-sm mut', 'of 10 GB on this plan'))) }));
-      }, title: 'Row actions', caption: 'Icons in each row; the one pointed at says its name and shortcut.' },
+        const list = h.col(row('Brand guidelines.pdf', '2.4 MB · yesterday'), row('Budget 2027.xlsx', '86 KB · Monday', true), row('Kick-off notes.docx', '40 KB · last week'), row('Cover v2.jpg', '4.2 MB · last week'), row('Launch plan.docx', '86 KB · 2 weeks ago')); list.style.gap = '0';
+        return scene(h.K.screen({ current: 'Projects', crumbs: ['Projects', 'Spring launch'], title: 'Files', sub: '5 files', actions: [Button({ Label: 'Upload' })], main: list,
+          side: h.K.card({ '✏️ Title': 'About this folder', Size: 'Small' }, DescriptionList({ Size: 'Small', items: [{ label: 'Shared with', value: '4 people' }, { label: 'Last upload', value: 'Budget 2027.xlsx, Monday' }, { label: 'Owner', value: 'Ana Silva' }] })) }));
+      }, stage: 'grey', title: 'Row actions', caption: 'Icons in each row; the one pointed at says its name.' },
       { one: (h) => {
         const words = h.row(Button({ Label: 'Comment', Color: 'Neutral', Style: 'Tonal', 'Leading Icon': true, '↳ Leading Icon': h.ic('MessageSquare', 'Circle') }), Button({ Label: 'Share', Color: 'Neutral', Style: 'Tonal', 'Leading Icon': true, '↳ Leading Icon': h.ic('Share2', 'Circle') }));
-        return greyStage(h.K.phone(h.phoneHead('Launch brief', 'Draft · edited 20 min ago'), words, h.text('The brief covers the audience, the three messages and what goes out in each week of March.')));
-      }, title: 'Mobile', caption: 'Labelled buttons: nothing hides behind a hover.' },
+        const notes = List({ Size: 'Small', header: 'Comments', items: [{ title: 'Can we shorten the headline?', subtitle: 'Marta Reis · 2 h', avatar: 'MR' }, { title: 'Week two needs a client story.', subtitle: 'Leo Brandt · 5 h', avatar: 'LB' }, { title: 'Approved the budget.', subtitle: 'Omar Haddad · yesterday', avatar: 'OH' }] }); notes.classList.add('ds-fluid');
+        return greyStage(h.K.phone(h.phoneHead('Launch brief', 'Draft · edited 20 min ago'), words, h.text('The brief covers the audience, the three messages and what goes out in each week of March.'), h.text('Week one opens with the film; weeks two and three follow with stories from clients.'), notes));
+      }, stage: 'grey', title: 'Mobile', caption: 'Labelled buttons: nothing hides behind a hover.' },
     ] },
   ],
   anatomy: { make: (h) => tipStill(ib('Settings', h.ic('Settings', 'Circle')), 'Settings', { inFlow: true }), scale: 2, parts: (r, h) => {

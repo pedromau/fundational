@@ -140,13 +140,15 @@ export function mountTimePickerPage(host) {
     d._open = async () => {
       const b = P(r, BTN); if (!b) return;
       b.click();
-      await frames(3);
+      // the panel opens on the next frames and its columns scroll a frame later; a short wait as well, as a busy page can
+      // drop frames (the copy was taken of a still-closed panel)
+      await frames(3); await new Promise((ok) => setTimeout(ok, 250)); await frames(2);
       const wr = r.querySelector('.popup-anchor'); if (!wr) return;
       const scrolled = [...wr.querySelectorAll('*')].map((x) => x.scrollTop);
       const c = wr.cloneNode(true), p = c.firstElementChild; wr.replaceWith(c);
       // a still picture: no snapping (it re-snapped the copied columns away from the picked time when the page scrolled)
       [...c.querySelectorAll('*')].forEach((x, i) => { x.style.scrollSnapType = 'none'; if (scrolled[i]) x.scrollTop = scrolled[i]; });
-      if (p) { p.classList.remove('ds-floating'); ['position', 'left', 'top', 'right', 'zIndex', 'minWidth', 'transformOrigin'].forEach((k) => { p.style[k] = ''; }); }
+      if (p) { p.classList.remove('ds-floating'); ['position', 'left', 'top', 'right', 'zIndex', 'minWidth', 'transformOrigin', 'visibility', 'pointerEvents'].forEach((k) => { p.style[k] = ''; }); }
       if (document.activeElement && r.contains(document.activeElement)) document.activeElement.blur();
       K.wake(r, () => make(o));
     };
@@ -175,6 +177,8 @@ export function mountTimePickerPage(host) {
     if (o.icon) { p['Leading Icon'] = true; p['↳ Leading Icon'] = o.icon; } if ('clear' in o) p.Clear = o.clear;
     return K.rest(p); };
   const still = (o) => K.wake(pic(o), () => make(liveOf(o)));
+  // a picture as wide as the live fields beside it
+  const wide = (d) => { const c = d.firstElementChild; if (c) c.style.width = '100%'; return d; };
 
   // ---------- the page ----------
   function cover() {
@@ -194,7 +198,7 @@ export function mountTimePickerPage(host) {
     // a new reminder: the form in a card, its actions in the header, the time panel floating over the page as in use, the reminders already set beside it
     const tp = form.lastElementChild, op = tp._open; tp._open = () => Promise.resolve(op()).then(() => { delete tp.dataset.room; tp.style.paddingBottom = '0px'; });
     const node = (html) => { const d = el('div'); d.innerHTML = html; return d.firstElementChild; };
-    const side = K.card({ '✏️ Title': 'Coming up', Size: 'Small' }, List({ Size: 'Small', label: 'Reminders', items: [{ title: 'Approve the timesheets', subtitle: 'Today · 16:00' }, { title: 'Call the printer', subtitle: 'Thu 17 · 10:00' }, { title: 'Pay the venue', subtitle: 'Fri 19 · 12:00' }] }));
+    const side = K.card({ '✏️ Title': 'Coming up', Size: 'Small' }, List({ Size: 'Small', label: 'Reminders', items: [{ title: 'Approve the timesheets', subtitle: 'Today · 16:00' }, { title: 'Call the printer', subtitle: 'Thu 17 · 10:00' }, { title: 'Pay the venue', subtitle: 'Sat 19 · 12:00' }] }));
     const scr = K.screen({ links: ['Home', 'Reminders', 'Projects', 'Team'], current: 'Reminders', crumbs: ['Reminders', 'New reminder'], title: 'Set a reminder', sub: 'You get a notification at the time you choose.', actions: hasB ? [node(N('Cancel', 'Ghost')), node(btn('Save reminder'))] : [], main: K.card(null, form, { Header: false }), side });
     scr.querySelector('.scr-main > *').style.overflow = 'visible'; scr.querySelector('.scr-page').style.paddingBottom = 'calc(var(--space-64) * 5)';
     $('hero').classList.add('whole');
@@ -202,7 +206,8 @@ export function mountTimePickerPage(host) {
   }
 
   function how() {
-    put('howA', roomy(live({ label: 'Start time', value: SAMPLE }, 'var(--d-span4)')));
+    // typing: the field in use, two digits in and the caret after them
+    put('howA', roomy(wide(hold(still({ label: 'Start time', value: '14:3', state: axis(def(), 'State').includes('Active') ? 'Active' : undefined }), 'var(--d-span4)'))));
     put('howB', opened({ label: 'Start time', value: SAMPLE }, 'var(--d-span4)'));
   }
   function steps() {
@@ -214,7 +219,8 @@ export function mountTimePickerPage(host) {
 
   // an open panel hangs below its field: the stage makes room for it, and both stages of a pair keep the larger room
   async function openMeasure() {
-    await Promise.all([...host.querySelectorAll('[data-room]')].map((d) => (d._open ? d._open().then(() => { d._open = null; }) : null)));
+    // one at a time: opening a picker closes any other open one, so opened together each copy caught a closed panel
+    for (const d of [...host.querySelectorAll('[data-room]')]) if (d._open) { const o = d._open; d._open = null; await o(); }
     host.querySelectorAll('[data-room]').forEach((d) => {
       const w = d.querySelector('.popup-anchor'), panel = w && w.firstElementChild;
       d.style.paddingBottom = panel && !w.hidden ? Math.ceil(panel.getBoundingClientRect().height) + 'px' : '0px';
@@ -225,7 +231,7 @@ export function mountTimePickerPage(host) {
   function extras() {
     const c = def(), T2 = [];
     if (hasProp(c, 'Leading Icon')) T2.push(['Leading icon', 'Decorative. Ignored by screen readers.', [live({ label: 'Reminder', value: '09:30', 'Leading Icon': true, '↳ Leading Icon': icon('Bell', 'Clock') })]]);
-    if (hasProp(c, 'Clear')) T2.push(['Clear', 'Where no time is a valid answer.', [live({ label: 'Quiet hours from', value: '22:00', Clear: true })]]);
+    if (hasProp(c, 'Clear')) T2.push(['Clear', 'Where no time is a valid answer. Shows while the field is in use.', [wide(hold(still({ label: 'Quiet hours from', value: '22:00', clear: true, state: axis(c, 'State').includes('Active') ? 'Active' : undefined })))]]);
     T2.push(['Help text', 'The format, or what the time is for.', [live({ label: 'Start time', value: SAMPLE, message: '24 hours, hh:mm.' })]]);
     const f = flt();
     if (f) T2.push(['Label inside', 'One style per form.', sorted('Style', axis(f, 'Style')).map((s) => live({ labelPlacement: 'inside', Style: s, label: s, value: SAMPLE }))]);
@@ -239,14 +245,20 @@ export function mountTimePickerPage(host) {
 
   function scenes() {
     const hasB = !!K.bset('Text', 'Brand'), small = axis(def(), 'Size').includes('Small') ? 'Small' : undefined;
-    const row = el('div', 'frow');
-    row.append(live({ label: 'Opens', value: '09:00', Size: small }), live({ label: 'Closes', value: '18:00', Size: small }));
-    if (hasB) row.insertAdjacentHTML('beforeend', '<div class="acts">' + btn('Save', { size: small, color: 'Neutral', style: 'Outline' }) + '</div>');
-    put('sDense', K.card({ '✏️ Title': 'Working hours', Meta: true, '✏️ Meta': 'Monday to Friday', Size: 'Small' }, row, { Padding: 'Small' }));
+    // opening hours: a row per weekday, each with its Small Opens and Closes fields
+    const days = el('div'); days.style.cssText = 'display:grid;grid-template-columns:minmax(96px,max-content) minmax(0,1fr) minmax(0,1fr);gap:var(--space-12) var(--space-16);align-items:center';
+    [['Monday', '09:00', '18:00'], ['Tuesday', '09:00', '18:00'], ['Wednesday', '09:00', '18:00'], ['Thursday', '09:00', '20:00'], ['Friday', '09:00', '16:00']].forEach(([d, a, b], i) => {
+      const o = { Size: small }; if (i) o['Label'] = false;
+      days.append(el('span', 'text-body-md-strong', d), live(Object.assign({ label: i ? d + ' opens' : 'Opens', value: a, showLabel: !i }, o)), live(Object.assign({ label: i ? d + ' closes' : 'Closes', value: b, showLabel: !i }, o)));
+    });
+    days.firstElementChild.style.alignSelf = 'end'; days.firstElementChild.style.paddingBottom = 'var(--space-8)';
+    const save = hasB ? [(() => { const d = el('div'); d.innerHTML = btn('Save hours', { size: small }); return d.firstElementChild; })()] : [];
+    put('sDense', K.screen({ links: ['Home', 'Bookings', 'Settings'], current: 'Settings', crumbs: ['Settings', 'Opening hours'], title: 'Opening hours', sub: 'Clients can book inside these times.', actions: save, main: K.card(null, days, { Header: false }) }));
     $('sPhoneFig').hidden = !flt();
     if (flt()) {
       const head = el('div', 'ed-head'); head.append(el('div', 'text-heading-md-strong', 'Quiet hours'), el('div', 'text-body-md mut', 'No notifications in between'));
-      put('sPhone', K.phone(head, live({ labelPlacement: 'inside', label: 'From', value: '22:00' }), live({ labelPlacement: 'inside', label: 'Until', value: '07:30' }), hasB ? K.btnEl('Save', { fill: true }) : null));
+      const on = quiet(List({ items: [{ title: 'Quiet hours', subtitle: 'Every day', switch: true, checked: true, divider: true }, { title: 'Allow calls from favourites', switch: true, checked: true }] })); on.classList.add('ds-fluid');
+      put('sPhone', K.phone(head, on, K.stack(live({ labelPlacement: 'inside', label: 'From', value: '22:00' }), live({ labelPlacement: 'inside', label: 'Until', value: '07:30' })), hasB ? K.btnEl('Save', { fill: true }) : null));
     }
   }
 
@@ -326,7 +338,7 @@ export function mountTimePickerPage(host) {
     rows.forEach((list, i) => {
       const st = $('states' + (i + 1)), cp = $('stateCaps' + (i + 1));
       st.style.setProperty('--n', list.length); cp.style.setProperty('--n', list.length);
-      st.replaceChildren(...list.map((s) => hold(still({ label: 'Start time', value: /Enabled|Hovered|Focused/.test(s) ? '' : SAMPLE, state: s, message: s === 'Error' ? 'Use hh:mm, for example 14:30.' : s === 'Success' ? 'Time saved.' : '' }))));
+      st.replaceChildren(...list.map((s) => hold(still({ label: 'Start time', value: s === 'Error' ? '25:70' : /Enabled|Hovered|Focused/.test(s) ? '' : SAMPLE, state: s, message: s === 'Error' ? 'Use hh:mm, for example 14:30.' : s === 'Success' ? 'Time saved.' : '' }))));
       cp.innerHTML = list.map((s, j) => {
         const f = box(st.children[j].firstChild), e = f && edge(f);
         const r = e ? K.ratio(K.over(e, K.backOf(f)), K.backOf(f)) : 0;

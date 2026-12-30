@@ -3,7 +3,7 @@
 // once, how its label reads, cards, in context, anatomy. Every switch is the package's own, live.
 import { Switch, SwitchCard, Checkbox } from '../../src/components/Choice.js';
 import { InlineMessage } from '../../src/components/Controls.js';
-import { DescriptionList } from '../../src/components/Display.js';
+import { List } from '../../src/components/Display.js';
 import { editorialKit } from './kit.js';
 import { choiceKit, anatomyChapter, codeTab, shell, chapter, quiet } from './choicekit.js';
 
@@ -56,9 +56,9 @@ const PAGE = shell({
     chapter({ no: 5, id: 'ed-screens', title: 'In context', lead: 'Medium on touch screens, Small in dense desktop layouts.', body: `
       <div class="pair gap">
         <figure><div class="stage" data-id="sPhone"></div>
-          <figcaption class="cap"><span class="text-heading-xs-strong">Mobile</span><p class="text-body-md">One setting per row. A line under it when the name isn’t enough.</p></figcaption></figure>
+          <figcaption class="cap"><span class="text-heading-xs-strong">Mobile</span><p class="text-body-md">Settings in sections, the switch at each row’s end.</p></figcaption></figure>
         <figure><div class="stage" data-id="sDense"></div>
-          <figcaption class="cap"><span class="text-heading-xs-strong">Dense layouts</span><p class="text-body-md">Small switches in a panel.</p></figcaption></figure>
+          <figcaption class="cap"><span class="text-heading-xs-strong">Dense layouts</span><p class="text-body-md">Small switches in an editor’s side panel.</p></figcaption></figure>
       </div>` }) +
     anatomyChapter(6, 'Track'),
   code: codeTab('Switch', '', 'Switching, focus and the keyboard are the browser’s own.'),
@@ -80,6 +80,9 @@ export function mountSwitchPage(host) {
     return d;
   };
 
+  // a list of settings, each row a List item with its switch at the end (the system's own settings row)
+  const rows = (items, size, onChange) => quiet(List({ Size: size, items: items.map(([title, subtitle, checked], i) => ({ title, subtitle: subtitle || undefined, switch: true, checked, divider: i < items.length - 1, onChange })) }));
+
   // ---------- the page ----------
   function cover() {
     K.cover(C.comp(), [SET, CARD].filter(has).join(' · '), "import { Switch } from 'fundational/react';");
@@ -90,10 +93,9 @@ export function mountSwitchPage(host) {
     // where the notifications go beside them
     const status = el('p', 'text-body-sm mut', 'All changes saved'); status.setAttribute('role', 'status'); status.style.margin = '0';
     const saved = () => { status.textContent = 'Saved just now'; };
-    const body = el('div', 'cbcol');
-    [['Mentions', 'When someone tags you.', true], ['Comments', 'On projects you follow.', true], ['Product news', 'A few times a year.', false], ['Weekly summary', 'Every Monday, by email.', false]]
-      .forEach(([l, x, on]) => body.append(quiet(Switch({ label: l, description: x, checked: on, onChange: saved }))));
-    const side = K.card({ '✏️ Title': 'Where they go', Size: 'Small' }, DescriptionList({ Size: 'Small', items: [{ label: 'Email', value: 'On' }, { label: 'Phone app', value: 'On' }, { label: 'Quiet hours', value: '20:00 to 08:00' }] }));
+    // settings rows: the name and its line on the left, the switch at the row's end, a line between rows
+    const body = rows([['Mentions', 'When someone tags you.', true], ['Comments', 'On projects you follow.', true], ['Product news', 'A few times a year.', false], ['Weekly summary', 'Every Monday, by email.', false]], 'Medium', saved);
+    const side = K.card({ '✏️ Title': 'Where they go', Size: 'Small' }, rows([['Email', 'ana.lima@northwind.app', true], ['Phone app', 'On 2 devices', true], ['Quiet hours', '20:00 to 08:00', false]], 'Small', saved));
     $('hero').classList.add('whole');
     put('hero', K.screen({ links: ['Home', 'Projects', 'Team', 'Settings'], current: 'Settings', crumbs: ['Settings', 'Account'], title: 'Notifications', sub: 'Choose what you hear about.', actions: [status], main: K.card(null, body, { Header: false }), side }));
   }
@@ -113,7 +115,14 @@ export function mountSwitchPage(host) {
     const show = (on) => { out.replaceChildren(InlineMessage(on ? { intent: 'warning', title: 'Out of office is on', message: 'People see you’re away until you switch it off.' } : { intent: 'info', title: 'You’re available', message: 'Notifications arrive as usual.' })); };
     d.append(hold(Switch({ label: 'Out of office', description: 'Pause notifications.', onChange: show })), out);
     show(false);
-    put('now', d);
+    // when the change fails: the switch slides back off and the message says why
+    const fail = el('div', 'swnow'), fo = el('div', 'swout');
+    fo.append(InlineMessage({ intent: 'danger', title: 'Couldn’t turn on backups', message: 'The connection dropped. Try again in a moment.' }));
+    fail.append(hold(Switch({ label: 'Backups', description: 'Every night at 2:00.', checked: false, State: axis(C.comp(), 'State').includes('Error') ? 'Error' : undefined })), fo);
+    const both = el('div'); both.style.cssText = 'display:grid;width:100%';
+    fail.style.borderTop = 'var(--size-border-thin) solid var(--border-neutral-divider)';
+    both.append(d, fail);
+    put('now', both);
     $('nowCaps').style.setProperty('--n', 3);
     caps('nowCaps', NOW);
   }
@@ -135,8 +144,15 @@ export function mountSwitchPage(host) {
   function scenes() {
     const small = axis(C.comp(), 'Size').includes('Small') ? 'Small' : undefined;
     const head = el('div', 'ed-head'); head.append(el('div', 'text-heading-md-strong', 'Privacy'), el('div', 'text-body-md mut', 'Changes apply at once.'));
-    put('sPhone', K.phone(head, ...[['Public profile', 'Anyone can see your name.', true], ['Show online status', '', false], ['Read receipts', 'Others see when you’ve read.', true]].map(([l, x, on]) => quiet(Switch({ label: l, description: x || undefined, checked: on })))));
-    put('sDense', list('Editor', [['Line numbers', '', true], ['Word wrap', '', true], ['Minimap', '', false], ['Format on save', '', true]], small));
+    const sec = (t, items) => { const g = el('div'); g.style.cssText = 'display:grid;gap:var(--space-4)'; const h = el('div', 'text-body-sm-strong mut', t); h.style.paddingInline = 'var(--space-12)'; g.append(h, rows(items, 'Medium')); return g; };
+    put('sPhone', K.phone(head, K.stack(
+      sec('Profile', [['Public profile', 'Anyone can see your name.', true], ['Show online status', '', false]]),
+      sec('Messages', [['Read receipts', 'Others see when you’ve read.', true], ['Typing indicator', '', true]]),
+      sec('Data', [['Usage reports', 'Shared to improve the app.', false], ['Personalised tips', '', true]])), { tab: 4 }));
+    // a document editor: the page, its view settings as Small switches in the side panel
+    const doc = el('div'); doc.style.cssText = 'display:grid;gap:var(--space-12)';
+    doc.append(el('div', 'text-heading-sm-strong', 'Launch plan'), el('p', 'text-body-md', 'The new site goes live on 12 May. Design signs off the pages by 2 May, copy by 5 May. Each team owns its pages after launch.'), el('p', 'text-body-md mut', 'Open questions: the pricing page, and who answers the contact form in the first week.'));
+    put('sDense', K.screen({ links: ['Home', 'Documents', 'Team'], current: 'Documents', crumbs: ['Documents', 'Launch plan'], title: 'Launch plan', sub: 'Edited 2 minutes ago', main: K.card(null, doc, { Header: false }), side: list('View', [['Line numbers', '', true], ['Word wrap', '', true], ['Outline', '', false], ['Spell check', '', true]], small) }));
   }
 
   // ---------- code ----------

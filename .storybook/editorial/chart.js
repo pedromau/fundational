@@ -5,11 +5,12 @@ import { Chart } from '../../src/components/Chart.js';
 import { render } from '../../src/render.js';
 import { simplePage } from './simple.js';
 import { narrowScreen } from './narrowscreen.js';
+import { DescriptionList } from '../../src/components/Display.js';
 
 const M = ['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const IN = [42, 48, 45, 53, 58, 64], OUT = [31, 34, 39, 36, 41, 44];
-const card = (title, desc, value, change, chart) => {
-  const c = render('Chart card', { Style: 'Outline', '✏️ Title': title, '✏️ Description': desc, Summary: !!value, '✏️ Value': value || '', Menu: true, Period: true }, { nested: { Change: { Label: change || '' }, Period: { '✏️ Label': 'Last 6 months' } }, slots: { Chart: chart } });
+const card = (title, desc, value, change, chart, period = 'Last 6 months') => {
+  const c = render('Chart card', { Style: 'Outline', '✏️ Title': title, '✏️ Description': desc, Summary: !!value, '✏️ Value': value || '', Menu: true, Period: true }, { nested: { Change: { Label: change || '' }, Period: { '✏️ Label': period } }, slots: { Chart: chart } });
   c.classList.add('ds-fluid'); return c;
 };
 
@@ -17,30 +18,34 @@ export const mountChartPage = simplePage({
   set: 'Chart bar', importName: 'Chart', comp: 'Chart',
   coverName: () => 'Chart bar, line, area, stacked bar, donut, heat map, Chart card',
   heroCap: ['Money in and out, six months', 'One question per chart; its title says it.'],
-  hero: (h) => h.wide(card('Cash flow', 'In and out, thousands of €', '64.0k', '+10%', Chart({ type: 'bar', header: false, title: 'Cash flow', categories: M, series: [{ name: 'In', data: IN }, { name: 'Out', data: OUT }], height: 260 })), 12),
+  // a finance page: the chart card in 8 columns, the month's figures beside it
+  hero: (h) => h.K.screen({ links: ['Home', 'Reports', 'Invoices', 'Team'], current: 'Reports', crumbs: ['Reports', 'Cash flow'], title: 'Cash flow', sub: 'July to December',
+    main: card('Money in and out', 'Money in, December · thousands of €', '€64.0k', '+10%', Chart({ type: 'bar', header: false, title: 'Money in and out', categories: M, series: [{ name: 'In', data: IN }, { name: 'Out', data: OUT }], height: 260 })),
+    side: h.K.card({ '✏️ Title': 'December', Size: 'Small' }, DescriptionList({ Size: 'Small', items: [{ label: 'Money in', value: '€64,000' }, { label: 'Money out', value: '€44,000' }, { label: 'Left over', value: '€20,000' }, { label: 'Unpaid invoices', value: '3' }] })) }),
   chapters: [
     { id: 'ed-which', title: 'Which chart', lead: 'Chosen by the question it answers.', blocks: [{ lineup: (h) => [
-      [h.fluid(Chart({ type: 'bar', title: 'Compare', categories: ['Web', 'App', 'Shop'], series: [{ name: 'Orders', data: [420, 310, 180] }], height: 180, legend: false })), 'Bar', 'How much each, side by side.'],
-      [h.fluid(Chart({ type: 'line', title: 'Over time', categories: M, series: [{ name: 'Visits', data: [12, 14, 13, 17, 19, 22] }], height: 180, legend: false })), 'Line', 'How it changed.'],
-      [h.fluid(Chart({ type: 'donut', title: 'Share', categories: ['Design', 'Build', 'Other'], series: [{ name: 'Hours', data: [48, 36, 16] }], height: 180 })), 'Donut', 'Parts of one whole, five at most.'],
+      [h.fluid(Chart({ type: 'bar', title: 'Orders by channel', categories: ['Web', 'App', 'Shop'], series: [{ name: 'Orders', data: [420, 310, 180] }], height: 180, legend: false })), 'Bar', 'How much each, side by side.'],
+      [h.fluid(Chart({ type: 'line', title: 'Visits per month, thousands', categories: M, series: [{ name: 'Visits', data: [12, 14, 13, 17, 19, 22] }], height: 180, legend: false })), 'Line', 'How it changed.'],
+      [h.fluid(Chart({ type: 'donut', title: 'Hours this month, by kind', categories: ['Design', 'Build', 'Other'], series: [{ name: 'Hours', data: [62, 44, 22] }], height: 180 })), 'Donut', 'Parts of one whole, five at most.'],
     ], cols: 3 }, { lineup: (h) => [
-      [h.fluid(Chart({ type: 'stacked', title: 'Parts over time', categories: M.slice(3), series: [{ name: 'New', data: [20, 24, 28] }, { name: 'Returning', data: [32, 34, 36] }], height: 180 })), 'Stacked bar', 'A total and what it’s made of.'],
-      [h.fluid(Chart({ type: 'area', title: 'Volume', categories: M, series: [{ name: 'Storage', data: [2, 3, 3.5, 4.2, 5, 6] }], height: 180, legend: false })), 'Area', 'An amount building up.'],
-      [h.fluid(Chart({ type: 'heatmap', title: 'When', xCategories: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'], yCategories: ['AM', 'PM'], data: [[0, 0, 3], [1, 0, 5], [2, 0, 8], [3, 0, 6], [4, 0, 2], [0, 1, 4], [1, 1, 9], [2, 1, 7], [3, 1, 5], [4, 1, 1]], height: 180 })), 'Heat map', 'Busy and quiet times.'],
+      [h.fluid(Chart({ type: 'stacked', title: 'New and returning clients', categories: M.slice(3), series: [{ name: 'New', data: [20, 24, 28] }, { name: 'Returning', data: [32, 34, 36] }], height: 180 })), 'Stacked bar', 'A total and what it’s made of.'],
+      [h.fluid(Chart({ type: 'area', title: 'Storage used, GB', categories: M, series: [{ name: 'Storage', data: [1.2, 2.8, 3.1, 3.2, 4.6, 4.7] }], height: 180, legend: false })), 'Area', 'An amount building up.'],
+      [h.fluid(Chart({ type: 'heatmap', title: 'Busiest times', xCategories: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'], yCategories: ['AM', 'PM'], data: [[0, 0, 3], [1, 0, 5], [2, 0, 8], [3, 0, 6], [4, 0, 2], [0, 1, 4], [1, 1, 9], [2, 1, 7], [3, 1, 5], [4, 1, 1]], height: 180 })), 'Heat map', 'Busy and quiet times.'],
     ], cols: 3 }] },
     { id: 'ed-color', title: 'Colour', lead: 'The series take the chart colours in order. One series alone is the first colour; never colour for decoration.', blocks: [{ pair: (h) => [
-      [h.fluid(Chart({ type: 'bar', title: 'One series', categories: M, series: [{ name: 'Revenue', data: IN }], height: 200, legend: false })), 'One series', 'One colour; the bars compare by height.'],
-      [h.fluid(Chart({ type: 'line', title: 'Three series', categories: M, series: [{ name: 'Web', data: [12, 14, 13, 17, 19, 22] }, { name: 'App', data: [8, 9, 11, 12, 15, 16] }, { name: 'Shop', data: [5, 5, 6, 6, 7, 9] }], height: 200 })), 'Several series', 'Each its own colour, named in the legend.'],
+      [h.K.card(null, h.fluid(Chart({ type: 'bar', title: 'Revenue per month', description: 'Thousands of €', categories: M, series: [{ name: 'Revenue', data: IN }], height: 200, legend: false })), { Header: false }), 'One series', 'One colour; the bars compare by height.'],
+      [h.K.card(null, h.fluid(Chart({ type: 'line', title: 'Visits by channel', description: 'Thousands', categories: M, series: [{ name: 'Web', data: [12, 14, 13, 17, 19, 22] }, { name: 'App', data: [8, 9, 11, 12, 15, 16] }, { name: 'Shop', data: [5, 5, 6, 6, 7, 9] }], height: 200 })), { Header: false }), 'Several series', 'Each its own colour, named in the legend.'],
     ] }] },
     { id: 'ed-head', title: 'Header and legend', lead: 'A chart names itself; in a Chart card the card does, so the chart’s header goes.', blocks: [{ pair: (h) => [
-      [h.fluid(Chart({ type: 'line', title: 'Visits', description: 'Thousands, per month', categories: M, series: [{ name: 'Web', data: [12, 14, 13, 17, 19, 22] }, { name: 'App', data: [8, 9, 11, 12, 15, 16] }], height: 200 })), 'On its own', 'Title, a line under it, and the legend.'],
+      [h.K.card(null, h.fluid(Chart({ type: 'line', title: 'Visits', description: 'Thousands, per month', categories: M, series: [{ name: 'Web', data: [12, 14, 13, 17, 19, 22] }, { name: 'App', data: [8, 9, 11, 12, 15, 16] }], height: 200 })), { Header: false }), 'On its own', 'Title, a line under it, and the legend.'],
       [card('Visits', 'Thousands, per month', '38k', '+12%', Chart({ type: 'line', header: false, title: 'Visits', categories: M, series: [{ name: 'Web', data: [12, 14, 13, 17, 19, 22] }, { name: 'App', data: [8, 9, 11, 12, 15, 16] }], height: 200 })), 'In a Chart card', 'The card titles it, holds the period and the total.'],
     ] }] },
     { id: 'ed-screens', title: 'In context', lead: 'Beside the figures it explains.', blocks: [{ pair: (h) => {
       const g = h.el('div'); g.style.cssText = 'display:grid;grid-template-columns:1fr 1fr;gap:var(--space-16)';
-      g.append(card('Hours', 'By kind of work', '', '', Chart({ type: 'donut', header: false, title: 'Hours', categories: ['Design', 'Build', 'Other'], series: [{ name: 'Hours', data: [48, 36, 16] }], height: 200 })), card('Orders', 'Per channel', '910', '+6%', Chart({ type: 'bar', header: false, title: 'Orders', categories: ['Web', 'App', 'Shop'], series: [{ name: 'Orders', data: [420, 310, 180] }], height: 200, legend: false })));
-      const phone = card('Cash flow', 'Thousands of €', '64.0k', '+10%', Chart({ type: 'bar', header: false, title: 'Cash flow', categories: M.slice(3), series: [{ name: 'In', data: IN.slice(3) }, { name: 'Out', data: OUT.slice(3) }], height: 200 }));
-      return [[narrowScreen(h.K, { links: ['Home', 'Reports', 'Team'], current: 'Reports', title: 'This month', sub: 'Work and orders', main: g }), 'A dashboard', 'Two cards side by side, each one question.'], [h.K.phone(h.phoneHead('Overview'), phone), 'Mobile', 'Fewer bars: three months fit, six don’t.']];
+      g.append(card('Hours', 'By kind of work', '128 h', '+8%', Chart({ type: 'donut', header: false, title: 'Hours', categories: ['Design', 'Build', 'Other'], series: [{ name: 'Hours', data: [62, 44, 22] }], height: 200 })), card('Orders', 'Per channel', '910', '+6%', Chart({ type: 'bar', header: false, title: 'Orders', categories: ['Web', 'App', 'Shop'], series: [{ name: 'Orders', data: [420, 310, 180] }], height: 200, legend: false })));
+      { const wide = card('Revenue', 'Thousands of € per month', '€64.0k', '+10%', Chart({ type: 'area', header: false, title: 'Revenue', categories: M, series: [{ name: 'Revenue', data: IN }], height: 180, legend: false })); wide.style.gridColumn = '1 / -1'; g.append(wide); }
+      const phone = [card('Visits', 'Thousands, per month', '22k', '+16%', Chart({ type: 'line', header: false, title: 'Visits', categories: M.slice(3), series: [{ name: 'Visits', data: [17, 19, 22] }], height: 160, legend: false }), 'Last 3 months'), card('Orders', 'Per channel', '910', '+6%', Chart({ type: 'bar', header: false, title: 'Orders', categories: ['Web', 'App', 'Shop'], series: [{ name: 'Orders', data: [420, 310, 180] }], height: 160, legend: false }), 'This month')];
+      return [[narrowScreen(h.K, { links: ['Home', 'Reports', 'Team'], current: 'Reports', title: 'This month', sub: 'Work and orders', main: g }), 'A dashboard', 'Each card one question; the long range gets the full width.'], [h.K.phone(h.phoneHead('Overview'), h.K.stack(...phone)), 'Mobile', 'Short ranges: three months fit a phone’s width, six don’t.']];
     } }] },
   ],
   anatomy: { make: () => Chart({ type: 'bar', title: 'Cash flow', description: 'Thousands of €', categories: M.slice(2), series: [{ name: 'In', data: IN.slice(2) }, { name: 'Out', data: OUT.slice(2) }], height: 220 }), width: 0.5, scale: 1, parts: (r, h) => {

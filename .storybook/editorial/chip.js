@@ -15,7 +15,7 @@ const KINDS = [['Filter', 'Narrows what’s shown. On or off, or a list.'], ['In
 const FILTERS = [['Toggle, off', 'One condition.'], ['Toggle, on', 'A check, and the selected fill.'], ['Dropdown', 'Several values; the label says which.']];
 const INPUTS = [['Text', 'The value alone.'], ['Icon', 'Its kind: a tag, a file type.'], ['Avatar', 'A person.']];
 const STYLES = { Tonal: 'Default. On the page.', 'Tonal Brand': 'Input only: values that stand out.', Outlined: 'On tinted or busy surfaces.', Elevated: 'Over photos or maps.' };
-const SIZE_USE = { Medium: 'Default. Beside 36 px controls.', Small: 'Toolbars and dense filters.', Large: 'Touch screens.' };
+const SIZE_USE = { Medium: 'Default. Phones and beside 36 px controls.', Small: 'Toolbars and dense filters.', Large: 'Large touch targets, kiosks.' };
 const STATE_NOTE = { Enabled: 'At rest.', Hovered: 'Pointer only.', Pressed: 'While pressed.', Focused: 'Reached with Tab.', Disabled: 'Not in tab order.' };
 const A11Y = [
   ['Filter', 'A toggle button with <code>aria-pressed</code>; a dropdown filter a button with <code>aria-haspopup="listbox"</code> and <code>aria-expanded</code>.'],
@@ -50,12 +50,12 @@ const PAGE = shell({
       </div>` }) +
     chapter({ no: 5, id: 'ed-styles', title: 'Styles', lead: 'By what the chips sit on.', body: `
       <figure><div class="stage paper lineup" data-id="styles"></div><div class="cols" data-id="stylesCaps"></div></figure>` }) +
-    chapter({ no: 6, id: 'ed-screens', title: 'In context', lead: 'Small in toolbars, Large on touch screens.', body: `
+    chapter({ no: 6, id: 'ed-screens', title: 'In context', lead: 'Small in a desktop toolbar, Medium on a phone.', body: `
       <div class="pair gap">
         <figure><div class="stage" data-id="sDense"></div>
           <figcaption class="cap"><span class="text-heading-xs-strong">A toolbar</span><p class="text-body-md">Small filters over the list; tags as input chips.</p></figcaption></figure>
         <figure><div class="stage" data-id="sPhone"></div>
-          <figcaption class="cap"><span class="text-heading-xs-strong">Mobile</span><p class="text-body-md">Large, in one row that scrolls sideways.</p></figcaption></figure>
+          <figcaption class="cap"><span class="text-heading-xs-strong">Mobile</span><p class="text-body-md">Medium, in one row that scrolls sideways.</p></figcaption></figure>
       </div>` }) +
     chapter({ no: 7, id: 'ed-built', title: 'Anatomy', lead: 'Measured from the component.', body: `
       <div class="stage anat" data-id="anat"></div>
@@ -196,17 +196,21 @@ export function mountChipPage(host) {
     const sm = axis(fil(), 'Size').includes('Small') ? 'Small' : undefined, lg = axis(fil(), 'Size').includes('Large') ? 'Large' : undefined;
     const tb = el('div'); tb.style.cssText = 'display:flex;flex-wrap:wrap;gap:var(--space-8);align-items:center';
     tb.append(quiet(Chip({ kind: 'filter', label: 'Mine', Size: sm, selected: true })), quiet(FilterChip({ label: 'Status', options: ['Active', 'Paused', 'Done'], Size: sm })), quiet(FilterChip({ label: 'Owner', options: ['Ana Silva', 'Ben Okafor', 'Chen Li'], Size: sm })));
-    const tags = el('div'); tags.style.cssText = 'display:flex;flex-wrap:wrap;gap:var(--space-8);align-items:center;margin-top:var(--space-8)';
+    const tags = el('div'); tags.style.cssText = 'display:flex;flex-wrap:wrap;gap:var(--space-8);align-items:center';
     if (inp()) tags.append(el('span', 'text-body-sm mut', 'Tags'), quiet(Chip({ kind: 'input', label: 'Q1', Size: sm })), quiet(Chip({ kind: 'input', label: 'Marketing', Size: sm })));
-    const tasks = List({ label: 'Tasks', Size: sm, items: [{ title: 'Review the homepage copy', subtitle: 'Website refresh · Active' }, { title: 'Send the Q1 invoices', subtitle: 'Finance · Active' }, { title: 'Book the offsite venue', subtitle: 'Team · Active' }] }); tasks.classList.add('ds-fluid');
-    put('sDense', K.card({ '✏️ Title': 'Tasks', Meta: true, '✏️ Meta': '24 open', Size: 'Small' }, K.stack(tb, quiet(tasks), tags), { Padding: 'Small' }));
+    const tasks = List({ label: 'Tasks', Size: sm, items: [['Review the homepage copy', 'Website refresh · due Friday'], ['Send the Q1 invoices', 'Finance · due Monday'], ['Book the offsite venue', 'Team · due 14 Jan'], ['Draft the launch email', 'Marketing · due 16 Jan'], ['Update the pricing page', 'Website refresh · due 20 Jan']].map(([title, subtitle], i, a) => ({ title, subtitle, divider: i < a.length - 1 })) }); tasks.classList.add('ds-fluid');
+    // a tasks page at tablet width: Small filters lead the list's card, the task's tags under it
+    const add = Button({ Label: 'New task', Style: 'Solid', Size: sm });
+    put('sDense', K.screen({ breakpoint: 'tablet', links: ['Home', 'Tasks', 'Projects'], current: 'Tasks', title: 'Tasks', sub: '24 open', actions: add, main: K.card(null, K.stack(tb, quiet(tasks), tags), { Header: false, Padding: 'Small' }) }));
     const head = el('div', 'ed-head'); head.append(el('div', 'text-heading-md-strong', 'Files'), el('div', 'text-body-md mut', '128 in this workspace'));
     const strip = el('div'); strip.style.cssText = 'display:flex;gap:var(--space-8);overflow-x:auto;scrollbar-width:none';
     strip.tabIndex = 0; strip.setAttribute('role', 'group'); strip.setAttribute('aria-label', 'File types');
-    ['All', 'Documents', 'Images', 'Spreadsheets', 'Videos'].forEach((t, i) => strip.appendChild(quiet(Chip({ kind: 'filter', label: t, Size: lg, selected: i === 0 }))));
+    ['All', 'Documents', 'Images', 'Spreadsheets', 'Videos'].forEach((t, i) => strip.appendChild(quiet(Chip({ kind: 'filter', label: t, selected: i === 0 }))));
     [...strip.children].forEach((c) => { c.style.flex = 'none'; });
-    const files = List({ label: 'Files', items: [{ title: 'Brand guidelines.pdf', subtitle: '2.4 MB · yesterday', icon: 'FileText' }, { title: 'Budget 2027.xlsx', subtitle: '86 KB · Monday', icon: 'Table' }, { title: 'Team offsite.jpg', subtitle: '3.1 MB · last week', icon: 'Image' }, { title: 'Kick-off notes.docx', subtitle: '40 KB · last week', icon: 'FileText' }] }); files.classList.add('ds-fluid');
-    put('sPhone', K.phone(head, strip, quiet(files)));
+    // the files grouped by when they changed, enough to fill the screen
+    const grp = (t, items) => { const g = el('div'); g.style.cssText = 'display:grid;gap:var(--space-4)'; const hd = el('div', 'text-body-sm-strong mut', t); hd.style.paddingInline = 'var(--space-12)'; const l = List({ label: t, items: items.map(([title, subtitle, icon], i, a) => ({ title, subtitle, icon: K.hasIcon(icon) ? icon : 'FileText', divider: i < a.length - 1 })) }); l.classList.add('ds-fluid'); g.append(hd, quiet(l)); return g; };
+    const files = K.stack(grp('Today', [['Brand guidelines.pdf', '2.4 MB · 10:24', 'FileText'], ['Launch photos.jpg', '3.1 MB · 09:02', 'Image']]), grp('This week', [['Budget 2027.xlsx', '86 KB · Monday', 'Table'], ['Kick-off notes.docx', '40 KB · Monday', 'FileText'], ['Product demo.mp4', '48 MB · Monday', 'Video'], ['Moodboard.pdf', '12 MB · Sunday', 'FileText']]));
+    put('sPhone', K.phone(head, strip, files));
   }
 
   // ---------- how it's built ----------
@@ -274,12 +278,13 @@ export function mountChipPage(host) {
 
   const nice = (s) => s.charAt(0) + s.slice(1).toLowerCase();
   function states() {
-    const order = axis(fil(), 'State'), rows = [];
-    for (let i = 0; i < order.length; i += 3) rows.push(order.slice(i, i + 3));
+    // up to six states in one row (no half-empty second row), more in rows of three
+    const order = axis(fil(), 'State'), rows = [], per = order.length <= 6 ? order.length : 3;
+    for (let i = 0; i < order.length; i += per) rows.push(order.slice(i, i + per));
     $('stateRows').replaceChildren(...rows.map((list, i) => {
       const fig = el('figure'); if (i) fig.style.marginTop = 'var(--d-block)';
       const st = el('div', 'stage paper lineup short'), cp = el('div', 'cols');
-      st.style.setProperty('--n', 3); cp.style.setProperty('--n', 3);
+      st.style.setProperty('--n', per); cp.style.setProperty('--n', per);
       st.replaceChildren(...list.map((s) => cell(row(live({ kind: 'filter', label: 'Mine', State: s }), live({ kind: 'filter', label: 'Starred', selected: true, State: s })))));
       fig.append(st, cp);
       fig._caps = () => {

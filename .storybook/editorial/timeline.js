@@ -3,7 +3,6 @@
 import { Timeline, DescriptionList } from '../../src/components/Display.js';
 import { Badge } from '../../src/components/Feedback.js';
 import { Button } from '../../src/components/Button.js';
-import { narrowScreen } from './narrowscreen.js';
 import { simplePage } from './simple.js';
 
 const HISTORY = [
@@ -31,19 +30,32 @@ export const mountTimelinePage = simplePage({
     side: h.K.card({ '✏️ Title': 'Request', Size: 'Small' }, DescriptionList({ Size: 'Small', items: [{ label: 'Status', value: Badge({ label: 'Resolved', color: 'success', Style: 'Tonal', Size: 'Small' }) }, { label: 'Priority', value: 'High' }, { label: 'Assignee', value: 'Ana Silva' }, { label: 'Opened', value: 'Mon 14 Dec' }] })) }),
   chapters: [
     { id: 'ed-marker', title: 'Markers', lead: 'A dot for plain events, an icon when the kind matters, a face when a person did it.', blocks: [{ lineup: (h) => [
-      [h.fluid(Timeline({ items: [{ title: 'Project created', time: '2 Dec' }, { title: 'Brief added', time: '3 Dec' }] })), 'Dot', 'Default.'],
-      [h.fluid(Timeline({ items: icons(h, [{ title: 'Files uploaded', time: '2 Dec', icon: 'Upload' }, { title: 'Shared', time: '3 Dec', icon: 'Share2' }]) })), 'Icon', 'Kinds of event.'],
-      [h.fluid(Timeline({ items: [{ title: 'Ana Silva commented', time: '2 Dec', avatar: 'AS' }, { title: 'Ben Okafor approved', time: '3 Dec', avatar: 'BO' }] })), 'Person', 'Who did it.'],
+      [h.fluid(Timeline({ items: [{ title: 'Project created', time: '2 Dec' }, { title: 'Brief added', time: '3 Dec' }, { title: 'Kick-off held', time: '5 Dec' }] })), 'Dot', 'Default.'],
+      [h.fluid(Timeline({ items: icons(h, [{ title: 'Files uploaded', time: '2 Dec', icon: 'Upload' }, { title: 'Shared with the team', time: '3 Dec', icon: 'Share2' }, { title: 'Comment added', time: '4 Dec', icon: 'MessageSquare' }]) })), 'Icon', 'Kinds of event.'],
+      [h.fluid(Timeline({ items: [{ title: 'Ana Silva commented', time: '2 Dec', avatar: 'AS' }, { title: 'Ben Okafor approved', time: '3 Dec', avatar: 'BO' }, { title: 'Chen Li published', time: '4 Dec', avatar: 'CL' }] })), 'Person', 'Who did it.'],
     ] }] },
-    { id: 'ed-status', title: 'Status', lead: 'Neutral unless the event changed something.', blocks: [{ lineup: (h) => h.axis('Status').map((s) => [h.fluid(Timeline({ items: [{ title: { Neutral: 'Sent', Brand: 'Now', Success: 'Paid', Warning: 'Due soon', Danger: 'Failed' }[s], time: 'Today', status: s }] })), s, { Neutral: 'Most events.', Brand: 'Where things stand now.', Success: 'Done.', Warning: 'Needs attention.', Danger: 'Failed.' }[s]]) }] },
-    { id: 'ed-says', title: 'What it says', lead: 'A title that says what happened; the rest only if it helps.', blocks: [{ lineup: (h) => [
-      [h.fluid(Timeline({ items: [{ title: 'Invoice sent', time: '1 Dec' }] })), 'Title and time', 'Enough for most feeds.'],
-      [h.fluid(Timeline({ items: [{ title: 'Invoice sent', description: 'INV-2041 to Northwind Studio', time: '1 Dec' }] })), 'With a line', 'Who, what, how much.'],
+    { id: 'ed-status', title: 'Status', lead: 'Neutral unless the event changed something.', blocks: [{ one: (h) => { const w = h.wide(h.fluid(Timeline({ label: 'Invoice INV-2041', items: icons(h, [
+      { title: 'Invoice sent', description: 'To Northwind Studio', time: '1 Dec' },
+      { title: 'Due in 3 days', time: '12 Dec', status: 'Warning', icon: 'Clock' },
+      { title: 'Payment failed', description: 'The card was declined', time: '15 Dec', status: 'Danger', icon: 'X' },
+      { title: 'Paid', description: '1,240.00 € by bank transfer', time: '17 Dec', status: 'Success', icon: 'Check' },
+      { title: 'Receipt sent', time: '17 Dec' },
+    ].filter((x) => !x.status || h.axis('Status').includes(x.status))) })), 5); return w; }, title: 'An invoice, start to end', caption: 'Neutral for what is routine; colour where something changed.' }] },
+    { id: 'ed-says', title: 'What it says', lead: 'A title that says what happened; the rest only if it helps.', blocks: [{ top: true, lineup: (h) => [
+      [h.fluid(Timeline({ items: [{ title: 'Invoice sent', time: '1 Dec' }, { title: 'Reminder sent', time: '8 Dec' }, { title: 'Paid', time: '12 Dec' }] })), 'Title and time', 'Enough for most feeds.'],
+      [h.fluid(Timeline({ items: [{ title: 'Invoice sent', description: 'INV-2041 to Northwind Studio', time: '1 Dec' }, { title: 'Reminder sent', description: 'By email, to the billing contact', time: '8 Dec' }, { title: 'Paid', description: '1,240.00 € by bank transfer', time: '12 Dec' }] })), 'With a line', 'Who, what, how much.'],
     ] }] },
     { id: 'ed-screens', title: 'In context', lead: 'Beside the thing it’s the history of.', blocks: [{ pair: (h) => {
-      const steps = [{ title: 'Ordered', time: '12 Dec', status: 'Success', icon: 'Check' }, { title: 'Packed', time: '13 Dec', status: 'Success', icon: 'Check' }, { title: 'On its way', description: 'Expected Thursday', time: 'Today', status: 'Brand', icon: 'Truck' }];
-      const feed = [{ title: 'Ana Silva shared “Q4 plan”', time: '10 min', avatar: 'AS' }, { title: 'Ben Okafor left a comment', description: '“Looks good, one note on page 3.”', time: '1 h', avatar: 'BO' }, { title: 'Chen Li joined the project', time: 'Yesterday', avatar: 'CL' }];
-      return [[narrowScreen(h.K, { links: ['Home', 'Orders', 'Account'], current: 'Orders', title: 'Order 1042', sub: '3 items · 86.00 €', main: h.K.card({ '✏️ Title': 'Shipment', Size: 'Small' }, h.fluid(Timeline({ label: 'Shipment', items: icons(h, steps) }))) }), 'An order’s history', 'What already happened; where it stands now in brand.'], [h.K.phone(h.phoneHead('Activity'), h.fluid(Timeline({ label: 'Activity', Size: 'Small', items: feed }))), 'Mobile', 'Who did what, newest first.']];
+      const steps = [{ title: 'Draft written', description: 'Ana Silva', time: '2 Dec', status: 'Success', icon: 'Check' }, { title: 'Design review', description: 'Approved by Ben Okafor', time: '4 Dec', status: 'Success', icon: 'Check' },
+        { title: 'Legal review', description: 'With Chen Li since Monday', time: 'Now', status: 'Brand', icon: 'Clock' }, { title: 'Publish', description: 'Planned for 12 Dec', time: '' }];
+      const doc = h.el('div', 'lines'); doc.style.gap = 'var(--space-12)';
+      doc.innerHTML = '<span class="text-heading-sm-strong">Customer data policy</span><p class="text-body-md" style="margin:0">How we collect, keep and delete the data of the people who use our product, and who to ask about it.</p><p class="text-body-md" style="margin:0">We keep account data for as long as the account is open, and delete it within 30 days of a request.</p><p class="text-body-md mut" style="margin:0">Version 3 · 6 pages</p>';
+      const scr = h.K.screen({ links: ['Home', 'Documents', 'Team'], current: 'Documents', crumbs: ['Documents', 'Policies'], title: 'Customer data policy', sub: 'In legal review', main: h.K.card(null, doc, { Header: false }), side: h.K.card({ '✏️ Title': 'Approval', Size: 'Small' }, h.fluid(Timeline({ label: 'Approval', items: icons(h, steps) }))) });
+      const today = [{ title: 'Ana Silva shared “Q4 plan”', time: '10:24', avatar: 'AS' }, { title: 'Ben Okafor left a comment', description: '“Looks good, one note on page 3.”', time: '09:40', avatar: 'BO' }, { title: 'Chen Li moved “Pricing page”', time: '09:02', avatar: 'CL' }];
+      const before = [{ title: 'Hana Sato joined the project', time: 'Mon', avatar: 'HS' }, { title: 'Rui Santos uploaded 4 files', time: 'Mon', avatar: 'RS' }, { title: 'Ana Silva created “Q4 plan”', time: 'Sun', avatar: 'AS' }];
+      const day = (t) => { const d = h.el('div', 'text-body-sm-strong mut', t); d.style.marginTop = 'var(--space-8)'; return d; };
+      return [[scr, 'A document’s approval', 'What already happened, and where it stands now, in brand.'], [h.K.phone(h.phoneHead('Activity'), day('Today'), h.fluid(Timeline({ label: 'Today', items: today }))
+        , day('Earlier'), h.fluid(Timeline({ label: 'Earlier', items: before }))), 'Mobile', 'Who did what, newest first.']];
     } }] },
   ],
   anatomy: { make: (h) => Timeline({ items: icons(h, HISTORY.slice(0, 2)) }), width: 0.35, scale: 1.5, parts: (r, h) => {

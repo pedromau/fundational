@@ -183,7 +183,8 @@ export function choiceKit(K, cfg) {
     rows.forEach((list, i) => {
       const st = $('states' + (i + 1)), cp = $('stateCaps' + (i + 1));
       st.style.setProperty('--n', list.length); cp.style.setProperty('--n', list.length);
-      st.replaceChildren(...list.map((s) => { const d = el('div', 'fw cbpair'); d.append(still({ label: 'Off', state: s }), still({ label: 'On', state: s, on: true, message: s === 'Error' && hasMsg() ? cfg.errorMsg : '' })); return d; }));
+      // an error means the choice is missing: shown off, with its message (a ticked box saying "Tick to go on" contradicts itself)
+      st.replaceChildren(...list.map((s) => { const d = el('div', 'fw cbpair'); if (s === 'Error' && hasMsg()) d.append(still({ label: 'Off', state: s, message: cfg.errorMsg })); else d.append(still({ label: 'Off', state: s }), still({ label: 'On', state: s, on: true })); return d; }));
       cp.innerHTML = list.map((s, j) => {
         const bxo = boxOf(st.children[j].firstChild), e = bxo && edge(bxo);
         const r = e && e[3] > 0 ? K.ratio(K.over(e, K.backOf(bxo.parentElement)), K.backOf(bxo.parentElement)) : 0;

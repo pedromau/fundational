@@ -466,7 +466,7 @@ export function Tree({ items = [], label = 'Tree', Size = 'Medium', onSelect } =
 
 // ── Carousel ──
 // CarouselCards({ title: 'Your accounts', slides: [Node, Node, ...] })   cards that scroll sideways; the arrows move by a
-// card, the dots follow where it is and jump there. CarouselHero({ slides: [{ title, action, image }] })
+// card, the dots follow where it is and jump there. CarouselHero({ slides: [{ title, description, action, image }] })
 // the dots' size follows the pointer (2026-12-08: 24 on desktop, 44 on mobile): Small with a mouse, Medium on touch
 const DOT_SIZE = () => (typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches ? 'Medium' : 'Small');
 function dots(root, n, at, goTo) {
@@ -504,13 +504,16 @@ export function CarouselHero({ slides = [{ title: 'Save for what matters', actio
   const root = render('Carousel hero', { '✏️ Title': slides[0].title }, { nested: { Dots: { Size: DOT_SIZE() } } });
   root.setAttribute('role', 'region'); root.setAttribute('aria-roledescription', 'carousel'); root.setAttribute('aria-label', 'Highlights');
   root.classList.add('ds-fluid');
-  const t = part(root, 'stage-slide-title'), actEl = part(root, 'stage-slide-action');
+  // the slide's parts wherever the export nests them (2026-12-17 on: a Text group and a Bottom row inside the Slide)
+  const inSlide = (end) => part(root, 'stage-slide-' + end) || root.querySelector(':is([class*="__stage-slide"][class$="-' + end + '"], [class*="__stage-slide"][class*="-' + end + ' "])');
+  const t = inSlide('title'), actEl = inSlide('action'), desc = inSlide('description');
   // the action's label: the text inside the nested Button, whatever its layers are called
   const act = actEl && [...actEl.querySelectorAll('*')].find((e) => !e.children.length && e.textContent.trim());
   const slide = part(root, 'stage-slide'); if (slide) { slide.setAttribute('aria-live', 'polite'); slide.setAttribute('role', 'group'); slide.setAttribute('aria-roledescription', 'slide'); }
   const show = (n, animate = true) => {
     i = (n + slides.length) % slides.length; const s = slides[i];
     if (t) t.textContent = s.title; if (act && s.action) act.textContent = s.action;
+    if (desc) { const dt = [...desc.querySelectorAll('*')].find((e) => !e.children.length) || desc; if (s.description) { dt.textContent = s.description; desc.hidden = false; } else desc.hidden = true; }
     if (slide) { slide.setAttribute('aria-label', `${i + 1} of ${slides.length}`); if (s.image) { slide.style.backgroundImage = `url("${s.image}")`; slide.style.backgroundSize = 'cover'; slide.style.backgroundPosition = 'center'; } if (animate && slide.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) slide.animate([{ opacity: 0.4 }, { opacity: 1 }], { duration: 240, easing: 'ease-out' }); }
     mark(i);
   };

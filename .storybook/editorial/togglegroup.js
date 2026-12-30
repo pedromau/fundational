@@ -1,7 +1,7 @@
 // The Toggle button's docs page, editorial (2026-12-17). Chosen for what it is for: a setting that stays on or off, alone
 // or in a group of related ones. Chapters: when a toggle, one or several, looks, in context, anatomy, sizes, states.
 // Every toggle is the package's own ToggleButton / ToggleButtonGroup; every measurement comes from the loaded export.
-import { DescriptionList, Divider } from '../../src/components/Display.js';
+import { DescriptionList, Divider, List } from '../../src/components/Display.js';
 import { ToggleButton } from '../../src/components/Disclosure.js';
 import { ToggleButtonGroup } from '../../src/components/Navigation.js';
 import { propsOf } from '../../src/naming.js';
@@ -50,7 +50,7 @@ const PAGE = shell({
         <figure><div class="stage" data-id="sCard"></div>
           <figcaption class="cap"><span class="text-heading-xs-strong">A toolbar</span><p class="text-body-md">Small and Ghost over the text they format.</p></figcaption></figure>
         <figure><div class="stage" data-id="sPhone"></div>
-          <figcaption class="cap"><span class="text-heading-xs-strong">Mobile</span><p class="text-body-md">Large, on a track over an image: layers that combine.</p></figcaption></figure>
+          <figcaption class="cap"><span class="text-heading-xs-strong">Mobile</span><p class="text-body-md">Medium, on a track over an image: layers that combine.</p></figcaption></figure>
       </div>` }) +
     chapter({ no: 5, id: 'ed-built', title: 'Anatomy', lead: 'Measured from the component.', body: `
       <div class="stage anat" data-id="anat"></div>
@@ -118,13 +118,19 @@ export function mountToggleButtonPage(host) {
   function hero() {
     // a note open in an editor: the formatting toolbar on top of the text it formats, the note's details beside it
     const text = el('div'); text.style.cssText = 'display:grid;gap:var(--space-12)';
-    const paras = ['Plan the review for Thursday: walk through the summary, agree on the figures, then share the draft with the team.', 'Ana brings the December numbers; Rui checks the charts on page 4 before we meet.'].map((t) => { const p = el('p', 'text-body-lg', t); p.style.margin = '0'; text.appendChild(p); return p; });
-    const fmt = { Bold: false, Italic: false, Underline: false };
-    const apply = () => paras.forEach((p) => { p.style.fontWeight = fmt.Bold ? '700' : ''; p.style.fontStyle = fmt.Italic ? 'italic' : ''; p.style.textDecoration = fmt.Underline ? 'underline' : ''; });
+    // the words picked in the note (a selection) take the formatting; Bold is on for them, as in any editor
+    const p1 = el('p', 'text-body-lg'); p1.style.margin = '0';
+    const sel = el('span', '', 'Plan the review for Thursday'); sel.style.cssText = 'background:var(--background-brand-alpha-default);border-radius:var(--radius-xs)';
+    p1.append(sel, document.createTextNode(': walk through the summary, agree on the figures, then share the draft with the team.'));
+    const p2 = el('p', 'text-body-lg', 'Ana brings the December numbers; Rui checks the charts on page 4 before we meet.'); p2.style.margin = '0';
+    text.append(p1, p2);
+    const fmt = { Bold: true, Italic: false, Underline: false };
+    const apply = () => { sel.style.fontWeight = fmt.Bold ? '700' : ''; sel.style.fontStyle = fmt.Italic ? 'italic' : ''; sel.style.textDecoration = fmt.Underline ? 'underline' : ''; };
+    apply();
     const tools = el('div'); tools.style.cssText = 'display:flex;gap:var(--space-16);flex-wrap:wrap;align-items:center';
     if (gr()) {
-      tools.append(ToggleButtonGroup({ label: 'Text style', multiple: true, value: [], options: FMT, Size: 'Small', onChange: (vs) => { Object.keys(fmt).forEach((k) => { fmt[k] = vs.includes(k); }); apply(); } }),
-        ToggleButtonGroup({ label: 'Alignment', value: 'Align left', options: ALN, Size: 'Small', onChange: (v) => { text.style.textAlign = { 'Align left': 'left', 'Align centre': 'center', 'Align right': 'right' }[v]; } }));
+      tools.append(ToggleButtonGroup({ label: 'Text style', multiple: true, value: ['Bold'], options: FMT, Size: 'Small', Style: 'Ghost', onChange: (vs) => { Object.keys(fmt).forEach((k) => { fmt[k] = vs.includes(k); }); apply(); } }),
+        ToggleButtonGroup({ label: 'Alignment', value: 'Align left', options: ALN, Size: 'Small', Style: 'Ghost', onChange: (v) => { text.style.textAlign = { 'Align left': 'left', 'Align centre': 'center', 'Align right': 'right' }[v]; } }));
     } else FMT.forEach((f) => tools.appendChild(ToggleButton({ label: f.label, icon: f.icon, onChange: (on) => { fmt[f.label] = on; apply(); } })));
     const editor = K.card(null, K.stack(tools, Divider({ decorative: true }), text), { Header: false });
     const info = K.card({ '✏️ Title': 'Details', Size: 'Small' }, DescriptionList({ Size: 'Small', items: [{ label: 'Folder', value: 'Meetings' }, { label: 'Edited', value: 'Today, 10:24' }, { label: 'Shared with', value: 'Design team' }] }));
@@ -135,7 +141,7 @@ export function mountToggleButtonPage(host) {
   function uses() {
     const nodes = [], cp = [];
     if (ic()) { nodes.push(cell(live(() => ToggleButton({ label: 'Bold', icon: 'Bold' })), live(() => ToggleButton({ label: 'Bold', icon: 'Bold', pressed: true })))); cp.push(USES[0]); }
-    if (tx()) { nodes.push(cell(live(() => ToggleButton({ label: 'Show grid', pressed: true })))); cp.push(USES[1]); }
+    if (tx()) { nodes.push(cell(live(() => ToggleButton({ label: 'Show grid' })), live(() => ToggleButton({ label: 'Show grid', pressed: true })))); cp.push(USES[1]); }
     if (gr()) { nodes.push(cell(live(() => ToggleButtonGroup({ label: 'Text style', multiple: true, value: ['Bold'], options: FMT })))); cp.push(USES[2]); }
     $('use').style.setProperty('--n', nodes.length);
     put('use', nodes); caps('useCaps', cp);
@@ -144,7 +150,7 @@ export function mountToggleButtonPage(host) {
   function modes() {
     if (!gr()) { $('ed-mode').hidden = true; return; }
     $('mode').style.setProperty('--n', 2);
-    put('mode', [cell(live(() => ToggleButtonGroup({ label: 'Text style', multiple: true, value: ['Bold', 'Italic'], options: FMT }))), cell(live(() => ToggleButtonGroup({ label: 'Alignment', value: 'Align centre', options: ALN })))]);
+    put('mode', [cell(live(() => ToggleButtonGroup({ label: 'Text style', multiple: true, value: ['Bold', 'Italic'], options: FMT, Style: 'Ghost' }))), cell(live(() => ToggleButtonGroup({ label: 'Alignment', value: 'Align centre', options: ALN })))]);
     caps('modeCaps', MODES);
   }
 
@@ -165,7 +171,10 @@ export function mountToggleButtonPage(host) {
       const fig2 = el('figure'); fig2.style.marginTop = 'var(--d-block)';
       const hd2 = el('div', 'sub near'); hd2.innerHTML = '<h3 class="text-heading-md-strong">A group</h3><p class="text-body-md">Three styles.</p>'; hd2.style.marginBottom = 'var(--space-16)';
       const st2 = el('div', 'stage paper lineup short'); st2.style.setProperty('--n', S.length);
-      st2.replaceChildren(...S.map((s) => cell(live(() => ToggleButtonGroup({ label: 'Alignment', value: 'Align left', Style: s, options: ALN })))));
+      st2.replaceChildren(...S.map((s) => { const c = cell(live(() => ToggleButtonGroup({ label: 'Alignment', value: 'Align left', Style: s, options: ALN })));
+        // Elevated sits on a track over a busy surface: shown on a photo, as it is used
+        if (s === 'Elevated') c.style.cssText += ';align-self:stretch;display:grid;place-items:center;padding:var(--space-32);border-radius:var(--radius-card);background:var(--ed-photo) center / cover';
+        return c; }));
       const cp2 = el('div', 'cols'); cp2.style.setProperty('--n', S.length);
       cp2.innerHTML = S.map((s) => '<div><span class="text-heading-xs-strong">' + s + '</span><p class="text-body-md">' + (GSTYLE_USE[s] || '') + '</p></div>').join('');
       fig2.append(hd2, st2, cp2); figs.push(fig2);
@@ -179,12 +188,18 @@ export function mountToggleButtonPage(host) {
     const text = el('p', 'text-body-md', 'Agenda: the figures, the summary, and who shares the draft.'); text.style.marginTop = 'var(--space-12)';
     if (gr()) tb.append(quiet(ToggleButtonGroup({ label: 'Text style', multiple: true, value: [], Style: 'Ghost', Size: sm, options: FMT, onChange: (vs) => { text.style.fontWeight = vs.includes('Bold') ? '700' : ''; text.style.fontStyle = vs.includes('Italic') ? 'italic' : ''; text.style.textDecoration = vs.includes('Underline') ? 'underline' : ''; } })),
       quiet(ToggleButtonGroup({ label: 'List', multiple: true, value: [], Style: 'Ghost', Size: sm, options: [{ label: 'Bulleted list', icon: 'List' }, { label: 'Numbered list', icon: 'ListOrdered' }] })));
-    put('sCard', K.card({ '✏️ Title': 'Meeting notes', Size: 'Small' }, K.stack(tb, text), { Padding: 'Small' }));
-    const lg = axis(gr() || ic(), 'Size').includes('Large') ? 'Large' : undefined;
+    const more = el('p', 'text-body-md mut', 'Decisions go to the project page once the meeting ends. Ana owns the summary; Rui owns the charts.'); more.style.margin = '0';
+    const items = ['Figures: December closes 4% over plan; Ana explains why.', 'Summary: one page, shared with the team on Friday.', 'Next review: 9 January, same room.'].map((t) => { const p = el('p', 'text-body-md', t); p.style.margin = '0'; return p; });
+    const doc = K.card(null, K.stack(tb, text, ...items, more), { Header: false, Padding: 'Small' });
+    const who = List({ Size: 'Small', items: [['Ana Lima', 'Owner'], ['Rui Santos', 'Charts'], ['Mia Costa', 'Guest']].map(([title, subtitle]) => ({ title, subtitle, avatar: title.split(' ').map((x) => x[0]).join('') })) }); who.classList.add('ds-fluid');
+    put('sCard', K.screen({ links: ['Home', 'Notes', 'Team'], current: 'Notes', crumbs: ['Notes', 'Meetings'], title: 'Meeting notes', sub: 'Edited 2 minutes ago', main: doc, side: K.card({ '✏️ Title': 'Attendees', Size: 'Small' }, quiet(who)) }));
+    const lg = undefined;
     const head = el('div', 'ed-head'); head.append(el('div', 'text-heading-md-strong', 'Office'), el('div', 'text-body-md mut', 'Floor plan'));
     const img = el('div'); img.style.cssText = 'position:relative;height:calc(var(--space-64) * 5);border-radius:var(--radius-card);background:var(--ed-photo-dark) center / cover;margin-top:var(--space-16)';
     if (gr()) { const g = ToggleButtonGroup({ label: 'Show on the plan', multiple: true, value: ['Desks', 'Rooms'], Style: 'Elevated', Type: 'Text', Size: lg, options: ['Desks', 'Rooms', 'People'] }); g.style.cssText += ';position:absolute;left:50%;transform:translateX(-50%);bottom:var(--space-16)'; img.appendChild(g); }
-    put('sPhone', K.phone(head, img));
+    // what the plan shows, under it: the desks and rooms, free or taken
+    const rows = List({ items: [['Desk 4', 'Free all day', 'Free'], ['Desk 7', 'Taken until 14:00', 'Rui'], ['Room Harbour', '6 seats · free at 11:00', 'Free'], ['Room Pier', '4 seats · taken', 'Team']].map(([title, subtitle, value], i, a) => ({ title, subtitle, value, divider: i < a.length - 1 })) }); rows.classList.add('ds-fluid');
+    put('sPhone', K.phone(head, img, quiet(rows)));
   }
 
   // ---------- how it's built ----------
@@ -247,15 +262,15 @@ export function mountToggleButtonPage(host) {
   }
 
   const nice = (s) => s.charAt(0) + s.slice(1).toLowerCase();
-  const tog = (s, on) => { const b = ToggleButton(Object.assign(ic() ? { label: 'Bold', icon: 'Bold' } : { label: 'Show grid' }, { pressed: on, State: s === 'Disabled' ? 'Disabled' : undefined })); if (/Hovered|Focused/.test(s)) b.setAttribute(stateAttr(), K.attr(s)); return b; };
+  const tog = (s, on) => ToggleButton(Object.assign(ic() ? { label: 'Bold', icon: 'Bold' } : { label: 'Show grid' }, { pressed: on, State: s === 'Enabled' ? undefined : s }));
   const rs = (s) => (s === 'Disabled' ? s : 'Enabled');
   function states() {
     const order = axis(ic() || tx(), 'State'), rows = [];
-    for (let i = 0; i < order.length; i += 2) rows.push(order.slice(i, i + 2));
+    for (let i = 0; i < order.length; i += 3) rows.push(order.slice(i, i + 3));
     $('stateRows').replaceChildren(...rows.map((list, i) => {
       const fig = el('figure'); if (i) fig.style.marginTop = 'var(--d-block)';
       const st = el('div', 'stage paper lineup short'), cp = el('div', 'cols');
-      st.style.setProperty('--n', 2); cp.style.setProperty('--n', 2);
+      st.style.setProperty('--n', 3); cp.style.setProperty('--n', 3);
       st.replaceChildren(...list.map((s) => cell(quiet(K.wake(tog(s, false), () => tog(rs(s), false))), quiet(K.wake(tog(s, true), () => tog(rs(s), true))))));
       fig.append(st, cp);
       fig._caps = () => {

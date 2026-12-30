@@ -91,6 +91,8 @@ html .sbdocs.sbdocs-wrapper:has(.ds-ed) { padding: 0 !important; background: var
 .ds-ed .lineup { margin-top: var(--d-near); display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); align-items: center; justify-items: center; gap: var(--space-16) var(--d-gut); padding: var(--d-block) var(--space-32); }
 .ds-ed .lineup + .cols { padding: 0 var(--space-32); text-align: center; }
 .ds-ed .lineup + .cols > * { justify-items: center; }
+/* a small example in a lineup column sits in the middle of it, over its centred caption (a field keeps the column: .fields) */
+.ds-ed .lineup:not(.fields) > .fw { display: flex; justify-content: center; }
 .ds-ed .lineup.short { padding-top: var(--d-near); }
 .ds-ed .axis { position: absolute; left: var(--space-48); right: var(--space-48); top: var(--space-32); display: flex; align-items: center; gap: var(--space-16); color: var(--d-muted); }
 .ds-ed .axis i { flex: 1; height: var(--size-border-thin); background: var(--border-neutral-default); }
@@ -116,7 +118,7 @@ html .sbdocs.sbdocs-wrapper:has(.ds-ed) { padding: 0 !important; background: var
 /* real photos for what sits on a picture (Glass, Elevated): neutral Unsplash subjects from the plugin's PHOTO_SOURCES,
    so they fit any brand (photos.js has the list) */
 .ds-ed { --ed-photo: url("https://images.unsplash.com/photo-1530975155254-0faede6a2473?auto=format&fit=crop&q=75&w=1600");
-  --ed-photo-dark: url("https://images.unsplash.com/photo-1514565131-fce0801e5785?auto=format&fit=crop&q=75&w=1600"); }
+  --ed-photo-dark: url("https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&q=75&w=1600"); }
 .ds-ed .photo { background: var(--ed-photo) center / cover no-repeat !important; }
 
 /* scenes */
@@ -127,6 +129,12 @@ html .sbdocs.sbdocs-wrapper:has(.ds-ed) { padding: 0 !important; background: var
 .ds-ed .pair { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto; column-gap: var(--d-gut); }
 .ds-ed .pair > figure { display: grid; grid-row: span 2; grid-template-rows: subgrid; }
 .ds-ed .pair .stage { padding: var(--d-near) var(--d-pad); display: grid; place-items: center; }
+/* a desktop scene beside a phone: the screen two thirds, the phone one third, both on one height (2026-12-30) */
+.ds-ed .pair:has(> figure:last-child .phone-fit):not(:has(> figure:first-child .phone-fit)) { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+.ds-ed .pair:has(> figure:first-child .phone-fit):not(:has(> figure:last-child .phone-fit)) { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+/* screen and phone start on one line, the same distance under the stage's top */
+.ds-ed .pair > figure > .stage:has(> :is(.screen-fit, .phone-fit)) { padding-top: var(--space-32) !important; align-content: start !important; }
+.ds-ed .pair > figure > .stage:has(> .phone-fit) { padding-bottom: var(--space-32) !important; }
 .ds-ed .pair .cap { grid-template-columns: 1fr; gap: var(--space-8); }
 
 /* product pieces: the system's own components, and plain blocks in its tokens and text styles */
@@ -170,7 +178,8 @@ html .sbdocs.sbdocs-wrapper:has(.ds-ed) { padding: 0 !important; background: var
 .ds-ed .fw { width: 100%; min-width: 0; }
 .ds-ed .stage.lineup.fields { align-items: start; justify-items: stretch; padding: var(--d-near) var(--space-32); column-gap: var(--d-gut); }
 /* captions under a row of fields start where each field starts: the stage's side padding and the same gap */
-.ds-ed :is(.lineup.fields, .tl-row) + .cols { padding: 0 var(--space-32); column-gap: var(--d-gut); }
+.ds-ed :is(.lineup.fields, .tl-row) + .cols { padding: 0 var(--space-32); column-gap: var(--d-gut); text-align: start; }
+.ds-ed :is(.lineup.fields, .tl-row) + .cols > * { justify-items: start; }
 .ds-ed .stage.fields { display: grid; gap: var(--space-16); align-content: center; padding: var(--d-near) var(--space-32); min-height: 100%; }
 .ds-ed .tile:has(.stage.fields) { display: grid; grid-template-rows: 1fr auto; }
 .ds-ed .formcol h4 + .fgrid { margin-top: var(--space-32); }
@@ -458,6 +467,9 @@ html .sbdocs.sbdocs-wrapper:has(.ds-ed) { padding: 0 !important; background: var
 .ds-ed .card .frow > :not(.acts) { flex: 1 1 0; min-width: 0; }
 .ds-ed .card .frow .acts { padding-top: 0; }
 .ds-ed .card .frow { padding: 0; }
+/* filters over the list they narrow, on a screen: one width each, side by side, never stretched across the page */
+.ds-ed .scr-main > .frow { display: flex; flex-wrap: wrap; gap: var(--space-12); align-items: flex-end; padding: 0; }
+.ds-ed .scr-main > .frow > :not(.acts) { flex: 0 1 calc(var(--size-target-touch) * 5); min-width: 0; }
 .ds-ed .frame-body { grid-template-columns: minmax(0, 1fr); } .ds-ed .frame-body > * { min-width: 0; }
 
 /* two system parts side by side in a frame (List hero); one column on narrow pages */
@@ -473,7 +485,10 @@ html .sbdocs.sbdocs-wrapper:has(.ds-ed) { padding: 0 !important; background: var
 
 /* every screen (a browser or a phone) is a real screen cut by the stage: it runs to the stage's bottom edge with no
    space under it, no bottom corners or line; a phone keeps a screen's height, so what is below the fold is hidden */
-.ds-ed .stage:has(> .frame) { padding-bottom: 0 !important; align-content: start !important; overflow: clip; }
+.ds-ed .stage:has(> :is(.frame, .screen-fit)) { padding-bottom: 0 !important; align-content: start !important; overflow: clip; }
+.ds-ed .screen-fit { width: 100%; position: relative; align-self: stretch; }
+.ds-ed .stage:has(> .screen-fit) { grid-template-rows: minmax(0, 1fr); align-content: stretch !important; }
+.ds-ed .screen-fit > .frame { position: absolute; top: 0; left: 0; transform-origin: 0 0; max-width: none; border-bottom: 0; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
 .ds-ed .stage:has(> .frame) > .frame { align-self: end; border-bottom: 0; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
 /* a phone (fitPhone): one real screen, 393 x 852, shown whole and scaled down; never squeezed to its column */
 .ds-ed .phone-fit { width: min(100%, var(--phone-show, 320px)); aspect-ratio: 393 / 852; position: relative; justify-self: center; align-self: start; flex: none; }
@@ -484,6 +499,17 @@ html .sbdocs.sbdocs-wrapper:has(.ds-ed) { padding: 0 !important; background: var
 .ds-ed .frame.device { height: 852px; } /* the phone the Bottom sheet and Status bar are drawn for: 393 x 852 */
 .ds-ed .frame.device .frame-body { flex: 1 1 auto; min-height: 0; overflow: hidden; }
 .ds-ed .frame.device > .phone-home { margin-top: auto; flex: none; }
+/* a phone is a whole screen: content from the top, its actions pinned to the bottom, or the Bottom navigation under it */
+.ds-ed .frame.device .frame-body { display: flex; flex-direction: column; }
+.ds-ed .frame.device .frame-body > * { flex: none; }
+.ds-ed .frame.device .frame-body > .phone-pin { margin-top: auto; padding-bottom: var(--space-8); }
+.ds-ed .frame.device .frame-body > button.phone-pin, .ds-ed .frame.device .frame-body > a.phone-pin { align-self: stretch; }
+.ds-ed .frame.device .frame-body:has(> .phone-bar) { padding-top: var(--space-4); }
+.ds-ed .phone-bar { display: flex; justify-content: space-between; align-items: center; margin-inline: calc(-1 * var(--space-12)); }
+.ds-ed .frame.device > .phone-tabs { flex: none; width: 100%; }
+.ds-ed .frame.device > .phone-kb { flex: none; width: 100%; }
+.ds-ed .frame.device:has(> .phone-kb) > .phone-home { margin-top: 0; }
+.ds-ed .frame.device:has(> .phone-tabs) > .phone-home { margin-top: 0; background: var(--surface-glass-strong, var(--surface-page)); }
 /* the playground's controls are system components: they keep their own widths, a text field takes the column's start */
 .ds-ed .prow .pc > .text-input-default-label, .ds-ed .prow .pc > .select-default-label { width: var(--d-span4); max-width: 100%; }
 .ds-ed .prow > .text-label-md { color: var(--d-text); }
@@ -541,13 +567,13 @@ html .sbdocs.sbdocs-wrapper:has(.ds-ed) { padding: 0 !important; background: var
 .ds-ed .nbsite > header { width: 100%; }
 .ds-ed .nbpage { padding: var(--layout-margin); display: grid; gap: var(--layout-gutter); }
 .ds-ed .nbhero { display: grid; gap: var(--space-8); align-content: end; min-height: calc(var(--layout-height) * 0.26); padding: var(--layout-margin); border-radius: var(--radius-card); background: var(--background-brand-strong); }
-.ds-ed .nbhero > :first-child { color: var(--foreground-brand-on-strong); } .ds-ed .nbhero > :last-child { color: var(--foreground-neutral-on-strong); }
+.ds-ed .nbhero > :first-child { color: var(--foreground-brand-on-strong); } .ds-ed .nbhero > :nth-child(2) { color: var(--foreground-neutral-on-strong); } .ds-ed .nbhero > .acts { padding-top: var(--space-16); }
 .ds-ed .nbcards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: var(--space-12); }
 .ds-ed .nbsite.over .nbpage { padding: 0; }
 .ds-ed .nbsite.over .nbhero { border-radius: 0; padding-top: calc(var(--layout-margin) * 2 + var(--size-target-touch)); }
 /* the page scrolled under the bar is a photo, so each style's fill, line and shadow read against something */
-.ds-ed .nbsite.over .nbhero { background: linear-gradient(transparent 35%, var(--surface-overlay-scrim-heavy)), var(--ed-photo-dark) center 70% / cover no-repeat; }
-.ds-ed .nbsite.over .nbhero > * { color: var(--foreground-neutral-static-white) !important; }
+.ds-ed .nbsite.over .nbhero { background: linear-gradient(transparent 25%, var(--surface-overlay-scrim-heavy)), url("https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&q=75&w=1600") center 60% / cover no-repeat; }
+.ds-ed .nbsite.over .nbhero > :not(.acts) { color: var(--foreground-neutral-static-white) !important; }
 .ds-ed .stage.nbstage { height: calc(var(--layout-height) * 0.42); }
 .ds-ed .stage.nbmenu { height: calc(var(--layout-height) * 0.72); }
 .ds-ed .stage.nbbar { padding-inline: 0 !important; }

@@ -5,6 +5,7 @@
 import { SplitButton } from '../../src/components/Controls.js';
 import { DescriptionList } from '../../src/components/Display.js';
 import { Button } from '../../src/components/Button.js';
+import { TextInput, TextArea } from '../../src/components/Field.js';
 import { putPhoto } from './photos.js';
 import { propsOf } from '../../src/naming.js';
 import { editorialKit, shell, stateTable, esc, chapter, bySize, quiet, kv, PLAYGROUND } from './kit.js';
@@ -15,7 +16,9 @@ const setOf = (c) => 'Split button / ' + c;
 // ---------- guidance (the only hand-written part; reference copy) ----------
 const USES = [['Save, or save otherwise', 'Most people save; some want a draft.'], ['Send, or send later', 'The usual way first.'], ['Export, as what', 'The usual format on the button.']];
 const STYLE_USE = { Solid: 'The view’s main action.', Strong: 'The deep fill.', Tonal: 'On busy surfaces.', Outline: 'Beside other buttons.' };
-const COLOR_USE = { Brand: 'The view’s main action.', Neutral: 'Everything else.', Accent: 'Beside the brand, for a second family.', Elevated: 'Over images and maps.' };
+const COLOR_USE = { Brand: 'The view’s main action.', Neutral: 'Everything else.', Accent: 'A second family’s actions, beside the brand.', Elevated: 'Over images and maps.' };
+// what each style says, per colour (a colour without an entry falls back to STYLE_USE)
+const CELL_USE = { Neutral: { Solid: 'Strong, without the brand colour.' }, Accent: { Solid: 'A second family’s main action.', Tonal: 'Quieter, beside a brand action.', Outline: 'Lightest, among other buttons.' } };
 const SIZE_USE = { Medium: 'Default.', Small: 'Toolbars and dense rows.' };
 const STATE_NOTE = { Enabled: 'At rest.', 'Hovered - Action': 'The pointer on the action.', 'Hovered - Menu': 'The pointer on the chevron.', 'Pressed - Action': 'While the action is pressed.', Open: 'The menu is showing.', 'Focused - Action': 'Tab on the action.', 'Focused - Menu': 'Tab on the chevron.', Disabled: 'Both halves off. Say why nearby.' };
 const A11Y = [
@@ -124,7 +127,7 @@ export function mountSplitButtonPage(host) {
       const c = wr.cloneNode(true), p = c.firstElementChild; wr.replaceWith(c);
       c.hidden = false; c.classList.remove('popup-anchor'); c.style.position = 'static'; c.style.height = 'auto';
       c.querySelectorAll('[data-state="hovered"]').forEach((x) => x.removeAttribute('data-state'));
-      if (p) { p.classList.remove('ds-floating'); ['position', 'left', 'top', 'right', 'zIndex', 'minWidth', 'transformOrigin', 'opacity', 'transform'].forEach((k) => { p.style[k] = ''; }); }
+      if (p) { p.classList.remove('ds-floating'); ['position', 'left', 'top', 'right', 'zIndex', 'minWidth', 'transformOrigin', 'opacity', 'transform', 'visibility', 'pointerEvents'].forEach((k) => { p.style[k] = ''; }); }
       if (document.activeElement && r.contains(document.activeElement)) document.activeElement.blur();
       K.wake(r, () => sb(K.rest(o)));
     };
@@ -162,6 +165,29 @@ export function mountSplitButtonPage(host) {
   }
 
   function styles() {
+    // one stage: a row per colour (its name and use beside it), a column per style; Elevated on its own photo band
+    const flat = colors().filter((c) => c !== 'Elevated');
+    const S = [...new Set(flat.flatMap((c) => axis(set(c), 'Style')))];
+    const g = el('div'); g.style.cssText = 'display:grid;grid-template-columns:minmax(160px,220px) repeat(' + S.length + ', minmax(0,1fr));gap:var(--space-24) var(--space-16);align-items:center;width:100%';
+    g.append(el('span'), ...S.map((x) => { const t = el('span', 'text-body-sm-strong mut', x); t.style.textAlign = 'center'; return t; }));
+    flat.forEach((c) => {
+      const hd = el('div'); hd.append(el('div', 'text-heading-xs-strong', c), el('div', 'text-body-sm mut', COLOR_USE[c]));
+      g.append(hd, ...S.map((x) => { const d = el('div'); d.style.cssText = 'display:grid;justify-items:center;gap:var(--space-4);text-align:center';
+        if (axis(set(c), 'Style').includes(x)) d.append(live({ label: 'Save', Color: c, Style: x, items: [] }), el('span', 'text-body-sm mut', (CELL_USE[c] || {})[x] || (c === 'Brand' ? STYLE_USE[x] : '') || ''));
+        return d; }));
+    });
+    const fig = el('figure'), st = el('div', 'stage paper'); st.style.padding = 'var(--space-32)'; st.append(g); fig.append(st);
+    const out = [fig];
+    if (colors().includes('Elevated')) {
+      const f2 = el('figure'); f2.style.marginTop = 'var(--d-block)';
+      const s2 = el('div', 'stage'); s2.style.cssText = 'min-height:160px;display:grid;place-items:center;background:var(--ed-photo-dark);background-size:cover;background-position:center';
+      s2.append(live({ label: 'Save', Color: 'Elevated', items: [] }));
+      const cp = el('figcaption', 'cap'); cp.innerHTML = '<span class="text-heading-xs-strong">Elevated</span><p class="text-body-md">' + COLOR_USE.Elevated + ' White, with a lift.</p>';
+      f2.append(s2, cp); out.push(f2);
+    }
+    put('styles', out);
+  }
+  function stylesOld() {
     put('styles', colors().map((c, i) => {
       const fig = el('figure'); if (i) fig.style.marginTop = 'var(--d-block)';
       const hd = el('div', 'sub near'); hd.innerHTML = '<h3 class="text-heading-md-strong">' + c + '</h3><p class="text-body-md">' + COLOR_USE[c] + '</p>'; hd.style.marginBottom = 'var(--space-16)';
@@ -183,15 +209,19 @@ export function mountSplitButtonPage(host) {
     const t = el('div'); t.append(el('div', 'text-body-md-strong', 'Launch plan'), el('div', 'text-body-sm mut', 'Edited 2 minutes ago'));
     const said = (w) => () => { note.textContent = w; };
     top.append(t, quiet(sb({ label: 'Share', Color: nc, Style: 'Outline', Size: sm, onClick: said('Shared with the team.'), items: [{ label: 'Copy link', icon: 'Link', onSelect: said('Link copied.') }, { label: 'Share as PDF', icon: 'FileText', onSelect: said('Preparing the PDF…') }] })));
-    const body = el('div'); body.style.cssText = 'display:flex;flex-direction:column;gap:var(--space-8);margin-top:var(--space-16)';
-    [100, 88, 94].forEach((w) => { const l = el('div'); l.style.cssText = 'height:var(--space-8);border-radius:var(--radius-full);background:var(--background-neutral-subtle);width:' + w + '%'; l.setAttribute('aria-hidden', 'true'); body.appendChild(l); });
-    put('sCard', K.card(null, K.stack(top, body, note), { Padding: 'Small', Header: false }));
-    const head = el('div', 'ed-head'); head.append(el('div', 'text-heading-md-strong', 'New message'), el('div', 'text-body-md mut', 'To: Design team'));
-    const msg = el('p', 'text-body-md', 'The review moves to Thursday at 10:00. Same room.'); msg.style.cssText = 'padding:var(--space-16);border-radius:var(--radius-md);background:var(--background-neutral-subtle);margin:var(--space-16) 0';
-    const pn = el('p', 'text-body-sm mut'); pn.setAttribute('role', 'status'); pn.style.marginTop = 'var(--space-12)';
-    const row = el('div'); row.style.cssText = 'display:flex;justify-content:flex-end';
+    // a document editor: its page header ends with a Small Neutral Share split, the document under it
+    const doc = el('div'); doc.style.cssText = 'display:grid;gap:var(--space-12)';
+    doc.append(el('div', 'text-heading-sm-strong', 'Launch plan'), el('p', 'text-body-md', 'The new site goes live on 12 May. Design signs off the pages by 2 May and copy by 5 May. After launch, each team owns its pages.'), el('p', 'text-body-md', 'Open questions: who answers the contact form in the first week, and whether the pricing page waits for the new plans.'), note);
+    const share = quiet(sb({ label: 'Share', Color: nc, Style: 'Outline', Size: sm, onClick: said('Shared with the team.'), items: [{ label: 'Copy link', icon: 'Link', onSelect: said('Link copied.') }, { label: 'Share as PDF', icon: 'FileText', onSelect: said('Preparing the PDF…') }] }));
+    void top; void t;
+    put('sCard', K.screen({ links: ['Home', 'Documents', 'Team'], current: 'Documents', crumbs: ['Documents', 'Launch plan'], title: 'Launch plan', sub: 'Saved · edited 2 minutes ago', actions: [share], main: K.card(null, doc, { Header: false }) }));
+    // a compose screen: to, subject and the message, Send pinned at the bottom
+    const head = el('div', 'ed-head'); head.append(el('div', 'text-heading-md-strong', 'New message'));
+    const form = K.stack(quiet(TextInput({ label: 'To', value: 'Design team' })), quiet(TextInput({ label: 'Subject', value: 'Review moves to Thursday' })), quiet(TextArea({ label: 'Message', value: 'The review moves to Thursday at 10:00. Same room, same agenda.' })));
+    const pn = el('p', 'text-body-sm mut'); pn.setAttribute('role', 'status');
+    const row = el('div', 'acts'); row.style.cssText = 'display:flex;justify-content:flex-end;align-items:center;gap:var(--space-12)'; row.append(pn);
     row.appendChild(quiet(sb({ label: 'Send', 'Leading Icon': true, '↳ Leading Icon': 'Send', onClick: () => { pn.textContent = 'Sent.'; }, items: [{ label: 'Send tomorrow morning', icon: 'Clock', onSelect: () => { pn.textContent = 'Will send tomorrow at 08:00.'; } }, { label: 'Choose a time', icon: 'CalendarClock', onSelect: () => { pn.textContent = 'Choose when to send…'; } }] })));
-    put('sPhone', K.phone(head, msg, row, pn));
+    put('sPhone', K.phone(head, form, row));
   }
 
   // ---------- how it's built ----------
@@ -252,7 +282,8 @@ export function mountSplitButtonPage(host) {
 
   const inState = (s, o = {}) => {
     const oo = Object.assign({ label: 'Save', State: s === 'Disabled' || s === 'Open' ? s : undefined, items: [] }, o), h = still(oo);
-    if (!/^(Enabled|Disabled|Open)$/.test(s)) rootOf(h).setAttribute(stateAttr(), K.attr(s));
+    // a split focus state is written as the export writes it: "Focus visible - Action" is data-state="focused-action"
+    if (!/^(Enabled|Disabled|Open)$/.test(s)) { rootOf(h).setAttribute(stateAttr(), K.attr(s.replace(/^(Focus visible|Keyboard focus)\b/, 'Focused'))); if (/^(Focus visible|Keyboard focus|Focused)/.test(s)) rootOf(h).setAttribute('data-focus-visible', ''); }
     return K.wake(h, () => sb(K.rest(oo)));
   };
   // the half a state is about: the menu's states read the chevron's half
@@ -271,7 +302,7 @@ export function mountSplitButtonPage(host) {
           const a = actOf(st.children[j]), lb = labelOf(a);
           let cr = '';
           if (lb && s !== 'Disabled') { const back = K.backOf(a); const rt = K.ratio(K.over(K.rgba(getComputedStyle(lb).color), back), back); cr = '<span class="text-body-sm" style="color:var(--d-muted)"><span class="' + (rt >= 4.5 ? 'pass' : 'fail') + ' text-body-sm-strong">' + rt.toFixed(1) + ':1</span> label</span>'; }
-          return '<div><span class="text-heading-xs-strong">' + s.replace(' - ', ', ').toLowerCase().replace(/^./, (x) => x.toUpperCase()) + '</span><p class="text-body-md">' + (STATE_NOTE[s] || '') + '</p>' + cr + '</div>';
+          return '<div><span class="text-heading-xs-strong">' + s.replace(' - ', ', ').toLowerCase().replace(/^./, (x) => x.toUpperCase()) + '</span><p class="text-body-md">' + (STATE_NOTE[s] || STATE_NOTE[s.replace(/^(Focus visible|Keyboard focus)/, 'Focused')] || '') + '</p>' + cr + '</div>';
         }).join('');
       };
       return fig;

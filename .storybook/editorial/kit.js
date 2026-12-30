@@ -4,7 +4,7 @@
 // textinput.js ...) adds only its guidance and what is particular to its component.
 // Nothing here knows a project: everything comes from the export loaded on the page.
 import { drawIllo } from './illo.js';
-import { fitPhoneLater } from './phonefit.js';
+import { fitPhoneLater, fitScreenLater } from './phonefit.js';
 import { render, attr, labelEl, components, drawIcon, iconNames } from '../../src/render.js';
 import { currentProject, currentTokensCss, figmaUrl, tokenName } from '../../src/project.js';
 import { codeName, codeValue } from '../../src/naming.js';
@@ -204,6 +204,15 @@ export function editorialKit(host) {
   };
   K.tokenOf = (el, prop, cmp) => {
     if (!el) return '';
+    // a fill is written as background-color (the base) + --ds-over (a see-through tint over it) since 2026-12-28, so a
+    // lookup of 'background' found nothing and every anatomy said "Fill none" (2026-12-30): read both, tint first
+    if (prop === 'background') {
+      const base = K.tokenOf(el, 'background-color'), over = getComputedStyle(el).getPropertyValue('--ds-over').trim();
+      let tint = '';
+      if (over && !/^(transparent|rgba\(0, 0, 0, 0\))$/.test(over)) for (const [sel, x] of rulesFor('--ds-over')) { let m = false; try { m = el.matches(sel); } catch (e) {} if (m && /var\(/.test(x)) tint = x; }
+      const both = [tint, base].filter(Boolean).join(', ');
+      if (both) return both;
+    }
     cmp = cmp || prop;
     const want = getComputedStyle(el).getPropertyValue(cmp), cands = [];
     for (const [sel, x] of rulesFor(prop)) { let m = false; try { m = el.matches(sel); } catch (e) {} if (m) cands.push(x); }
@@ -212,6 +221,21 @@ export function editorialKit(host) {
     let hit = '';
     for (let i = cands.length - 1; i >= 0 && !hit; i--) { PROBE.style.cssText = ''; PROBE.style.setProperty(prop, cands[i]); if (getComputedStyle(PROBE).getPropertyValue(cmp) === want) hit = cands[i]; }
     PROBE.remove();
+    // a line drawn over the layer's children sits on its ::after (the export's --stroke-over), so a field's border
+    // read as "none" (2026-12-30): add the ::after rule's value that this element's pseudo layer draws (a state shown
+    // through data-show matches no :focus-within rule, so the element's own state rules count, picked by what is drawn)
+    if (prop === 'box-shadow' && getComputedStyle(el, '::after').boxShadow !== 'none') {
+      let after = ''; const afters = [], drawn = getComputedStyle(el, '::after').boxShadow;
+      for (const [sel, x] of rulesFor(prop)) for (const part of sel.split(',')) {
+        const m = /^(.*)::after\s*$/.exec(part.trim()); if (!m) continue;
+        let ok = false; try { ok = el.matches(m[1]); } catch (e) {} if (!ok) ok = [...el.classList].some((c) => new RegExp('\\.' + c.replace(/[^\w-]/g, '') + '(?![\\w-])').test(m[1]));
+        if (ok && /var\(/.test(x)) afters.push(x);
+      }
+      el.parentNode.appendChild(PROBE);
+      for (let i = afters.length - 1; i >= 0 && !after; i--) { PROBE.style.cssText = ''; PROBE.style.boxShadow = afters[i]; if (getComputedStyle(PROBE).boxShadow === drawn) after = afters[i]; }
+      PROBE.remove(); if (!after) after = afters[afters.length - 1] || '';
+      if (after) return [hit, after].filter(Boolean).join(', ');
+    }
     return hit;
   };
   const tokName = (css) => { const n = tokenName(css); if (n) return n; const p = css.split('-'); return p.length <= 2 ? p.join('/') : p.slice(0, 2).join('/') + '/' + p.slice(2).join('-'); };
@@ -411,14 +435,53 @@ export function editorialKit(host) {
     const e = render(name, p, { tag: 'div' }); e.setAttribute('aria-hidden', 'true'); e.inert = true; e.dataset.device = name; return e; };
   K.browser = (...nodes) => { const f = document.createElement('div'); f.className = 'frame ui'; const bar = deviceBar('Browser bar'); if (bar) f.appendChild(bar);
     const b = document.createElement('div'); b.className = 'frame-body'; b.setAttribute('data-breakpoint', 'tablet'); b.append(...nodes.flat().filter(Boolean)); f.appendChild(b); return f; };
-  K.phone = (...nodes) => { const f = document.createElement('div'); f.className = 'frame device ui'; f.setAttribute('data-breakpoint', 'mobile');
+  // A phone is a whole app screen (2026-12-30: phones were 60-80% blank, an action floating mid-screen): a screen
+  //   with a title gets a top bar (back and more, the system's Ghost icon buttons, when the file has those icons); a
+  //   screen ending in its actions pins them to the bottom; any other screen ends with the file's Bottom navigation.
+  //   Pass { bar: false, tabs: false, pin: false } as the last argument to turn one off. Everything is read from the
+  //   loaded export, so another file draws its own parts.
+  K.phone = (...args) => { const opt = args.length && args[args.length - 1] && args[args.length - 1].constructor === Object ? args.pop() : {};
+    const nodes = args.flat().filter(Boolean);
+    const f = document.createElement('div'); f.className = 'frame device ui'; f.setAttribute('data-breakpoint', 'mobile');
     const st = deviceBar('Status bar', 'iOS'); if (st) f.appendChild(st);
-    const b = document.createElement('div'); b.className = 'frame-body'; b.append(...nodes.flat().filter(Boolean)); f.appendChild(b);
+    const b = document.createElement('div'); b.className = 'frame-body';
+    const head = nodes[0] && nodes[0].classList && nodes[0].classList.contains('ed-head');
+    if (head && opt.bar !== false && K.hasIcon('ChevronLeft')) {
+      const tb = document.createElement('div'); tb.className = 'phone-bar';
+      tb.append(K.iconBtnEl('ChevronLeft', 'Back'));
+      if (K.hasIcon(opt.more || 'Ellipsis')) tb.append(K.iconBtnEl(opt.more || 'Ellipsis', 'More'));
+      quiet(tb); b.append(tb);
+    }
+    b.append(...nodes);
+    const last = nodes[nodes.length - 1];
+    const pinned = opt.pin !== false && last && last.nodeType === 1 && (last.matches('.acts, .scr-formend, button, a[data-component]') || last.classList.contains('phone-pin'));
+    if (pinned) last.classList.add('phone-pin');
+    f.appendChild(b);
+    // { keyboard: 'Number pad' | 'Letters' }: the file's own Keyboard open at the foot, as while typing
+    const KB = opt.keyboard && K.comp('Keyboard');
+    if (KB) {
+      const V = KB.properties.variants, p = {};
+      if (V.Platform) p.Platform = V.Platform.values.includes('iOS') ? 'iOS' : V.Platform.default;
+      if (V.Layout && V.Layout.values.includes(opt.keyboard)) p.Layout = opt.keyboard;
+      const kb = render('Keyboard', p, { tag: 'div' }); kb.classList.add('phone-kb'); kb.setAttribute('aria-hidden', 'true'); kb.inert = true; f.appendChild(kb);
+    }
+    // a website (its own Navigation bar on top) has no app tab bar
+    const site = nodes.some((n) => n.nodeType === 1 && (n.matches('header, [class^="navigation-bar"]') || n.querySelector('header, [class^="navigation-bar"]')));
+    if (!KB && !pinned && !site && opt.tabs !== false && K.comp('Bottom navigation')) {
+      const BN = K.comp('Bottom navigation'), V = BN.properties.variants, p = {};
+      if (V.Style) p.Style = V.Style.values.includes('Attached') ? 'Attached' : V.Style.default;
+      for (const k of ['Home indicator', 'Fade']) if (k in BN.properties.booleans) p[k] = false;
+      // { tab: n }: the screen belongs to the nth item (Item 1 is current in Figma's own default)
+      const nested = opt.tab > 1 ? { 'Item 1': { Current: 'False' }, ['Item ' + opt.tab]: { Current: 'True' } } : undefined;
+      const nav = render('Bottom navigation', p, { tag: 'nav', nested }); nav.classList.add('phone-tabs'); nav.setAttribute('aria-label', 'Main'); quiet(nav); f.appendChild(nav);
+    }
     // a real screen: as wide as the iOS Status bar is drawn in Figma, the Mobile layout height, the Home indicator at its
     // foot; shown whole and scaled down (fitPhone), what doesn't fit the screen is below the fold
     const sb = K.comp('Status bar'), v = sb && (sb.variants || []).find((x) => x.frame && x.properties && x.properties.Platform === 'iOS') || (sb && (sb.variants || [])[0]);
     if (v && v.frame) f.style.setProperty('--phone-w', v.frame.w + 'px');
     const hi = deviceBar('Home indicator', 'iOS'); if (hi) { hi.classList.add('phone-home'); f.appendChild(hi); }
+    // under an open keyboard the home indicator sits on the keyboard's own colour, as on a phone
+    const kbEl = f.querySelector(':scope > .phone-kb'); if (hi && kbEl) requestAnimationFrame(() => { const bg = [kbEl, ...kbEl.querySelectorAll('*')].map((e) => getComputedStyle(e).backgroundColor).find((c) => c && !/rgba\(0, 0, 0, 0\)|transparent/.test(c)); if (bg) hi.style.background = bg; });
     return fitPhoneLater(f); };
   // K.card(header, content, o): the system's Card (header = the Card header's own properties); a scene's panels and
   //   summaries are always this, never a drawn box. K.stack(...nodes): a column for a card's content (a form, lines)
@@ -479,7 +542,9 @@ export function editorialKit(host) {
     const grid = mk('div', 'scr-grid');
     const main = mk('div', 'scr-main' + (o.side ? '' : ' full')); main.append(...nodes(o.main)); grid.append(main);
     if (o.side) { const sd = mk('div', 'scr-side'); sd.append(...nodes(o.side)); grid.append(sd); }
-    page.append(grid); f.append(page); quiet(f); return f;
+    page.append(grid); f.append(page); quiet(f);
+    // drawn at a desktop's width and scaled into a narrower column; a pinned smaller breakpoint keeps its own width
+    return o.breakpoint && o.breakpoint !== 'desktop' ? f : fitScreenLater(f);
   };
   // K.formEnd(...buttons): a form's actions, at the end of the form's own column (never centred in the window)
   K.formEnd = (...b) => { const d = document.createElement('div'); d.className = 'scr-formend'; d.append(...b.flat().filter(Boolean)); return d; };

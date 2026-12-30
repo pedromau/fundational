@@ -19,7 +19,8 @@ export const WHICH = [
   ['Inline message', 'About one part of the page, shown where it applies.'],
   ['Modal', 'A decision that has to be made before going on.'],
 ];
-export const STYLE_ORDER = ['Elevated', 'Soft', 'Moderate', 'Outline', 'Strong', 'Bare'];
+// by emphasis: the quietest fill first, then the bordered and bare ones (Soft / Strong are the names before 2026-12-22)
+export const STYLE_ORDER = ['Elevated', 'Subtle', 'Soft', 'Moderate', 'Solid', 'Strong', 'Outline', 'Bare'];
 const cap1 = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
 export function messageKit(K, cfg) {
@@ -85,7 +86,8 @@ export function messageKit(K, cfg) {
       g.append(el('span', 'text-body-sm', cap1(i)));
       S.forEach((s) => {
         const d = el('span'); g.append(d);
-        const r = pic(Object.assign({ intent: i, Style: s, title: '', actions: [], dismiss: false }, sample, { title: '', actions: [], dismiss: false }));
+        // sample may be a function of the intent, so each says something that fits it
+        const r = pic(Object.assign({ intent: i, Style: s, title: '', actions: [], dismiss: false }, typeof sample === 'function' ? sample(i) : sample, { title: '', actions: [], dismiss: false }));
         r.classList.add('msgmini'); d.append(r);
         const m = parts(r).message;
         if (!m) return;

@@ -35,3 +35,33 @@ export function fitPhoneLater(screen, show = 320) {
   queueMicrotask(go);
   return screen;
 }
+
+// fitScreenLater(frame, w): a desktop screen is drawn at a desktop's width at least (w, the Desktop breakpoint) and shown
+// scaled down when its column is narrower, so a scene beside a phone keeps its desktop layout instead of stacking into
+// a tall tablet column (2026-12-30). A wider column draws it at the column's width, unscaled.
+export function fitScreenLater(frame, w = 1040) {
+  let n = 0;
+  const wrap = () => {
+    const box = document.createElement('div'); box.className = 'screen-fit';
+    frame.parentNode.insertBefore(box, frame); box.append(frame);
+    const fit = () => {
+      const W = box.clientWidth; if (!W) return;
+      const s = W >= w ? 1 : W / w;
+      frame.style.width = (s === 1 ? W : w) + 'px';
+      frame.style.transform = s === 1 ? '' : 'scale(' + s + ')';
+      // the box stretches with its stage (a phone beside it may be taller) and is never shorter than the screen; the screen
+      // fills the box, so it reaches the stage's foot without holding the stage open
+      frame.style.minHeight = '';
+      box.style.minHeight = frame.offsetHeight * s + 'px';
+      if (box.clientHeight > frame.offsetHeight * s + 1) frame.style.minHeight = box.clientHeight / s + 'px';
+      box.style.setProperty('--s', s);
+    };
+    const ro = new ResizeObserver(fit); ro.observe(box); ro.observe(frame); if (box.parentElement) ro.observe(box.parentElement); fit();
+  };
+  const go = () => {
+    if (frame.parentNode && !frame.parentNode.classList?.contains('screen-fit')) return wrap();
+    if (!frame.parentNode && n++ < 600) requestAnimationFrame(go);
+  };
+  queueMicrotask(go);
+  return frame;
+}
