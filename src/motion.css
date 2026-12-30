@@ -1,0 +1,85 @@
+/*
+  Motion: how every component moves between states (2026-12-04: "interactions should not be abrupt"). Figma has no
+  motion values, so the code library defines them once, for every project. No colours or sizes here: only time and easing.
+
+  - State changes (hover, press, focus, selected, error...): colours, borders, shadows and opacity ease, fast.
+  - Pressing a button-like control shrinks it slightly.
+  - Panels that open (a list, a calendar, a menu) fade in, slide a few pixels and grow from 98%: motion.js.
+  - People who asked their system to reduce motion get every change at once.
+*/
+/* fallbacks: since 2026-12-17 the durations and easings are Figma variables (motion/duration/*, motion/ease/*), exported to
+   tokens.css, which wins (these have no specificity) */
+:where(:root) {
+  --motion-duration-fast: 120ms;      /* hover, press, focus, colour changes */
+  --motion-duration-medium: 180ms;    /* a panel opening */
+  --motion-duration-slow: 280ms;      /* larger surfaces: a dialog, a drawer, a section expanding */
+  --motion-ease-standard: cubic-bezier(0.2, 0, 0, 1);   /* moving between two states */
+  --motion-ease-spring: cubic-bezier(0.34, 1.36, 0.64, 1);   /* a small overshoot that settles: a chevron folding, a disclosure turning */
+  --motion-duration-fold: 260ms;     /* a chevron folding into its other direction */
+  --motion-ease-enter: cubic-bezier(0, 0, 0, 1);        /* arriving: fast start, soft landing */
+  --motion-ease-exit: cubic-bezier(0.3, 0, 1, 1);       /* leaving: quick, out of the way */
+  /* a real spring (phase B, 2026-12-14): stiffness 500, damping 36, mass 1, sampled; it settles in 400 ms with a 1.3%
+     overshoot, the calm kind Apple uses for sheets and stacks. For things that travel: toasts restacking, a sheet arriving,
+     a dialog landing. Browsers without linear() get the enter curve (motion.js springEase) */
+  --motion-duration-spring: 400ms;
+  --motion-ease-spring-soft: cubic-bezier(0, 0, 0, 1);
+}
+@supports (transition-timing-function: linear(0, 1)) {
+  :where(:root) { --motion-ease-spring-soft: linear(0, 0.063, 0.198, 0.357, 0.503, 0.641, 0.753, 0.84, 0.901, 0.947, 0.977, 0.996, 1.006, 1.011, 1.013, 1.012, 1.011, 1.009, 1.007, 1.005, 1.003, 1.002, 1.001, 1.001, 1); }
+}
+
+/* every component and its layers: state changes ease instead of switching (zero specificity: the exported CSS still decides
+   what the states look like) */
+:where([data-component], [data-layer]) {
+  transition-property: background-color, --ds-over, color, border-color, box-shadow, opacity, transform, fill, stroke;
+  transition-duration: var(--motion-duration-fast);
+  transition-timing-function: var(--motion-ease-standard);
+}
+/* a line drawn above the children (a clipping frame whose content reaches its edge: a Card's photo, a field's tags) lives
+   on ::after: it eases too */
+:where([data-component], [data-layer])::after {
+  transition: box-shadow var(--motion-duration-fast) var(--motion-ease-standard);
+}
+
+/* a button shrinks a little while pressed (back 2026-12-08: "the split button cannot have the scaling, but all the
+   rest could"): on buttons, icon buttons, menu buttons, toggles, chips and the floating action button. Never where parts
+   touch: a group's joined buttons, the Split button's halves, a Joined toggle group, the Segmented control (2026-12-07 the
+   shrink pulled those apart and showed their edges); nor inside a field (its own round highlight answers the press). */
+:is(.button-text-button-brand, .button-text-button-neutral, .button-text-button-danger, .button-text-button-accent, .button-text-button-inverse, .button-text-button-elevated, .button-text-button-glass,
+    .button-icon-button-brand, .button-icon-button-neutral, .button-icon-button-danger, .button-icon-button-accent, .button-icon-button-inverse, .button-icon-button-elevated, .button-icon-button-glass,
+    .menu-button-brand, .menu-button-neutral, .toggle-button-text, .toggle-button-icon, .chip-filter, .chip-input, .chip-suggestion, .floating-action-button):active:not(:disabled, [aria-disabled="true"], .button-group *, [class*="split-button"] *, .toggle-button-group *, .segmented-control *, .field-action, .field-action *) {
+  transform: scale(0.97);
+}
+/* the pressed colour shows at once (2026-12-07: "I just see the button scaling"): a 120 ms fade lasted as long as the
+   click, so the colour arrived as the button was let go. Its layers too; the release still eases back */
+:where(button, [role="button"], a[class]):active:not(:disabled, [aria-disabled="true"]),
+:where(button, [role="button"], a[class]):active:not(:disabled, [aria-disabled="true"]) :where([data-layer]) {
+  transition-property: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:root { --motion-duration-fast: 0ms; --motion-duration-medium: 0ms; --motion-duration-slow: 0ms; --motion-duration-fold: 0ms; --motion-duration-spring: 0ms; }
+  :where(button, [role="button"], a[class]):active { transform: none; }
+}
+
+/* ── chevrons (2026-12-17): each holds both directions; the one it points shows. When a list-opening control opens (its chevron marked data-chevron="flip") the two cross over in one medium step: the old one shrinks away in the first part, the new one grows in
+   after it, never both at once. A field's chevron stays still (below). One that a redraw replaces (Accordion, Tree)
+   fades in instead (motion.js turnFrom). ── */
+.ds-chev polyline { transform-box: fill-box; transform-origin: center; }
+.ds-chev .ds-chev-up, .ds-chev.is-up .ds-chev-dn,
+:is([aria-expanded="true"] [data-chevron="flip"], [data-open="true"] [data-chevron="flip"], [data-chevron="flip"][data-open="true"]) .ds-chev:not(.is-up) .ds-chev-dn,
+:is([aria-expanded="true"] [data-chevron="flip"], [data-open="true"] [data-chevron="flip"], [data-chevron="flip"][data-open="true"]) .ds-chev.is-up .ds-chev-up {
+  opacity: 0; transform: scale(0.6);
+  transition: opacity calc(var(--motion-duration-medium) * 0.45) var(--motion-ease-exit), transform calc(var(--motion-duration-medium) * 0.45) var(--motion-ease-exit);
+}
+.ds-chev .ds-chev-dn, .ds-chev.is-up .ds-chev-up,
+:is([aria-expanded="true"] [data-chevron="flip"], [data-open="true"] [data-chevron="flip"], [data-chevron="flip"][data-open="true"]) .ds-chev:not(.is-up) .ds-chev-up,
+:is([aria-expanded="true"] [data-chevron="flip"], [data-open="true"] [data-chevron="flip"], [data-chevron="flip"][data-open="true"]) .ds-chev.is-up .ds-chev-dn {
+  opacity: 1; transform: none;
+  transition: opacity calc(var(--motion-duration-medium) * 0.55) var(--motion-ease-standard) calc(var(--motion-duration-medium) * 0.45), transform calc(var(--motion-duration-medium) * 0.55) var(--motion-ease-standard) calc(var(--motion-duration-medium) * 0.45);
+}
+@media (prefers-reduced-motion: reduce) { .ds-chev polyline { transition: none !important; } }
+/* a field's chevron (Select, Combobox, Multi-select, Phone input, a Prefix / Suffix picker) never moves and always points
+   down (2026-12-14: the fold looked junior); the list opening under the field is the feedback, as in Radix and Apple */
+[data-chevron="still"] svg { rotate: none !important; transition: none !important; }
+[data-chevron="still"] .ds-chev polyline { transition: none !important; }

@@ -1,0 +1,58 @@
+{
+  "name": "fundational",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "A starter that builds components on the design system exported from Figma by Fundational.",
+  "scripts": {
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build",
+    "add-project": "node scripts/add-project.mjs",
+    "make-stories": "node scripts/make-stories.mjs",
+    "check-sync": "node scripts/check-sync.mjs",
+    "code-connect": "node scripts/make-code-connect.mjs",
+    "proof": "node scripts/proof.cjs",
+    "make-api": "node scripts/make-api.mjs",
+    "check-adapters": "node scripts/check-adapters.cjs",
+    "check-docs": "node scripts/check-docs.cjs",
+    "check-codegen": "node scripts/check-codegen.cjs"
+  },
+  "devDependencies": {
+    "@figma/code-connect": "^2.1.1",
+    "@storybook/addon-docs": "^10.6.4",
+    "@storybook/html-vite": "^10.6.4",
+    "puppeteer-core": "^24.43.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "storybook": "^10.6.4",
+    "vite": "^8.3.5",
+    "vue": "^3.5.47"
+  },
+  "dependencies": {
+    "echarts": "^6.1.0",
+    "flag-icons": "^7.6.0"
+  },
+  "exports": {
+    ".": "./src/index.js",
+    "./react": "./src/react.js",
+    "./vue": "./src/vue.js",
+    "./naming": "./src/naming.js",
+    "./motion": "./src/motion.js"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18",
+    "vue": ">=3.3"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "react-dom": {
+      "optional": true
+    },
+    "vue": {
+      "optional": true
+    }
+  }
+}

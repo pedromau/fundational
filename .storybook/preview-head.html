@@ -1,0 +1,207 @@
+<!-- Fonts are loaded by src/project.js from the project's tokens (Google Fonts). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* the docs frame is set in the project's fonts (2026-12-29: the Patterns and Developers pages were still Inter while
+     every component page used the brand's); Inter only until the project's fonts load */
+  :root { --doc-font: var(--typography-font-family-body, "Inter"), system-ui, sans-serif; --doc-font-head: var(--typography-font-family-heading, var(--typography-font-family-body, "Inter")), system-ui, sans-serif; }
+  /* the docs page's own colours, light and dark (2026-12-06: in dark mode only the examples turned dark) */
+  :root { --doc-bg: var(--surface-canvas, #f6f7f9); --doc-surface: #ffffff; --doc-text: #3d4450; --doc-heading: #111827; --doc-muted: #5b6472; --doc-border: #e4e7eb; --doc-hover: #f2f4f6; --doc-code-bg: #eceef2; --doc-type: #7c3aed; }
+  html[data-theme="dark"] { --doc-bg: var(--surface-canvas, #0a0a0a); --doc-surface: #161616; --doc-text: #c9cbcd; --doc-heading: #f2f3f4; --doc-muted: #9a9ea3; --doc-border: #2c2d2f; --doc-hover: #1f2022; --doc-code-bg: #232427; --doc-type: #b89cff; }   /* neutral greys, no navy cast against the projects' warm or cool pages; the example boxes keep a visible edge (2026-12-07) */
+  html[data-theme="dark"] body, html[data-theme="dark"] .sbdocs.sbdocs-wrapper { background: var(--doc-bg); }
+  /* the page's scrollbars in the system's colours (2026-12-17: "the scroll bar has a weird color"): the browser drew
+     its own grey bar and white track beside the brand's canvas. Thin, the neutral see-through tint on a clear track,
+     light or dark with the theme. */
+  html, body, .ds-ed, .ds-ed * { scrollbar-width: thin; scrollbar-color: var(--background-neutral-alpha-pressed, rgba(0,0,0,.2)) transparent; }
+  html { background: var(--doc-bg); }
+
+  /* The docs pages: the catalogue's own calm frame (the project's fonts, greys), so each project's components are what stands out.
+     The live examples sit on a stage drawn with the project's own page colour, so light and dark show true. */
+  .sbdocs.sbdocs-wrapper { background: var(--doc-bg); padding: 56px 48px 96px; font-family: var(--doc-font); }
+  .sbdocs.sbdocs-content { max-width: 1080px; }
+  /* The page's own text rules stop at the edge of every example (2026-12-12: wrong colours in dark mode, wrong sizes
+     and spacing in the examples): `.sbdocs-content p` outweighed the project's text style classes, so an example's text
+     took 15 px and the page's grey. X = an example: the decorator's stages, a canvas, any component. */
+  .sbdocs-content { color: var(--doc-text); font-size: 15px; line-height: 1.65; }
+  .sbdocs-content :is(p, li):not(:where(.ds-docs-stage, .ds-story-stage, .ds-canvas, [data-component], .ds-ed) *) { color: var(--doc-text); font-size: 15px; line-height: 1.65; }
+  /* the page's own links in its colours (Storybook's blue was 4.1:1 on the dark page) */
+  .sbdocs-content a:not(:where(.ds-docs-stage, .ds-story-stage, .ds-canvas, [data-component], .ds-ed) *) { color: var(--doc-heading); text-decoration: underline; text-underline-offset: 2px; }
+  .sbdocs-content a:not(:where(.ds-docs-stage, .ds-story-stage, .ds-canvas, [data-component], .ds-ed) *):hover { text-decoration-thickness: 2px; }
+  /* inside an example the project's own body text is the starting point, not the page's */
+  .ds-docs-stage, .ds-story-stage { color: var(--foreground-neutral-default); font-family: var(--typography-font-family-body), system-ui, sans-serif; font-size: var(--typography-font-size-body-md); line-height: var(--typography-line-height-body-md); letter-spacing: var(--typography-letter-spacing-body-md); }
+  .sbdocs-content h1.sbdocs-title { font: 700 44px/1.1 var(--doc-font-head); letter-spacing: -0.025em; color: var(--doc-heading); margin: 0 0 12px; }
+  /* the page's own headings only: an example's real headings (Section header, Pricing card ...) keep their styles (review 2026-12-07) */
+  .sbdocs-content h2:not(:where(.ds-canvas, .ds-ed) *) { font: 650 22px/1.3 var(--doc-font-head) !important; letter-spacing: -0.01em; color: var(--doc-heading) !important; border: 0 !important; border-top: 1px solid var(--doc-border) !important; padding: 40px 0 0 !important; margin: 48px 0 16px !important; }
+  .sbdocs-content h3:not(:where(.ds-canvas, .ds-ed) *):not(.ds-tile-title) { font: 600 17px/1.4 var(--doc-font-head) !important; color: var(--doc-heading) !important; margin: 40px 0 12px !important; }
+  .sbdocs-content strong:not(:where(.ds-docs-stage, .ds-story-stage, .ds-canvas, [data-component], .ds-ed) *) { color: var(--doc-heading); font-weight: 600; }
+  .sbdocs-content ul:not(:where(.ds-docs-stage, .ds-story-stage, .ds-canvas, [data-component], .ds-ed) *) { padding-left: 20px; }
+  .sbdocs-content li:not(:where(.ds-docs-stage, .ds-story-stage, .ds-canvas, [data-component], .ds-ed) *) + li { margin-top: 4px; }
+  .sbdocs-content :not(pre) > code:not(:where(.ds-docs-stage, .ds-story-stage, .ds-canvas, [data-component], .ds-ed) *) { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 0.86em; background: var(--doc-code-bg); border: 0; border-radius: 6px; padding: 2px 6px; color: var(--doc-heading); }
+  .sbdocs-content pre:not(.ds-ed *), .sbdocs-content .docblock-source { border-radius: 12px !important; border: 1px solid var(--doc-border) !important; box-shadow: none !important; }
+  .sbdocs-content pre:not(.ds-ed *) code, .sbdocs-content .docblock-source code { font-family: "JetBrains Mono", ui-monospace, monospace !important; font-size: 13px !important; }
+
+  /* the lead and the facts under the title (docs.js writes them) */
+  /* the page's own text is the project's body font everywhere: Storybook's default (Nunito Sans) reached every element
+     without its own font (the lead, the Proof labels); the examples keep their own text styles */
+  .ds-docs :where(p, li, span, td, th, summary, label, a, strong, em, h1, h2, h3, h4, div):not(:where(.ds-docs-stage, .ds-docs-stage *, .ds-codeblock *, .ds-code-pre, .ds-code-pre *, code)) { font-family: var(--doc-font) !important; }
+  .ds-lead { font-size: 19px !important; line-height: 1.55 !important; color: var(--doc-muted) !important; max-width: 720px; margin: 0 0 20px !important; }
+  .ds-facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; }
+  .ds-facts span { font: 500 12px/1 var(--doc-font); color: var(--doc-muted); background: var(--doc-surface); border: 1px solid var(--doc-border); border-radius: 999px; padding: 7px 12px; }
+  .ds-facts span:first-child { background: var(--doc-heading); border-color: var(--doc-heading); color: var(--doc-surface); }
+
+  /* live examples: a stage on the project's page colour, a faint dot grid, generous room */
+  .sbdocs-content .sbdocs-preview { border-radius: 16px !important; border: 1px solid var(--doc-border) !important; box-shadow: 0 1px 2px rgba(17, 24, 39, 0.04) !important; overflow: hidden; margin: 20px 0 32px !important; background: var(--doc-surface); }
+  .sbdocs-content .docs-story { background-color: var(--surface-page) !important; background-image: none !important; }   /* calm, no dot grid (reUI) */
+  /* the room around an example is the decorator's .ds-docs-stage (padding here broke Storybook's height: examples were cut) */
+  .ds-docs-stage { padding: 48px; }
+  .ds-docs-stage.ds-full { padding: 32px 0; }
+  .sbdocs-content .sbdocs-preview-actions { border-top: 1px solid var(--doc-border); }
+
+  /* the properties table */
+  .sbdocs-content .docblock-argstable { border-radius: 12px !important; overflow: hidden; }
+  .sbdocs-content .docblock-argstable-head th { font: 600 12px/1 var(--doc-font) !important; color: var(--doc-muted) !important; letter-spacing: 0.02em; }
+
+  /* the stage of a single story (Story view), drawn with the project's colours */
+  .ds-story-stage { min-height: calc(100vh - 2rem); padding: 40px; box-sizing: border-box; background-color: var(--surface-page); border-radius: 12px; }
+
+  /* ── the redone pages (pilot 2026-12-06, after reUI) ── */
+  .ds-v2 .ds-lead { margin-bottom: 32px !important; }
+  /* Proof (2026-12-07, after Ingot UI): three quiet facts under the lead, the gaps folded away */
+  .ds-proof { margin: -12px 0 32px !important; }   /* full width, like the example under it; Storybook resets margins, hence !important */
+  .ds-proof-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--doc-border); border-radius: 10px; background: var(--doc-surface); }
+  .ds-proof-fact { display: flex; flex-direction: column; gap: 2px; padding: 12px 16px; min-width: 0; }
+  .ds-proof-fact + .ds-proof-fact { border-left: 1px solid var(--doc-border); }
+  .ds-proof-label { font: 500 12px/16px var(--doc-font); color: var(--doc-muted); }
+  .ds-proof-fact strong { font: 600 18px/24px var(--doc-font); color: var(--doc-heading); font-variant-numeric: tabular-nums; }
+  .ds-proof-fact strong.is-ok { color: #15803d; }
+  html[data-theme="dark"] .ds-proof-fact strong.is-ok { color: #4ade80; }
+  .ds-proof-fact span:last-child { font: 400 13px/18px var(--doc-font); color: var(--doc-muted); overflow-wrap: anywhere; }
+  .ds-proof-gaps { margin-top: 8px; font: 400 14px/20px var(--doc-font); color: var(--doc-text); }
+  .ds-proof-gaps summary { cursor: pointer; color: var(--doc-muted); width: max-content; padding: 4px 0; }
+  .ds-proof-gaps summary:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; border-radius: 4px; }
+  .ds-proof-gaps ul { margin: 4px 0 0; padding-left: 20px; }
+  .ds-proof-gaps code { font-size: 12px; background: var(--doc-code-bg); padding: 1px 4px; border-radius: 4px; overflow-wrap: anywhere; }
+  .ds-proof-none { font: 400 13px/18px var(--doc-font); color: var(--doc-muted); margin: -16px 0 24px; }
+  @media (max-width: 640px) { .ds-proof-facts { grid-template-columns: 1fr; } .ds-proof-fact + .ds-proof-fact { border-left: 0; border-top: 1px solid var(--doc-border); } }
+  /* the overview: the component at its real width, centred in a large calm tile */
+  .ds-v2 .ds-overview .sbdocs-preview { margin: 0 0 8px !important; }
+  .ds-v2 .ds-canvas-lg .ds-docs-stage { min-height: 280px; }
+  /* every example centred in its tile; the stage keeps the room a menu or a calendar needs below its field */
+  .ds-v2 .ds-docs-stage { display: flex; align-items: center; justify-content: center; min-height: 240px; box-sizing: border-box; padding: 40px 32px; }
+  .ds-v2 .ds-docs-stage > * { max-width: 100%; }
+  .ds-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; margin-top: 8px; }
+  /* each tile is four rows shared with its neighbour (title, caption, example, actions): a two-line caption no longer
+     pushes its example below the one beside it (2026-12-07) */
+  .ds-tile { min-width: 0; display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; margin-bottom: 32px; }
+  .ds-tile > .ds-canvas, .ds-tile > .sbdocs-preview { align-self: stretch; }
+  .ds-tile { grid-template-columns: minmax(0, 1fr); }
+  .ds-tile > * { min-width: 0; max-width: 100%; box-sizing: border-box; }
+  /* the stage takes the box's rounded corners (the box no longer clips, so a list can open past it) */
+  .ds-v2 .ds-docs-stage { border-radius: 11px; }
+  .ds-canvas .docs-story, .ds-canvas .docs-story > div, .ds-canvas .innerZoomElementWrapper, .ds-canvas .innerZoomElementWrapper > div { border-radius: 11px; }
+  /* tiles in a row are one height (reUI): the preview grows, the example stays centred in it */
+  .ds-tile .sbdocs-preview { display: flex; flex-direction: column; }
+  .ds-tile .sbdocs-preview > .docs-story { flex: 1; display: flex; flex-direction: column; }
+  .ds-tile .sbdocs-preview > .docs-story > div { flex: 1; display: flex; flex-direction: column; }
+  .ds-tile .sbdocs-preview > .docs-story > div > * { flex: 1; display: flex; flex-direction: column; }
+  .ds-tile .innerZoomElementWrapper *:has(.ds-docs-stage) { flex: 1; display: flex; flex-direction: column; }
+  .ds-tile .ds-docs-stage { flex: 1; }
+  .ds-tile.ds-wide { grid-column: 1 / -1; }
+  .ds-tile .sbdocs-preview { margin: 12px 0 0 !important; }
+  .sbdocs-content h3.ds-tile-title { margin: 0 !important; font: 600 15px/1.4 var(--doc-font-head) !important; color: var(--doc-heading) !important; }
+  .ds-tile-cap { margin: 2px 0 0 !important; font-size: 14px !important; line-height: 1.5 !important; color: var(--doc-muted) !important; }
+  @media (max-width: 900px) { .ds-tiles { grid-template-columns: 1fr; } }
+  /* narrow screens: the example's column shrinks to the tile, the page and stage keep less margin */
+  .ds-v2 .ds-docs-stage { width: 100%; min-width: 0; }
+  .ds-v2 .innerZoomElementWrapper *:has(.ds-docs-stage) { min-width: 0; max-width: 100%; }
+  .ds-v2 .docs-story > div, .ds-v2 .innerZoomElementWrapper { min-width: 0 !important; max-width: 100%; }
+  @media (max-width: 600px) {
+    .sbdocs.sbdocs-wrapper { padding: 32px 16px 64px !important; }
+    .ds-v2 .ds-docs-stage { padding: 24px 16px; min-height: 200px; }
+    .sbdocs-content h1.sbdocs-title { font-size: 34px !important; }
+  }
+  /* the API table: the code's names first, Figma's beside them */
+  .ds-api { border: 1px solid var(--doc-border); border-radius: 12px; overflow: hidden; background: var(--doc-surface); margin-top: 16px; }
+  .ds-api table { width: 100%; border-collapse: collapse; margin: 0 !important; display: table !important; }
+  .ds-api th { text-align: left; font: 600 12px/1 var(--doc-font); color: var(--doc-muted); letter-spacing: 0.02em; padding: 14px 16px; background: var(--doc-hover); border: 0 !important; border-bottom: 1px solid var(--doc-border) !important; }
+  .ds-api td { vertical-align: top; padding: 14px 16px; font-size: 14px; line-height: 1.5; border: 0 !important; border-bottom: 1px solid var(--doc-border) !important; background: var(--doc-surface) !important; }
+  .ds-api tr:last-child td { border-bottom: 0 !important; }
+  .ds-api tr { background: var(--doc-surface) !important; border: 0 !important; }
+  .ds-api td:first-child { white-space: nowrap; width: 1%; }
+  .ds-api td:nth-child(3) { white-space: nowrap; }
+  .ds-api .ds-type { font: 500 12.5px/1.5 "JetBrains Mono", ui-monospace, monospace; color: var(--doc-type); }
+  .ds-api .ds-figma { color: var(--doc-muted); font-size: 13px; }
+  @media (max-width: 640px) {   /* a phone: one card per property, each value with its label */
+    .ds-api table, .ds-api tbody, .ds-api tr, .ds-api td { display: block !important; width: auto !important; }
+    .ds-api thead { display: none; }
+    .ds-api tr { padding: 12px 16px; border-bottom: 1px solid var(--doc-border) !important; }
+    .ds-api tr:last-child { border-bottom: 0 !important; }
+    .ds-api td { padding: 2px 0 !important; border: 0 !important; white-space: normal !important; display: grid !important; grid-template-columns: 96px minmax(0, 1fr); gap: 8px; }
+    .ds-api td::before { content: attr(data-label); font: 600 12px/1.6 var(--doc-font); color: var(--doc-muted); }
+    .ds-api td:first-child { padding-bottom: 6px !important; }
+    .ds-api code { overflow-wrap: anywhere; }
+  }
+  .ds-note { color: var(--doc-muted) !important; }
+  .ds-variants { margin-top: 8px; }
+  .ds-variants > summary { cursor: pointer; font: 600 14px/1 var(--doc-font); color: var(--doc-heading); padding: 14px 16px; border: 1px solid var(--doc-border); border-radius: 10px; background: var(--doc-surface); list-style: none; display: inline-block; }
+  .ds-variants > summary::-webkit-details-marker { display: none; }
+  .ds-variants[open] > summary { margin-bottom: 16px; }
+
+  /* the markdown tables (keyboard tables) in the page's colours */
+  /* (a table inside an example, the Table component, keeps its own look: these are the page's markdown tables only) */
+  .sbdocs-content table:not(.ds-api table):not(:where(.ds-docs-stage, .ds-story-stage, .ds-canvas, [data-component], .ds-ed) *) { border-collapse: collapse; }
+  .sbdocs-content table:not(:where(.ds-docs-stage, .ds-story-stage, .ds-canvas, [data-component], .ds-ed) *) tr { background: var(--doc-surface) !important; border-color: var(--doc-border) !important; }
+  .sbdocs-content table:not(:where(.ds-docs-stage, .ds-story-stage, .ds-canvas, [data-component], .ds-ed) *) :is(th, td) { color: var(--doc-text) !important; border-color: var(--doc-border) !important; background: transparent !important; }
+  .sbdocs-content table:not(:where(.ds-docs-stage, .ds-story-stage, .ds-canvas, [data-component], .ds-ed) *) th { color: var(--doc-heading) !important; text-align: left !important; }
+  /* the keyboard tables look like the API table (2026-12-07: centred headers, square corners) */
+  .ds-v2 .sbdocs-content table:not(.ds-api table):not(:where(.ds-docs-stage, .ds-story-stage, .ds-canvas, [data-component], .ds-ed) *) { display: table !important; width: 100%; border: 1px solid var(--doc-border) !important; border-radius: 12px; border-collapse: separate !important; border-spacing: 0; overflow: hidden; margin: 16px 0 !important; }
+  .ds-v2 .sbdocs-content table:not(.ds-api table):not(:where(.ds-docs-stage, .ds-story-stage, .ds-canvas, [data-component], .ds-ed) *) th { text-align: left !important; font: 600 12px/1 var(--doc-font) !important; color: var(--doc-muted) !important; padding: 14px 16px !important; background: var(--doc-hover) !important; border: 0 !important; border-bottom: 1px solid var(--doc-border) !important; }
+  .ds-v2 .sbdocs-content table:not(.ds-api table):not(:where(.ds-docs-stage, .ds-story-stage, .ds-canvas, [data-component], .ds-ed) *) td { text-align: left !important; padding: 12px 16px !important; font-size: 14px !important; line-height: 1.5 !important; border: 0 !important; border-bottom: 1px solid var(--doc-border) !important; }
+  .ds-v2 .sbdocs-content table:not(.ds-api table):not(:where(.ds-docs-stage, .ds-story-stage, .ds-canvas, [data-component], .ds-ed) *) tr:last-child td { border-bottom: 0 !important; }
+  .ds-v2 .sbdocs-content table:not(.ds-api table):not(:where(.ds-docs-stage, .ds-story-stage, .ds-canvas, [data-component], .ds-ed) *) td:first-child { white-space: nowrap; width: 1%; font-weight: 500; }
+  /* our code block: Copy inside it, the code as written */
+  .ds-codeblock { position: relative; margin: 16px 0; border: 1px solid var(--doc-border); border-radius: 12px; overflow: hidden; background: #15181d; }
+  .ds-codeblock pre { font-feature-settings: "calt" 0, "liga" 0 !important; margin: 0 !important; padding: 20px 24px !important; background: transparent !important; color: #e6e9ee !important; border: 0 !important; border-radius: 0 !important; font: 13px/1.65 "JetBrains Mono", ui-monospace, monospace !important; white-space: pre; overflow: auto; font-variant-ligatures: none; }
+  .ds-codeblock pre code { background: none !important; color: inherit !important; padding: 0 !important; font: inherit !important; font-feature-settings: "calt" 0, "liga" 0 !important; font-variant-ligatures: none !important; }
+  .ds-codeblock .ds-code-btn { position: absolute; top: 10px; right: 10px; color: #e6e9ee; border-color: rgba(255,255,255,.18); background: #15181d; }
+  .ds-codeblock .ds-code-btn:hover { background: #22262d; }
+  /* Storybook's zoom wrapper (not used here) has an identity transform, which makes position: fixed mean "inside this
+     example": an open list or menu was cut by the example's box (2026-12-07) */
+  .ds-canvas .docs-story > div { transform: none !important; }
+  /* only our stage's padding around an example (2026-12-07: Storybook's 22 px and an 8 px wrapper border added 30 px a side, a lot on a phone) */
+  .ds-canvas .docs-story { padding: 0 !important; }
+  .ds-canvas .innerZoomElementWrapper > div, .ds-canvas .docs-story div:not([class]):not(.ds-docs-stage *) { border-width: 0 !important; }   /* Storybook's wrappers only, never a component's own border (review 2026-12-07) */
+  .ds-canvas, .ds-canvas .docs-story { overflow: visible !important; }
+  /* View code and Copy under a tile; the code in a dialog (nothing on the page moves) */
+  .ds-code-actions { display: flex; gap: 4px; justify-content: flex-end; margin-top: 8px; }
+  .ds-code-btn { font: 500 13px/1 var(--doc-font); color: var(--doc-text); background: transparent; border: 1px solid var(--doc-border); border-radius: 8px; padding: 8px 12px; cursor: pointer; }
+  .ds-code-btn:hover { background: var(--doc-hover); }
+  .ds-code-btn:focus-visible { outline: 2px solid #2f5bea; outline-offset: 2px; }
+  /* the code in a side panel from the right, full height (reUI, 2026-12-07) */
+  .ds-code-dialog { position: fixed; inset: 0 0 0 auto; margin: 0; width: min(600px, 100vw); height: 100vh; max-height: none; max-width: none; padding: 0; border: 0; border-left: 1px solid var(--doc-border); border-radius: 0; background: var(--doc-surface); color: var(--doc-text); box-shadow: -24px 0 64px rgba(0,0,0,.18); overflow: hidden; }
+  .ds-code-dialog[open] { display: flex; flex-direction: column; animation: ds-sheet-in .24s cubic-bezier(.2,.8,.2,1); }
+  .ds-code-dialog::backdrop { background: rgba(10, 12, 16, .32); animation: ds-fade-in .24s ease; }
+  @keyframes ds-sheet-in { from { transform: translateX(32px); opacity: 0; } to { transform: none; opacity: 1; } }
+  @keyframes ds-fade-in { from { opacity: 0; } to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .ds-code-dialog[open], .ds-code-dialog::backdrop { animation: none; } }
+  .ds-code-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 20px 20px 16px 24px; border-bottom: 1px solid var(--doc-border); font: 600 15px/1.3 var(--doc-font); flex: none; }
+  .ds-code-title { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .ds-code-title span { font: 400 13px/1.45 var(--doc-font); color: var(--doc-muted, var(--doc-text)); }
+  .ds-code-head > div:last-child { display: flex; gap: 8px; flex: none; }
+  .ds-tabbed { margin: 16px 0; border: 1px solid var(--doc-border); border-radius: 12px; overflow: hidden; background: var(--doc-surface); }
+  .ds-tabbed .ds-codeblock { margin: 0; border: 0; border-radius: 0; }
+  .ds-tabbed .ds-code-tabs { padding: 6px 12px 0; }
+  .ds-notice { max-width: 720px; margin: 0 0 32px; padding: 16px 20px; border: 1px solid var(--doc-border); border-radius: 12px; background: var(--doc-surface); color: var(--doc-text); font: 15px/1.55 var(--doc-font); }
+  .ds-notice p, .ds-notice ul { margin: 0 0 8px !important; } .ds-notice > div > :last-child { margin-bottom: 0 !important; }
+  .ds-api-note { margin: 0 0 8px; color: var(--doc-muted); font: 14px/1.5 var(--doc-font); }
+  .ds-api-note a { color: var(--doc-heading); }
+  .ds-code-tabs { display: flex; gap: 4px; padding: 10px 20px 0 20px; border-bottom: 1px solid var(--doc-border); flex: none; }
+  .ds-code-tab { font: 500 13px/1 var(--doc-font); color: var(--doc-muted, #5b616e); background: none; border: 0; border-bottom: 2px solid transparent; padding: 10px 10px 12px; margin-bottom: -1px; cursor: pointer; border-radius: 6px 6px 0 0; }
+  .ds-code-tab:hover { color: var(--doc-text); background: var(--doc-hover); }
+  .ds-code-tab[aria-selected="true"] { color: var(--doc-text); border-bottom-color: var(--doc-text); }
+  .ds-code-tab:focus-visible { outline: 2px solid #2f5bea; outline-offset: -2px; }
+  .ds-code-dialog .ds-code-pre { flex: 1 1 auto; min-height: 0; width: 100%; max-width: 100%; box-sizing: border-box; overflow: auto !important; border-radius: 0 !important; font-variant-ligatures: none; }   /* long lines scroll sideways, as reUI's */
+  .ds-code-pre { font-feature-settings: "calt" 0, "liga" 0 !important; margin: 0 !important; padding: 20px 24px !important; background: #15181d !important; color: #e6e9ee !important; border: 0 !important; border-radius: 0 !important; font: 13px/1.65 "JetBrains Mono", ui-monospace, monospace !important; white-space: pre; overflow: auto; }
+  .ds-code-pre code { background: none !important; color: inherit !important; padding: 0 !important; font: inherit !important; font-feature-settings: "calt" 0, "liga" 0 !important; font-variant-ligatures: none !important; }
+</style>

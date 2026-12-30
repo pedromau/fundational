@@ -1,0 +1,80 @@
+/*
+  The only hand-written CSS in this project: browser resets and a few things Figma has no way to say.
+  Everything about how things LOOK (colours, sizes, spacing, type, radius, shadows) comes from the project's export
+  in projects/<name>/, which is generated from the Figma file. Never put a colour or a size here.
+*/
+
+*, *::before, *::after { box-sizing: border-box; }
+
+/* A blank text is still one line tall in Figma (2026-12-11: the iOS number pad's "1" key has a blank letters line, and
+   its digit sat 8 px low in code, where a blank span is 0 tall). A zero-width space gives it its line; nothing reads it.
+   render.js marks the texts that are blank when drawn; filled in later, the mark adds nothing (a zero-width space). */
+[data-ds-blank]::before { content: '\200b'; }
+
+/* Lines of text balance their words, so a paragraph doesn't end on one word alone (2026-12-12, review: dozens of widows in
+   descriptions, messages and cards). The look stays Figma's; this only chooses where a long line breaks. */
+[data-component], [data-component] * { text-wrap: pretty; }
+
+/* the browser's own parts (scrollbars, native pickers) follow the theme, and scrollbars are thin with a thumb in the
+   system's neutral tint on a clear track (2026-12-12: a light grey scrollbar and track in a dark list) */
+:root, [data-theme] { color-scheme: light; }
+[data-theme="dark"] { color-scheme: dark; }
+[data-component], [data-component] * { scrollbar-width: thin; scrollbar-color: var(--background-neutral-alpha-pressed) transparent; }
+
+body {
+  margin: 0;
+  background: var(--surface-page);
+  color: var(--foreground-neutral-default);
+  font-family: var(--typography-font-family-body), system-ui, sans-serif;
+}
+
+/* Every layer is an element; a layer the CSS doesn't lay out behaves like a Figma frame, not like inline text. */
+:where([data-layer]) { display: block; min-width: 0; }
+/* Layers paint in Figma's order: CSS paints a layer placed by position (absolute) above every layer in the flow,
+   whatever their order, so the flow's layers take part in the order too (2026-12-04: an avatar's Ring, first in Figma,
+   covered its photo). */
+:where([data-layer]) { position: relative; }
+[hidden] { display: none !important; }
+
+/* Buttons and links: remove the browser's own border, background, font and underline so only the design system's apply. */
+button { border: 0; margin: 0; padding: 0; font: inherit; color: inherit; background: none; text-align: inherit; cursor: pointer; }
+a:where([class]) { color: inherit; text-decoration: none; }
+/* keyboard focus: tokens.css draws the system ring on whatever is reached with Tab (older exports: interactions.css) */
+[aria-disabled="true"], :disabled { cursor: not-allowed; }
+
+/* A text field drawn by the design system: the <input> is only the typed text, the field's layers draw the rest. */
+textarea:where([data-layer]) { resize: none; }   /* it grows with its text (Field.js); no grip, as in Figma */
+input:where([data-layer]), textarea:where([data-layer]) { border: 0; margin: 0; padding: 0; background: none; width: 100%; min-width: 0; font: inherit; }
+input:where([data-layer])::placeholder, textarea:where([data-layer])::placeholder { color: inherit; opacity: 1; }
+
+/* Icons are inline SVGs that fill their part and take its colour. */
+.icon { display: block; width: 100%; height: 100%; }
+
+/* Text that stays in the page for screen readers but isn't drawn. */
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* A panel that opens under a field (a Select's list, a Date picker's calendar) floats over what follows it. */
+/* an open component sits above its neighbours (2026-12-18: a time panel under the next fields): Figma's "first on top"
+   layers export as z-index 1 to 3, which cap the panel inside its field, so a later field's label painted over it */
+[data-open="true"] { position: relative; z-index: 4; }   /* above layers (1 to 3), under sticky bars (the docs tabs are 5) */
+.popup-anchor { position: relative; z-index: 10; align-self: stretch !important; width: auto !important; }
+/* the panel is out of the flow, as in Figma (its wrapper is 0 px tall and the list overflows it): a menu wider than its
+   button no longer widens the button and pushes what is next to it (2026-12-04); at least the field's width */
+.popup-anchor > * { position: absolute !important; top: 0; left: 0; min-width: 100%; }
+/* while open it floats over the page, fixed at its field (motion.js floatPanel): nothing that clips around it cuts it */
+.popup-anchor > .ds-floating { position: fixed !important; z-index: 1000; }
+/* while its panel floats, the anchor makes no stacking context: a z-index on it (a page's own, e.g. 3) kept the fixed list
+   under the page's sticky bars (2026-12-17, the Phone input's list under the docs tab bar) */
+.popup-anchor:has(> .ds-floating) { z-index: auto !important; }
+
+/* Layers Figma stacks on top of each other (a day's circle behind its number): the export doesn't say so yet. */
+.stack { display: grid !important; place-items: center; }
+.stack > * { grid-area: 1 / 1; }
+
+/* An overlay (Modal, Drawer, Bottom sheet) opens in a native <dialog>: the dialog itself is only the frame; the
+   component draws its own scrim and panel. */
+dialog.ds-dialog { position: fixed; inset: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: none; overflow: hidden; }
+dialog.ds-dialog::backdrop { background: transparent; }

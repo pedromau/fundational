@@ -1,0 +1,1934 @@
+{
+ "Button": {
+  "file": "Button.js",
+  "figma": "Button / Text button / Brand",
+  "native": [
+   "Color",
+   "onClick",
+   "type"
+  ],
+  "defaults": {
+   "Color": "'Brand'",
+   "type": "'button'"
+  },
+  "rest": true
+ },
+ "IconButton": {
+  "file": "Button.js",
+  "figma": "Button / Icon button / Brand",
+  "native": [
+   "label",
+   "Color",
+   "onClick",
+   "tooltip"
+  ],
+  "defaults": {
+   "Color": "'Neutral'",
+   "tooltip": "true"
+  },
+  "rest": true
+ },
+ "Card": {
+  "file": "Card.js",
+  "figma": "Card",
+  "native": [
+   "href",
+   "header",
+   "content",
+   "media"
+  ],
+  "defaults": {
+   "header": "{}"
+  },
+  "rest": true
+ },
+ "Chart": {
+  "file": "Chart.js",
+  "figma": "Chart card",
+  "native": [
+   "type",
+   "title",
+   "description",
+   "header",
+   "legend",
+   "height",
+   "option"
+  ],
+  "defaults": {
+   "type": "'bar'",
+   "header": "true",
+   "legend": "true",
+   "height": "240",
+   "option": "null"
+  },
+  "rest": true
+ },
+ "Checkbox": {
+  "file": "Choice.js",
+  "figma": "Checkbox",
+  "native": [
+   "label",
+   "description",
+   "message",
+   "checked",
+   "indeterminate",
+   "value",
+   "group",
+   "State",
+   "onChange"
+  ],
+  "defaults": {
+   "label": "'Label'",
+   "checked": "false",
+   "indeterminate": "false"
+  },
+  "rest": true,
+  "via": "choice"
+ },
+ "Radio": {
+  "file": "Choice.js",
+  "figma": "Radio",
+  "native": [
+   "label",
+   "description",
+   "message",
+   "checked",
+   "indeterminate",
+   "value",
+   "group",
+   "State",
+   "onChange"
+  ],
+  "defaults": {
+   "label": "'Label'",
+   "checked": "false",
+   "indeterminate": "false"
+  },
+  "rest": true,
+  "via": "choice"
+ },
+ "Switch": {
+  "file": "Choice.js",
+  "figma": "Switch",
+  "native": [
+   "label",
+   "description",
+   "message",
+   "checked",
+   "indeterminate",
+   "value",
+   "group",
+   "State",
+   "onChange"
+  ],
+  "defaults": {
+   "label": "'Label'",
+   "checked": "false",
+   "indeterminate": "false"
+  },
+  "rest": true,
+  "via": "choice"
+ },
+ "RadioCard": {
+  "file": "Choice.js",
+  "figma": "Radio card",
+  "native": [
+   "label",
+   "description",
+   "message",
+   "checked",
+   "indeterminate",
+   "value",
+   "group",
+   "State",
+   "onChange"
+  ],
+  "defaults": {
+   "label": "'Label'",
+   "checked": "false",
+   "indeterminate": "false"
+  },
+  "rest": true,
+  "via": "choice"
+ },
+ "CheckboxCard": {
+  "file": "Choice.js",
+  "figma": "Checkbox card",
+  "native": [
+   "label",
+   "description",
+   "message",
+   "checked",
+   "indeterminate",
+   "value",
+   "group",
+   "State",
+   "onChange"
+  ],
+  "defaults": {
+   "label": "'Label'",
+   "checked": "false",
+   "indeterminate": "false"
+  },
+  "rest": true,
+  "via": "choice"
+ },
+ "SwitchCard": {
+  "file": "Choice.js",
+  "figma": "Switch card",
+  "native": [
+   "label",
+   "description",
+   "message",
+   "checked",
+   "indeterminate",
+   "value",
+   "group",
+   "State",
+   "onChange"
+  ],
+  "defaults": {
+   "label": "'Label'",
+   "checked": "false",
+   "indeterminate": "false"
+  },
+  "rest": true,
+  "via": "choice"
+ },
+ "CheckboxGroup": {
+  "file": "Choice.js",
+  "figma": "Checkbox group",
+  "native": [
+   "label",
+   "options",
+   "value",
+   "values",
+   "group",
+   "Orientation",
+   "message",
+   "State",
+   "onChange"
+  ],
+  "defaults": {
+   "label": "'Label'",
+   "options": "[]",
+   "values": "[]"
+  },
+  "rest": true,
+  "via": "group"
+ },
+ "RadioGroup": {
+  "file": "Choice.js",
+  "figma": "Radio group",
+  "native": [
+   "label",
+   "options",
+   "value",
+   "values",
+   "group",
+   "Orientation",
+   "message",
+   "State",
+   "onChange"
+  ],
+  "defaults": {
+   "label": "'Label'",
+   "options": "[]",
+   "values": "[]"
+  },
+  "rest": true,
+  "via": "group"
+ },
+ "MultiSelect": {
+  "file": "Composite.js",
+  "figma": "Multi-select / Default label",
+  "native": [
+   "label",
+   "options",
+   "values",
+   "placeholder",
+   "message",
+   "onChange",
+   "labelPlacement",
+   "search",
+   "loadingText"
+  ],
+  "defaults": {
+   "label": "'Label'",
+   "options": "[]",
+   "values": "[]",
+   "placeholder": "'Choose or type'",
+   "labelPlacement": "'outside'",
+   "loadingText": "'Searching…'"
+  },
+  "rest": true
+ },
+ "PhoneInput": {
+  "file": "Composite.js",
+  "figma": "Phone input / Default label",
+  "native": [
+   "label",
+   "country",
+   "countries",
+   "value",
+   "message",
+   "placeholder",
+   "onChange",
+   "labelPlacement"
+  ],
+  "defaults": {
+   "label": "'Phone number'",
+   "country": "'PT'",
+   "countries": "COUNTRIES",
+   "value": "''",
+   "labelPlacement": "'outside'"
+  },
+  "rest": true
+ },
+ "TimePicker": {
+  "file": "Composite.js",
+  "figma": "Time picker / Default label",
+  "native": [
+   "label",
+   "value",
+   "step",
+   "message",
+   "onChange",
+   "labelPlacement",
+   "format"
+  ],
+  "defaults": {
+   "label": "'Time'",
+   "value": "''",
+   "step": "5",
+   "labelPlacement": "'outside'",
+   "format": "'24h'"
+  },
+  "rest": true
+ },
+ "FileUpload": {
+  "file": "Composite.js",
+  "figma": "File upload",
+  "native": [
+   "label",
+   "showLabel",
+   "files",
+   "accept",
+   "multiple",
+   "hint",
+   "upload",
+   "message",
+   "onChange"
+  ],
+  "defaults": {
+   "label": "'Files'",
+   "showLabel": "true",
+   "files": "[]",
+   "multiple": "true"
+  },
+  "rest": true
+ },
+ "Tree": {
+  "file": "Composite.js",
+  "figma": "Tree",
+  "native": [
+   "items",
+   "label",
+   "Size",
+   "onSelect"
+  ],
+  "defaults": {
+   "items": "[]",
+   "label": "'Tree'",
+   "Size": "'Medium'"
+  },
+  "rest": false
+ },
+ "CarouselCards": {
+  "file": "Composite.js",
+  "figma": "Carousel cards",
+  "native": [
+   "title",
+   "slides",
+   "viewAll"
+  ],
+  "defaults": {
+   "title": "'Your accounts'",
+   "slides": "[]"
+  },
+  "rest": false
+ },
+ "CarouselHero": {
+  "file": "Composite.js",
+  "figma": "Carousel hero",
+  "native": [
+   "slides"
+  ],
+  "defaults": {
+   "slides": "[{ title: 'Save for what matters', action: 'Start saving' }]"
+  },
+  "rest": false
+ },
+ "Chip": {
+  "file": "Controls.js",
+  "figma": "Chip filter",
+  "native": [
+   "kind",
+   "label",
+   "selected",
+   "onChange",
+   "onRemove",
+   "onClick",
+   "icon",
+   "avatar",
+   "Style",
+   "Size",
+   "State",
+   "removable",
+   "Leading Icon",
+   "↳ Leading Icon"
+  ],
+  "defaults": {
+   "kind": "'filter'",
+   "label": "'Filter'",
+   "selected": "false",
+   "removable": "true"
+  },
+  "rest": false
+ },
+ "FilterChip": {
+  "file": "Controls.js",
+  "figma": "Chip filter",
+  "native": [
+   "label",
+   "options",
+   "values",
+   "onChange",
+   "Style",
+   "Size",
+   "State"
+  ],
+  "defaults": {
+   "label": "'Filter'",
+   "options": "[]",
+   "values": "[]",
+   "Size": "'Small'"
+  },
+  "rest": false
+ },
+ "OTP": {
+  "file": "Controls.js",
+  "figma": "OTP",
+  "native": [
+   "label",
+   "showLabel",
+   "length",
+   "value",
+   "message",
+   "State",
+   "onChange",
+   "onComplete",
+   "Size"
+  ],
+  "defaults": {
+   "label": "'Code'",
+   "showLabel": "true",
+   "length": "6",
+   "value": "''"
+  },
+  "rest": false
+ },
+ "NumberStepper": {
+  "file": "Controls.js",
+  "figma": "Number stepper",
+  "native": [
+   "label",
+   "showLabel",
+   "value",
+   "min",
+   "max",
+   "step",
+   "message",
+   "State",
+   "Size",
+   "onChange"
+  ],
+  "defaults": {
+   "label": "'Quantity'",
+   "showLabel": "true",
+   "value": "1",
+   "min": "0",
+   "max": "99",
+   "step": "1"
+  },
+  "rest": false
+ },
+ "Rating": {
+  "file": "Controls.js",
+  "figma": "Rating",
+  "native": [
+   "value",
+   "count",
+   "Size",
+   "Value text",
+   "label"
+  ],
+  "defaults": {
+   "value": "0",
+   "Value text": "true"
+  },
+  "rest": false
+ },
+ "RatingField": {
+  "file": "Controls.js",
+  "figma": "Rating field",
+  "native": [
+   "label",
+   "value",
+   "message",
+   "required",
+   "State",
+   "onChange"
+  ],
+  "defaults": {
+   "label": "'Rating'",
+   "value": "0",
+   "required": "false"
+  },
+  "rest": false
+ },
+ "SplitButton": {
+  "file": "Controls.js",
+  "figma": "Split button / Brand",
+  "native": [
+   "label",
+   "Color",
+   "items",
+   "onClick"
+  ],
+  "defaults": {
+   "label": "'Save'",
+   "Color": "'Brand'",
+   "items": "[]"
+  },
+  "rest": true
+ },
+ "ButtonGroup": {
+  "file": "Controls.js",
+  "figma": "Button group / Brand",
+  "native": [
+   "buttons",
+   "label",
+   "Color"
+  ],
+  "defaults": {
+   "buttons": "[]",
+   "label": "'Actions'",
+   "Color": "'Brand'"
+  },
+  "rest": true
+ },
+ "FloatingActionButton": {
+  "file": "Controls.js",
+  "figma": "Floating action button",
+  "native": [
+   "label",
+   "icon",
+   "count",
+   "onClick"
+  ],
+  "defaults": {
+   "label": "'Compose'"
+  },
+  "rest": true
+ },
+ "Link": {
+  "file": "Controls.js",
+  "figma": "Link",
+  "native": [
+   "label",
+   "href",
+   "external",
+   "inverse"
+  ],
+  "defaults": {
+   "label": "'Link'",
+   "href": "'#'",
+   "external": "false",
+   "inverse": "false"
+  },
+  "rest": true
+ },
+ "Breadcrumbs": {
+  "file": "Controls.js",
+  "figma": "Breadcrumbs",
+  "native": [
+   "items",
+   "label"
+  ],
+  "defaults": {
+   "items": "[]",
+   "label": "'Breadcrumbs'"
+  },
+  "rest": true
+ },
+ "Banner": {
+  "file": "Controls.js",
+  "figma": "Banner info",
+  "native": [
+   "intent",
+   "title",
+   "message",
+   "actions",
+   "dismissible",
+   "onDismiss",
+   "messages",
+   "_pager"
+  ],
+  "defaults": {
+   "intent": "'info'",
+   "message": "''",
+   "actions": "[]",
+   "dismissible": "false"
+  },
+  "rest": true,
+  "via": "message"
+ },
+ "InlineMessage": {
+  "file": "Controls.js",
+  "figma": "Inline message info",
+  "native": [
+   "intent",
+   "title",
+   "message",
+   "actions",
+   "dismissible",
+   "onDismiss",
+   "messages",
+   "_pager"
+  ],
+  "defaults": {
+   "intent": "'info'",
+   "message": "''",
+   "actions": "[]",
+   "dismissible": "false"
+  },
+  "rest": true,
+  "via": "message"
+ },
+ "DatePicker": {
+  "file": "DatePicker.js",
+  "figma": "Date picker / Default label",
+  "native": [
+   "label",
+   "value",
+   "message",
+   "locale",
+   "min",
+   "max",
+   "today",
+   "onChange",
+   "labelPlacement"
+  ],
+  "defaults": {
+   "label": "'Date'",
+   "value": "null",
+   "locale": "'en-GB'",
+   "min": "null",
+   "max": "null",
+   "today": "null",
+   "labelPlacement": "'outside'"
+  },
+  "rest": true
+ },
+ "Tabs": {
+  "file": "Disclosure.js",
+  "figma": "Tab",
+  "native": [
+   "tabs",
+   "selected",
+   "Style",
+   "Size",
+   "onChange",
+   "label",
+   "scroll"
+  ],
+  "defaults": {
+   "tabs": "[]",
+   "selected": "0",
+   "label": "'Tabs'",
+   "scroll": "false"
+  },
+  "rest": false
+ },
+ "Accordion": {
+  "file": "Disclosure.js",
+  "figma": "Accordion",
+  "native": [
+   "title",
+   "content",
+   "open",
+   "onToggle"
+  ],
+  "defaults": {
+   "title": "'Title'",
+   "open": "false"
+  },
+  "rest": true
+ },
+ "AccordionGroup": {
+  "file": "Disclosure.js",
+  "figma": "Accordion group",
+  "native": [
+   "items",
+   "Style",
+   "single"
+  ],
+  "defaults": {
+   "items": "[]",
+   "Style": "'outline'",
+   "single": "false"
+  },
+  "rest": false
+ },
+ "SegmentedControl": {
+  "file": "Disclosure.js",
+  "figma": "Segmented control",
+  "native": [
+   "options",
+   "value",
+   "label",
+   "onChange"
+  ],
+  "defaults": {
+   "options": "[]",
+   "label": "'Options'"
+  },
+  "rest": true
+ },
+ "ToggleButton": {
+  "file": "Disclosure.js",
+  "figma": "Toggle button / Text",
+  "native": [
+   "label",
+   "icon",
+   "pressed",
+   "onChange"
+  ],
+  "defaults": {
+   "label": "'Toggle'",
+   "pressed": "false"
+  },
+  "rest": true
+ },
+ "List": {
+  "file": "Display.js",
+  "figma": "List",
+  "native": [
+   "items",
+   "header",
+   "label",
+   "Size",
+   "Style"
+  ],
+  "defaults": {
+   "items": "[]",
+   "Size": "'Medium'",
+   "Style": "'Plain'"
+  },
+  "rest": false
+ },
+ "Timeline": {
+  "file": "Display.js",
+  "figma": "Timeline",
+  "native": [
+   "items",
+   "label",
+   "Size"
+  ],
+  "defaults": {
+   "items": "[]",
+   "label": "'Timeline'",
+   "Size": "'Medium'"
+  },
+  "rest": false
+ },
+ "DescriptionList": {
+  "file": "Display.js",
+  "figma": "Description list",
+  "native": [
+   "title",
+   "action",
+   "items",
+   "Layout",
+   "Size"
+  ],
+  "defaults": {
+   "items": "[]",
+   "Layout": "'Inline'",
+   "Size": "'Medium'"
+  },
+  "rest": false
+ },
+ "Stepper": {
+  "file": "Display.js",
+  "figma": "Stepper",
+  "native": [
+   "steps",
+   "current",
+   "Layout",
+   "Size",
+   "label"
+  ],
+  "defaults": {
+   "steps": "[]",
+   "current": "1",
+   "Layout": "'Horizontal'",
+   "Size": "'Medium'",
+   "label": "'Progress'"
+  },
+  "rest": false
+ },
+ "StepperCompact": {
+  "file": "Display.js",
+  "figma": "Stepper compact",
+  "native": [
+   "steps",
+   "current"
+  ],
+  "defaults": {
+   "steps": "[]",
+   "current": "1"
+  },
+  "rest": false
+ },
+ "Calendar": {
+  "file": "Display.js",
+  "figma": "Calendar",
+  "native": [
+   "View",
+   "value",
+   "range",
+   "month",
+   "today",
+   "min",
+   "max",
+   "locale",
+   "footer",
+   "onChange",
+   "prices",
+   "currency",
+   "Size"
+  ],
+  "defaults": {
+   "View": "'Day'",
+   "value": "null",
+   "range": "null",
+   "today": "new Date()",
+   "min": "null",
+   "max": "null",
+   "locale": "'en-GB'",
+   "footer": "true",
+   "prices": "null",
+   "currency": "null",
+   "Size": "'Medium'"
+  },
+  "rest": false
+ },
+ "Listbox": {
+  "file": "Display.js",
+  "figma": "Listbox",
+  "native": [
+   "items",
+   "kind",
+   "label",
+   "value",
+   "search",
+   "Size",
+   "onSelect"
+  ],
+  "defaults": {
+   "items": "[]",
+   "kind": "'listbox'",
+   "label": "'Options'",
+   "value": "null",
+   "search": "false",
+   "Size": "'Medium'"
+  },
+  "rest": false
+ },
+ "Divider": {
+  "file": "Display.js",
+  "figma": "Divider",
+  "native": [
+   "label",
+   "Label",
+   "Orientation",
+   "Style",
+   "decorative"
+  ],
+  "defaults": {
+   "Orientation": "'Horizontal'",
+   "Style": "'Subtle'",
+   "decorative": "false"
+  },
+  "rest": false
+ },
+ "CardReveal": {
+  "file": "Display.js",
+  "figma": "Card reveal",
+  "native": [
+   "label",
+   "title",
+   "link",
+   "href",
+   "image",
+   "Size"
+  ],
+  "defaults": {
+   "link": "'Learn more'",
+   "href": "'#'",
+   "Size": "'Medium'"
+  },
+  "rest": false
+ },
+ "StatGroup": {
+  "file": "Display.js",
+  "figma": "Stat group",
+  "native": [
+   "stats",
+   "label"
+  ],
+  "defaults": {
+   "stats": "[]"
+  },
+  "rest": false
+ },
+ "StatCard": {
+  "file": "Display.js",
+  "figma": "Stat card",
+  "native": [
+   "label",
+   "value",
+   "change",
+   "comparison",
+   "Trend",
+   "icon",
+   "goal",
+   "Style",
+   "Size"
+  ],
+  "defaults": {
+   "Trend": "'Positive'",
+   "Size": "'Medium'"
+  },
+  "rest": false
+ },
+ "ProgressBar": {
+  "file": "Feedback.js",
+  "figma": "Progress bar",
+  "native": [
+   "label",
+   "value",
+   "info",
+   "percentage",
+   "Color",
+   "Size"
+  ],
+  "defaults": {
+   "label": "''",
+   "value": "0",
+   "info": "''",
+   "percentage": "true"
+  },
+  "rest": false
+ },
+ "Spinner": {
+  "file": "Feedback.js",
+  "figma": "Spinner",
+  "native": [
+   "label",
+   "color",
+   "showLabel",
+   "track",
+   "Size"
+  ],
+  "defaults": {
+   "label": "'Loading'",
+   "color": "'brand'",
+   "showLabel": "false",
+   "track": "true"
+  },
+  "rest": false
+ },
+ "Loading": {
+  "file": "Feedback.js",
+  "figma": null,
+  "native": [
+   "label",
+   "content"
+  ],
+  "defaults": {
+   "label": "'Loading'",
+   "content": "[]"
+  },
+  "rest": false
+ },
+ "Skeleton": {
+  "file": "Feedback.js",
+  "figma": null,
+  "native": [
+   "kind",
+   "Shape",
+   "Size",
+   "lines"
+  ],
+  "defaults": {
+   "kind": "'item'",
+   "lines": "3"
+  },
+  "rest": false
+ },
+ "Counter": {
+  "file": "Feedback.js",
+  "figma": "Counter",
+  "native": [
+   "count",
+   "max",
+   "label",
+   "color",
+   "Style",
+   "Size",
+   "Ring"
+  ],
+  "defaults": {
+   "count": "0",
+   "max": "99",
+   "color": "'brand'"
+  },
+  "rest": false
+ },
+ "Badge": {
+  "file": "Feedback.js",
+  "figma": "Badge",
+  "native": [
+   "label",
+   "color",
+   "icon",
+   "Style",
+   "Size"
+  ],
+  "defaults": {
+   "label": "'Label'",
+   "color": "'neutral'"
+  },
+  "rest": false
+ },
+ "IconTile": {
+  "file": "Feedback.js",
+  "figma": "Icon tile",
+  "native": [
+   "icon",
+   "color",
+   "label",
+   "Style",
+   "Size",
+   "Shape"
+  ],
+  "defaults": {
+   "icon": "'Star'",
+   "color": "'neutral'",
+   "Style": "'Tonal'"
+  },
+  "rest": false
+ },
+ "Avatar": {
+  "file": "Feedback.js",
+  "figma": "Avatar",
+  "native": [
+   "name",
+   "src",
+   "icon",
+   "brand",
+   "status",
+   "count",
+   "ring",
+   "decorative",
+   "Size"
+  ],
+  "defaults": {
+   "name": "''",
+   "icon": "false",
+   "brand": "false",
+   "ring": "false",
+   "decorative": "false"
+  },
+  "rest": false
+ },
+ "AvatarGroup": {
+  "file": "Feedback.js",
+  "figma": "Avatar group",
+  "native": [
+   "people",
+   "max",
+   "label",
+   "Size"
+  ],
+  "defaults": {
+   "people": "[]",
+   "max": "4"
+  },
+  "rest": false
+ },
+ "EmptyState": {
+  "file": "Feedback.js",
+  "figma": "Empty state first use",
+  "native": [
+   "Kind",
+   "Size",
+   "title",
+   "description",
+   "icon",
+   "primary",
+   "secondary",
+   "headingLevel"
+  ],
+  "defaults": {
+   "title": "''",
+   "description": "''",
+   "headingLevel": "2"
+  },
+  "rest": false
+ },
+ "Field": {
+  "file": "Field.js",
+  "figma": null,
+  "native": [
+   "label",
+   "value",
+   "placeholder",
+   "message",
+   "type",
+   "multiline",
+   "required",
+   "optional",
+   "min",
+   "max",
+   "step",
+   "maxLength",
+   "action",
+   "prefixPicker",
+   "suffixPicker",
+   "onInput",
+   "onChange",
+   "labelPlacement",
+   "strength",
+   "forgot",
+   "showLabel"
+  ],
+  "defaults": {
+   "label": "'Label'",
+   "value": "''",
+   "type": "'text'",
+   "multiline": "false",
+   "required": "false",
+   "optional": "false",
+   "step": "1",
+   "labelPlacement": "'outside'"
+  },
+  "rest": true
+ },
+ "TextInput": {
+  "file": "Field.js",
+  "figma": "Text input / Default label",
+  "native": [
+   "label",
+   "value",
+   "placeholder",
+   "message",
+   "type",
+   "multiline",
+   "required",
+   "optional",
+   "min",
+   "max",
+   "step",
+   "maxLength",
+   "action",
+   "prefixPicker",
+   "suffixPicker",
+   "onInput",
+   "onChange",
+   "labelPlacement",
+   "strength",
+   "forgot",
+   "showLabel"
+  ],
+  "defaults": {
+   "label": "'Label'",
+   "value": "''",
+   "type": "'text'",
+   "multiline": "false",
+   "required": "false",
+   "optional": "false",
+   "step": "1",
+   "labelPlacement": "'outside'"
+  },
+  "rest": true,
+  "via": "Field"
+ },
+ "PasswordInput": {
+  "file": "Field.js",
+  "figma": "Password input / Default label",
+  "native": [
+   "label",
+   "value",
+   "placeholder",
+   "message",
+   "type",
+   "multiline",
+   "required",
+   "optional",
+   "min",
+   "max",
+   "step",
+   "maxLength",
+   "action",
+   "prefixPicker",
+   "suffixPicker",
+   "onInput",
+   "onChange",
+   "labelPlacement",
+   "strength",
+   "forgot",
+   "showLabel"
+  ],
+  "defaults": {
+   "label": "'Label'",
+   "value": "''",
+   "type": "'text'",
+   "multiline": "false",
+   "required": "false",
+   "optional": "false",
+   "step": "1",
+   "labelPlacement": "'outside'"
+  },
+  "rest": true,
+  "via": "Field"
+ },
+ "NumberInput": {
+  "file": "Field.js",
+  "figma": "Number input / Default label",
+  "native": [
+   "label",
+   "value",
+   "placeholder",
+   "message",
+   "type",
+   "multiline",
+   "required",
+   "optional",
+   "min",
+   "max",
+   "step",
+   "maxLength",
+   "action",
+   "prefixPicker",
+   "suffixPicker",
+   "onInput",
+   "onChange",
+   "labelPlacement",
+   "strength",
+   "forgot",
+   "showLabel"
+  ],
+  "defaults": {
+   "label": "'Label'",
+   "value": "''",
+   "type": "'text'",
+   "multiline": "false",
+   "required": "false",
+   "optional": "false",
+   "step": "1",
+   "labelPlacement": "'outside'"
+  },
+  "rest": true,
+  "via": "Field"
+ },
+ "SearchInput": {
+  "file": "Field.js",
+  "figma": "Search input",
+  "native": [
+   "label",
+   "value",
+   "placeholder",
+   "message",
+   "type",
+   "multiline",
+   "required",
+   "optional",
+   "min",
+   "max",
+   "step",
+   "maxLength",
+   "action",
+   "prefixPicker",
+   "suffixPicker",
+   "onInput",
+   "onChange",
+   "labelPlacement",
+   "strength",
+   "forgot",
+   "showLabel"
+  ],
+  "defaults": {
+   "label": "'Label'",
+   "value": "''",
+   "type": "'text'",
+   "multiline": "false",
+   "required": "false",
+   "optional": "false",
+   "step": "1",
+   "labelPlacement": "'outside'"
+  },
+  "rest": true,
+  "via": "Field"
+ },
+ "TextArea": {
+  "file": "Field.js",
+  "figma": "Text area / Default label",
+  "native": [
+   "label",
+   "value",
+   "placeholder",
+   "message",
+   "type",
+   "multiline",
+   "required",
+   "optional",
+   "min",
+   "max",
+   "step",
+   "maxLength",
+   "action",
+   "prefixPicker",
+   "suffixPicker",
+   "onInput",
+   "onChange",
+   "labelPlacement",
+   "strength",
+   "forgot",
+   "showLabel"
+  ],
+  "defaults": {
+   "label": "'Label'",
+   "value": "''",
+   "type": "'text'",
+   "multiline": "false",
+   "required": "false",
+   "optional": "false",
+   "step": "1",
+   "labelPlacement": "'outside'"
+  },
+  "rest": true,
+  "via": "Field"
+ },
+ "Pagination": {
+  "file": "Navigation.js",
+  "figma": "Pagination",
+  "native": [
+   "pages",
+   "current",
+   "onChange",
+   "label"
+  ],
+  "defaults": {
+   "pages": "10",
+   "current": "1",
+   "label": "'Pages'"
+  },
+  "rest": true
+ },
+ "ToggleButtonGroup": {
+  "file": "Navigation.js",
+  "figma": "Toggle button group",
+  "native": [
+   "options",
+   "multiple",
+   "value",
+   "label",
+   "onChange",
+   "Type"
+  ],
+  "defaults": {
+   "options": "[]",
+   "multiple": "false",
+   "label": "'Options'"
+  },
+  "rest": true
+ },
+ "NavigationBar": {
+  "file": "Navigation.js",
+  "figma": "Navigation bar",
+  "native": [
+   "links",
+   "Breakpoint",
+   "hideOnScroll",
+   "action"
+  ],
+  "defaults": {
+   "links": "[]"
+  },
+  "rest": true
+ },
+ "Sidebar": {
+  "file": "Navigation.js",
+  "figma": "Sidebar",
+  "native": [
+   "items",
+   "collapsed",
+   "onNavigate",
+   "action",
+   "account",
+   "accountMenu"
+  ],
+  "defaults": {
+   "items": "[]",
+   "collapsed": "false",
+   "accountMenu": "ACCOUNT_MENU"
+  },
+  "rest": true
+ },
+ "Modal": {
+  "file": "Overlay.js",
+  "figma": "Modal",
+  "native": [
+   "title",
+   "description",
+   "panel",
+   "from",
+   "content",
+   "cancel",
+   "action",
+   "onAction",
+   "onClose",
+   "nested"
+  ],
+  "defaults": {
+   "cancel": "'Cancel'",
+   "action": "'Continue'",
+   "nested": "{}",
+   "title": "'Title'"
+  },
+  "rest": true,
+  "via": "overlay"
+ },
+ "ModalBrand": {
+  "file": "Overlay.js",
+  "figma": "Modal brand",
+  "native": [
+   "title",
+   "description",
+   "panel",
+   "from",
+   "content",
+   "cancel",
+   "action",
+   "onAction",
+   "onClose",
+   "nested"
+  ],
+  "defaults": {
+   "cancel": "'Cancel'",
+   "action": "'Continue'",
+   "nested": "{}",
+   "title": "'Title'"
+  },
+  "rest": true,
+  "via": "overlay"
+ },
+ "Drawer": {
+  "file": "Overlay.js",
+  "figma": "Drawer",
+  "native": [
+   "title",
+   "description",
+   "Position",
+   "panel",
+   "from",
+   "content",
+   "cancel",
+   "action",
+   "onAction",
+   "onClose",
+   "nested"
+  ],
+  "defaults": {
+   "cancel": "'Cancel'",
+   "action": "'Continue'",
+   "nested": "{}",
+   "title": "'Title'",
+   "Position": "'Right'"
+  },
+  "rest": true,
+  "via": "overlay"
+ },
+ "BottomSheet": {
+  "file": "Overlay.js",
+  "figma": "Bottom sheet",
+  "native": [
+   "title",
+   "description"
+  ],
+  "defaults": {
+   "title": "'Title'"
+  },
+  "rest": true
+ },
+ "MenuButton": {
+  "file": "Popups.js",
+  "figma": "Menu button / Neutral",
+  "native": [
+   "label",
+   "items",
+   "color",
+   "Type",
+   "Icon"
+  ],
+  "defaults": {
+   "label": "'Options'",
+   "items": "[]",
+   "color": "'Neutral'",
+   "Type": "'Text'"
+  },
+  "rest": true
+ },
+ "Combobox": {
+  "file": "Popups.js",
+  "figma": "Combobox / Default label",
+  "native": [
+   "label",
+   "options",
+   "value",
+   "placeholder",
+   "message",
+   "onChange",
+   "labelPlacement",
+   "search",
+   "loadingText"
+  ],
+  "defaults": {
+   "label": "'Label'",
+   "options": "[]",
+   "value": "''",
+   "labelPlacement": "'outside'",
+   "loadingText": "'Searching…'"
+  },
+  "rest": true
+ },
+ "Schedule": {
+  "file": "Schedule.js",
+  "figma": "Schedule event",
+  "native": [
+   "view",
+   "days",
+   "events",
+   "today",
+   "now",
+   "label",
+   "onPress"
+  ],
+  "defaults": {
+   "view": "'week'",
+   "days": "[]",
+   "events": "[]",
+   "today": "-1",
+   "now": "null",
+   "label": "'Schedule'"
+  },
+  "rest": false
+ },
+ "Comment": {
+  "file": "Sections.js",
+  "figma": "Comment",
+  "native": [],
+  "defaults": {},
+  "rest": false
+ },
+ "CommentComposer": {
+  "file": "Sections.js",
+  "figma": "Comment composer",
+  "native": [
+   "name",
+   "initials",
+   "placeholder",
+   "submitLabel",
+   "Cancel",
+   "onSubmit",
+   "onCancel"
+  ],
+  "defaults": {
+   "name": "'You'",
+   "placeholder": "'Add a comment'",
+   "submitLabel": "'Comment'",
+   "Cancel": "true"
+  },
+  "rest": false
+ },
+ "CommentThread": {
+  "file": "Sections.js",
+  "figma": "Comment thread",
+  "native": [
+   "comment",
+   "replies",
+   "more",
+   "resolved",
+   "replyAs",
+   "onReply",
+   "onReopen",
+   "onMore"
+  ],
+  "defaults": {
+   "comment": "{}",
+   "replies": "[]",
+   "resolved": "false",
+   "replyAs": "'You'"
+  },
+  "rest": false
+ },
+ "ChatMessage": {
+  "file": "Sections.js",
+  "figma": "Chat message",
+  "native": [
+   "direction",
+   "text",
+   "time",
+   "status",
+   "name",
+   "showName",
+   "initials",
+   "avatar",
+   "file",
+   "caption"
+  ],
+  "defaults": {
+   "direction": "'Incoming'",
+   "text": "''",
+   "showName": "false",
+   "avatar": "true"
+  },
+  "rest": false
+ },
+ "ChatTyping": {
+  "file": "Sections.js",
+  "figma": "Chat typing indicator",
+  "native": [
+   "name",
+   "initials"
+  ],
+  "defaults": {
+   "name": "'Someone'"
+  },
+  "rest": false
+ },
+ "ChatComposer": {
+  "file": "Sections.js",
+  "figma": "Chat message box",
+  "native": [
+   "placeholder",
+   "label",
+   "Attach",
+   "Voice",
+   "State",
+   "onSend",
+   "onAttach",
+   "onVoice"
+  ],
+  "defaults": {
+   "placeholder": "'Write a message'",
+   "label": "'Message'",
+   "Attach": "true",
+   "Voice": "false"
+  },
+  "rest": false
+ },
+ "ChatWindow": {
+  "file": "Sections.js",
+  "figma": "Chat window",
+  "native": [
+   "name",
+   "status",
+   "initials",
+   "messages",
+   "notice",
+   "Type",
+   "Footer",
+   "Back",
+   "Menu",
+   "Close",
+   "now",
+   "onSend",
+   "onClose",
+   "onBack",
+   "onRestart"
+  ],
+  "defaults": {
+   "name": "'Support'",
+   "status": "'Online'",
+   "messages": "[]",
+   "Type": "'Floating'",
+   "Footer": "'Composer'",
+   "now": "'Now'"
+  },
+  "rest": false
+ },
+ "SectionHeader": {
+  "file": "Sections.js",
+  "figma": "Section header",
+  "native": [
+   "eyebrow",
+   "title",
+   "lead",
+   "action",
+   "link",
+   "level"
+  ],
+  "defaults": {
+   "title": "''",
+   "level": "2"
+  },
+  "rest": true
+ },
+ "FeatureItem": {
+  "file": "Sections.js",
+  "figma": "Feature item",
+  "native": [
+   "icon",
+   "title",
+   "description",
+   "level",
+   "tag"
+  ],
+  "defaults": {
+   "title": "''",
+   "level": "3",
+   "tag": "'div'"
+  },
+  "rest": true
+ },
+ "Quote": {
+  "file": "Sections.js",
+  "figma": "Quote",
+  "native": [
+   "quote",
+   "name",
+   "role",
+   "initials"
+  ],
+  "defaults": {
+   "quote": "''",
+   "name": "''"
+  },
+  "rest": true
+ },
+ "PricingCard": {
+  "file": "Sections.js",
+  "figma": "Pricing card",
+  "native": [
+   "name",
+   "description",
+   "price",
+   "unit",
+   "features",
+   "badge",
+   "action",
+   "highlighted",
+   "level",
+   "tag"
+  ],
+  "defaults": {
+   "name": "''",
+   "price": "''",
+   "unit": "''",
+   "features": "[]",
+   "highlighted": "false",
+   "level": "3",
+   "tag": "'article'"
+  },
+  "rest": false
+ },
+ "Footer": {
+  "file": "Sections.js",
+  "figma": "Footer",
+  "native": [
+   "intro",
+   "columns",
+   "legal",
+   "copyright"
+  ],
+  "defaults": {
+   "columns": "[]",
+   "legal": "[]"
+  },
+  "rest": true
+ },
+ "Select": {
+  "file": "Select.js",
+  "figma": "Select / Default label",
+  "native": [
+   "label",
+   "options",
+   "value",
+   "message",
+   "onChange",
+   "showOpen",
+   "labelPlacement"
+  ],
+  "defaults": {
+   "label": "'Label'",
+   "options": "[]",
+   "value": "null",
+   "showOpen": "false",
+   "labelPlacement": "'outside'"
+  },
+  "rest": true
+ },
+ "Slider": {
+  "file": "Slider.js",
+  "figma": "Slider",
+  "native": [
+   "label",
+   "showLabel",
+   "message",
+   "min",
+   "max",
+   "step",
+   "value",
+   "format",
+   "onChange"
+  ],
+  "defaults": {
+   "label": "'Label'",
+   "showLabel": "true",
+   "min": "0",
+   "max": "100",
+   "step": "1",
+   "format": "fmtDefault"
+  },
+  "rest": true,
+  "via": "build"
+ },
+ "SliderRange": {
+  "file": "Slider.js",
+  "figma": "Slider Range",
+  "native": [
+   "label",
+   "showLabel",
+   "message",
+   "min",
+   "max",
+   "step",
+   "value",
+   "format",
+   "onChange"
+  ],
+  "defaults": {
+   "label": "'Label'",
+   "showLabel": "true",
+   "min": "0",
+   "max": "100",
+   "step": "1",
+   "format": "fmtDefault"
+  },
+  "rest": true,
+  "via": "build"
+ },
+ "DataTable": {
+  "file": "Table.js",
+  "figma": "Table default",
+  "native": [
+   "columns",
+   "rows",
+   "selectable",
+   "selected",
+   "caption",
+   "Size",
+   "Style",
+   "TableStyle",
+   "format",
+   "rowActions",
+   "expandable",
+   "expanded",
+   "toolbar",
+   "footer",
+   "empty",
+   "onSort",
+   "onSelect",
+   "sticky",
+   "resizable"
+  ],
+  "defaults": {
+   "columns": "[]",
+   "rows": "[]",
+   "selectable": "false",
+   "selected": "[]",
+   "Size": "'Medium'",
+   "Style": "'Divider'",
+   "format": "(v) => String(v ?? '')",
+   "expanded": "[]"
+  },
+  "rest": false
+ },
+ "DataGrid": {
+  "file": "Table.js",
+  "figma": "Table default",
+  "native": [
+   "caption",
+   "columns",
+   "rows",
+   "search",
+   "filters",
+   "primary",
+   "exportItems",
+   "rowActions",
+   "bulkActions",
+   "pageSize",
+   "noun",
+   "Size",
+   "Style",
+   "TableStyle",
+   "format"
+  ],
+  "defaults": {
+   "columns": "[]",
+   "rows": "[]",
+   "search": "{}",
+   "filters": "[]",
+   "bulkActions": "[]",
+   "pageSize": "6",
+   "noun": "'rows'",
+   "Size": "'Medium'",
+   "Style": "'Divider'"
+  },
+  "rest": false
+ },
+ "TableCards": {
+  "file": "Table.js",
+  "figma": "Table mobile card",
+  "native": [
+   "rows",
+   "title",
+   "subtitle",
+   "avatar",
+   "status",
+   "fields",
+   "label"
+  ],
+  "defaults": {
+   "rows": "[]",
+   "fields": "[]",
+   "label": "'Rows'"
+  },
+  "rest": false
+ }
+}

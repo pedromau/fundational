@@ -1,0 +1,13 @@
+node_modules/
+storybook-static/
+.DS_Store
+*.log
+
+# made by the plugin harness from the stand-in build (exporter checks), not a real project
+projects/stand-in/
+
+# font files: licensed per project, kept local until their licence allows sharing
+projects/*/fonts/
+
+# a project's Figma snapshot (20-40 MB; it comes with every export zip, so it stays out of the repository)
+projects/*/figma-snapshot.json

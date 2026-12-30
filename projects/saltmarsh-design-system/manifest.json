@@ -1,0 +1,165 @@
+{
+  "format": "fundational-code-export",
+  "formatVersion": 1,
+  "version": 1,
+  "exportedAt": "2026-12-29T21:09:48.257Z",
+  "file": "Saltmarsh design system",
+  "exporterRev": "2026-12-17",
+  "fileKey": "LemtXNLYGryJjZ9kaxvnbU",
+  "counts": {
+    "variables": 1365,
+    "collections": 5,
+    "textStyles": 38,
+    "effectStyles": 18,
+    "gradients": 19,
+    "components": 271
+  },
+  "brands": [
+    {
+      "name": "Saltmarsh",
+      "selector": "[data-brand=\"saltmarsh\"]",
+      "default": true
+    },
+    {
+      "name": "Kite",
+      "selector": "[data-brand=\"kite\"]",
+      "default": false
+    }
+  ],
+  "themes": [
+    {
+      "name": "Light",
+      "selector": ":root",
+      "default": true
+    },
+    {
+      "name": "Dark",
+      "selector": "[data-theme=\"dark\"]",
+      "default": false
+    }
+  ],
+  "breakpoints": [
+    {
+      "name": "Desktop",
+      "media": null,
+      "width": 1440,
+      "default": true
+    },
+    {
+      "name": "Tablet",
+      "media": "@media (max-width: 1023px)",
+      "width": 768,
+      "default": false
+    },
+    {
+      "name": "Mobile",
+      "media": "@media (max-width: 511px)",
+      "width": 360,
+      "default": false
+    }
+  ],
+  "fluid": {
+    "widths": {
+      "Mobile": 360,
+      "Tablet": 768,
+      "Desktop": 1440
+    },
+    "tokens": [
+      "--layout-gutter",
+      "--layout-margin",
+      "--layout-panel-padding",
+      "--layout-section-gap-lg",
+      "--layout-section-gap-md",
+      "--layout-section-gap-sm",
+      "--layout-section-gap-xl",
+      "--typography-font-size-display-lg",
+      "--typography-font-size-display-md",
+      "--typography-font-size-heading-2xl",
+      "--typography-font-size-heading-lg",
+      "--typography-font-size-heading-md",
+      "--typography-font-size-heading-sm",
+      "--typography-font-size-heading-xl",
+      "--typography-letter-spacing-display-lg",
+      "--typography-letter-spacing-display-md",
+      "--typography-letter-spacing-heading-2xl",
+      "--typography-letter-spacing-heading-lg",
+      "--typography-letter-spacing-heading-md",
+      "--typography-letter-spacing-heading-sm",
+      "--typography-letter-spacing-heading-xl",
+      "--typography-line-height-display-lg",
+      "--typography-line-height-display-md",
+      "--typography-line-height-heading-2xl",
+      "--typography-line-height-heading-lg",
+      "--typography-line-height-heading-md",
+      "--typography-line-height-heading-sm",
+      "--typography-line-height-heading-xl",
+      "--typography-paragraph-spacing-display-lg",
+      "--typography-paragraph-spacing-display-md",
+      "--typography-paragraph-spacing-heading-2xl",
+      "--typography-paragraph-spacing-heading-lg",
+      "--typography-paragraph-spacing-heading-md",
+      "--typography-paragraph-spacing-heading-sm",
+      "--typography-paragraph-spacing-heading-xl"
+    ]
+  },
+  "collections": [
+    {
+      "name": "_primitives",
+      "modes": [
+        "Value"
+      ],
+      "variables": 575
+    },
+    {
+      "name": "brand",
+      "modes": [
+        "Saltmarsh",
+        "Kite"
+      ],
+      "variables": 407
+    },
+    {
+      "name": "mode",
+      "modes": [
+        "Light",
+        "Dark"
+      ],
+      "variables": 260
+    },
+    {
+      "name": "scale",
+      "modes": [
+        "Value"
+      ],
+      "variables": 47
+    },
+    {
+      "name": "responsive",
+      "modes": [
+        "Desktop",
+        "Tablet",
+        "Mobile"
+      ],
+      "variables": 76
+    }
+  ],
+  "images": [
+    "Placeholder / Light",
+    "Placeholder / Dark",
+    "Avatar/female-1",
+    "Avatar/female-2",
+    "Avatar/female-3",
+    "Avatar/female-4",
+    "Avatar/male-1",
+    "Avatar/male-2",
+    "Avatar/male-3",
+    "Avatar/male-4",
+    "Photo / Sign in",
+    "Photo / Hero",
+    "Photo / Booking",
+    "Photo / Card 1",
+    "Photo / Card 2",
+    "Photo / Card 3"
+  ],
+  "warnings": []
+}

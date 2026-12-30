@@ -1,0 +1,49 @@
+<!-- Storybook's own "Get started" onboarding checklist: not part of the component library -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  /* The frame in the system's own colours and type (2026-12-17): manager.js copies the tokens from the preview as
+     --ds-*; until they arrive the neutral values below stand in. */
+  :root { --ds-surface-canvas: #f6f7f9; --ds-surface-page: #ffffff; --ds-foreground-neutral-default: #111827; --ds-foreground-neutral-muted: #5b6472;
+    --ds-border-neutral-divider: #e6e8ec; --ds-border-neutral-default: #c5cad2; --ds-background-neutral-alpha-default: rgba(17,24,39,.06);
+    --ds-background-neutral-alpha-hovered: rgba(17,24,39,.08); --ds-background-neutral-alpha-pressed: rgba(17,24,39,.12);
+    --ds-typography-font-family-body: "Inter"; --ds-radius-inset: 8px; --ds-border-focus: #111827; }
+  html, body { scrollbar-color: var(--ds-background-neutral-alpha-pressed) transparent; }
+  body { background: var(--ds-surface-canvas) !important; }
+  .sb-bar { background: var(--ds-surface-canvas) !important; box-shadow: inset 0 -1px 0 var(--ds-border-neutral-divider) !important; }
+  .sb-bar button, .sb-bar a { color: var(--ds-foreground-neutral-muted) !important; }
+  .sb-bar button:hover, .sb-bar button[aria-expanded="true"], .sb-bar button[aria-pressed="true"], .sb-bar button:has(svg + span):not([aria-label]) { color: var(--ds-foreground-neutral-default) !important; }
+  .sb-bar button:hover { background: var(--ds-background-neutral-alpha-hovered) !important; }
+  /* the search field is one surface in the frame's colours, light or dark (2026-12-17: in dark mode it stayed white
+     with a grey box behind the text, and the results were dark on dark) */
+  .search-field { box-shadow: none !important; background: var(--ds-background-neutral-alpha-default) !important; border: 0 !important; border-radius: var(--ds-radius-inset) !important; }
+  .search-field input, .search-field > div { background: transparent !important; }
+  .sidebar-container li, .sidebar-container li *:not(svg):not(path) { color: var(--ds-foreground-neutral-default) !important; }
+  .sidebar-container li [class*="Path"], .sidebar-container li small, .sidebar-container li span + span { color: var(--ds-foreground-neutral-muted) !important; }
+  .sidebar-container li[data-highlighted="true"], .sidebar-container li:hover { background: var(--ds-background-neutral-alpha-hovered) !important; border-radius: var(--ds-radius-inset) !important; }
+  .search-field:focus-within { box-shadow: 0 0 0 1px var(--ds-border-focus) !important; border-radius: var(--ds-radius-inset) !important; }
+  .sidebar-container, .sidebar-container > div { background: var(--ds-surface-canvas) !important; }
+  .sidebar-container, .sidebar-container * { font-family: var(--ds-typography-font-family-body), "Inter", system-ui, sans-serif !important; scrollbar-width: thin; scrollbar-color: var(--ds-background-neutral-alpha-pressed) transparent; }
+  .sidebar-container { border-right: 0 !important; }
+  /* Storybook's own wrapper draws the line beside the sidebar in the theme's fixed colour (light even in dark mode): one line, the system's divider */
+  div:has(> div > .sidebar-container) { border-right: 1px solid var(--ds-border-neutral-divider) !important; }
+  /* the toolbar's dividers (empty 1 px spans) take the same fixed colour */
+  .sb-bar span:empty { background: var(--ds-border-neutral-divider) !important; }
+  .sidebar-header, .sidebar-header * { color: var(--ds-foreground-neutral-default) !important; }
+  .sidebar-container a, .sidebar-container button, .sidebar-item { color: var(--ds-foreground-neutral-default) !important; }
+  #storybook-explorer-searchfield { background: transparent !important; color: var(--ds-foreground-neutral-default) !important; border-color: transparent !important; border-radius: var(--ds-radius-inset) !important; }
+  #storybook-explorer-searchfield::placeholder { color: var(--ds-foreground-neutral-muted) !important; }
+  .sidebar-container form, .sidebar-container form > div { background: transparent !important; }
+  .sidebar-container form svg, .sidebar-container form kbd, .sidebar-container form [class*="Shortcut"] { color: var(--ds-foreground-neutral-muted) !important; border-color: var(--ds-border-neutral-divider) !important; background: transparent !important; }
+  #storybook-checklist-widget, div:has(> #storybook-checklist-widget) { display: none !important; }
+  /* a quieter frame (2026-12-07, after Ingot UI): group headings in sentence case, neutral icons, a grey selection */
+  .sidebar-subheading { letter-spacing: 0 !important; text-transform: none !important; font-size: 12px !important; font-weight: 600 !important; color: var(--ds-foreground-neutral-muted) !important; margin-top: 16px !important; }
+  .sidebar-subheading button { text-transform: none !important; letter-spacing: 0 !important; font-size: 12px !important; font-weight: 600 !important; color: var(--ds-foreground-neutral-muted) !important; }
+  .sidebar-item { border-radius: var(--ds-radius-inset) !important; }
+  .sidebar-item svg, .sidebar-subheading svg { color: var(--ds-foreground-neutral-muted) !important; }
+  .sidebar-item[data-selected="true"] { background: var(--ds-background-neutral-alpha-hovered) !important; color: var(--ds-foreground-neutral-default) !important; font-weight: 600 !important; }
+  .sidebar-item[data-selected="true"] svg { color: var(--ds-foreground-neutral-default) !important; }
+  .sidebar-item:hover:not([data-selected="true"]) { background: var(--ds-background-neutral-alpha-default) !important; }
+  /* Storybook's own "..." menu (Open in editor, copy name): no use in the catalogue, and it drew as a dark smudge on the selected item (2026-12-07) */
+  .sidebar-item [data-testid="context-menu"] { display: none !important; }
+</style>

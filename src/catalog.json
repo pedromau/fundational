@@ -1,0 +1,803 @@
+{
+ "groupOrder": [
+  "Actions",
+  "Forms",
+  "Selection",
+  "Feedback",
+  "Data display",
+  "Navigation",
+  "Page sections",
+  "Overlays",
+  "Utilities",
+  "Other"
+ ],
+ "families": [
+  {
+   "id": "avatar",
+   "label": "Avatar",
+   "group": "Data display",
+   "summary": "A picture, initials or icon that stands for a person or an organisation.",
+   "sets": [
+    "Avatar",
+    "Avatar group"
+   ]
+  },
+  {
+   "id": "tabs",
+   "label": "Tabs",
+   "group": "Navigation",
+   "summary": "Switches between related views on the same page without leaving it.",
+   "sets": [
+    "Tab"
+   ]
+  },
+  {
+   "id": "pagination",
+   "label": "Pagination",
+   "group": "Navigation",
+   "summary": "Moves through content split across several pages, such as long tables or search results.",
+   "sets": [
+    "Pagination",
+    "Pagination jumper",
+    "Pagination table",
+    "Pagination progressive",
+    "Pagination dots"
+   ]
+  },
+  {
+   "id": "counter",
+   "label": "Counter",
+   "group": "Feedback",
+   "summary": "A small number on an icon, button or tab that shows how many items need attention.",
+   "sets": [
+    "Counter brand",
+    "Counter accent",
+    "Counter neutral",
+    "Counter danger",
+    "Counter warning",
+    "Counter success",
+    "Counter info",
+    "Counter inverse",
+    "Counter elevated"
+   ]
+  },
+  {
+   "id": "badge",
+   "label": "Badge",
+   "group": "Feedback",
+   "summary": "A short label that shows a status or a category.",
+   "sets": [
+    "Badge brand",
+    "Badge accent",
+    "Badge neutral",
+    "Badge danger",
+    "Badge warning",
+    "Badge success",
+    "Badge info",
+    "Badge inverse",
+    "Badge elevated",
+    "Badge glass"
+   ]
+  },
+  {
+   "id": "icontile",
+   "label": "Icon tile",
+   "group": "Data display",
+   "summary": "An icon on a coloured tile, for features, summaries and empty states.",
+   "sets": [
+    "Icon tile brand",
+    "Icon tile accent",
+    "Icon tile neutral",
+    "Icon tile danger",
+    "Icon tile warning",
+    "Icon tile success",
+    "Icon tile info",
+    "Icon tile glass"
+   ]
+  },
+  {
+   "id": "buttons",
+   "label": "Button",
+   "group": "Actions",
+   "summary": "Starts an action, such as saving a form, confirming a choice or going to the next step.",
+   "sets": [
+    "Button / Text button / Brand",
+    "Button / Text button / Accent",
+    "Button / Text button / Danger",
+    "Button / Text button / Neutral",
+    "Button / Text button / Inverse",
+    "Button / Text button / Elevated",
+    "Button / Text button / Glass",
+    "Button / Icon button / Brand",
+    "Button / Icon button / Accent",
+    "Button / Icon button / Danger",
+    "Button / Icon button / Neutral",
+    "Button / Icon button / Inverse",
+    "Button / Icon button / Elevated",
+    "Button / Icon button / Glass"
+   ]
+  },
+  {
+   "id": "checkbox",
+   "label": "Checkbox",
+   "group": "Selection",
+   "summary": "Lets people pick one or more options from a list, or turn a single setting on or off.",
+   "sets": [
+    "Checkbox",
+    "Checkbox group",
+    "Nested checkbox group",
+    "Checkbox card"
+   ]
+  },
+  {
+   "id": "combobox",
+   "label": "Combobox",
+   "group": "Forms",
+   "summary": "A field where people type to filter a long list of options and pick one.",
+   "sets": [
+    "Combobox / Default label",
+    "Combobox / Floating label"
+   ]
+  },
+  {
+   "id": "calendar",
+   "label": "Calendar",
+   "group": "Overlays",
+   "summary": "A panel for picking a date, a date range, a month or a year.",
+   "sets": [
+    "Calendar"
+   ]
+  },
+  {
+   "id": "datepicker",
+   "label": "Date picker",
+   "group": "Forms",
+   "summary": "A field that opens a calendar so people can pick a date or a date range.",
+   "sets": [
+    "Date picker / Default label",
+    "Date picker / Floating label"
+   ]
+  },
+  {
+   "id": "flag",
+   "label": "Flag",
+   "group": "Data display",
+   "summary": "A country flag, for language, region and phone number pickers.",
+   "sets": [
+    "Flag"
+   ]
+  },
+  {
+   "id": "input",
+   "label": "Text input",
+   "group": "Forms",
+   "summary": "A field for a short piece of text, such as a name, an email or a web address.",
+   "sets": [
+    "Text input / Default label",
+    "Text input / Floating label"
+   ]
+  },
+  {
+   "id": "listbox",
+   "label": "Listbox",
+   "group": "Overlays",
+   "summary": "The list that opens from a select, a combobox or a menu, where people pick an option or an action.",
+   "sets": [
+    "Listbox"
+   ]
+  },
+  {
+   "id": "number",
+   "label": "Number input",
+   "group": "Forms",
+   "summary": "A field for numbers, with buttons to step the value up or down.",
+   "sets": [
+    "Number input / Default label",
+    "Number input / Floating label"
+   ]
+  },
+  {
+   "id": "otp",
+   "label": "OTP",
+   "group": "Forms",
+   "summary": "Boxes for entering a one-time code or PIN, one character per box.",
+   "sets": [
+    "OTP"
+   ]
+  },
+  {
+   "id": "password",
+   "label": "Password input",
+   "group": "Forms",
+   "summary": "A field for a password or another secret, hidden by default, with a button to show it.",
+   "sets": [
+    "Password input / Default label",
+    "Password input / Floating label"
+   ]
+  },
+  {
+   "id": "radio",
+   "label": "Radio",
+   "group": "Selection",
+   "summary": "Lets people pick exactly one option, with every choice visible at once.",
+   "sets": [
+    "Radio",
+    "Radio group",
+    "Radio card"
+   ]
+  },
+  {
+   "id": "search",
+   "label": "Search input",
+   "group": "Forms",
+   "summary": "A field for searching or filtering content.",
+   "sets": [
+    "Search input"
+   ]
+  },
+  {
+   "id": "select",
+   "label": "Select",
+   "group": "Forms",
+   "summary": "A field that opens a list so people can pick one option.",
+   "sets": [
+    "Select / Default label",
+    "Select / Floating label"
+   ]
+  },
+  {
+   "id": "spinner",
+   "label": "Number stepper",
+   "group": "Forms",
+   "summary": "Changes a small whole number with minus and plus buttons.",
+   "sets": [
+    "Number stepper"
+   ]
+  },
+  {
+   "id": "switch",
+   "label": "Switch",
+   "group": "Selection",
+   "summary": "Turns a setting on or off, taking effect straight away.",
+   "sets": [
+    "Switch",
+    "Switch card"
+   ]
+  },
+  {
+   "id": "textarea",
+   "label": "Text area",
+   "group": "Forms",
+   "summary": "A field for longer text over several lines, such as comments or messages.",
+   "sets": [
+    "Text area / Default label",
+    "Text area / Floating label"
+   ]
+  },
+  {
+   "id": "chip",
+   "label": "Chip",
+   "group": "Forms",
+   "summary": "Small tags that filter content, show what was entered or suggest a next step.",
+   "sets": [
+    "Chip filter",
+    "Chip input",
+    "Chip suggestion"
+   ]
+  },
+  {
+   "id": "multiselect",
+   "label": "Multi-select",
+   "group": "Forms",
+   "summary": "A field that opens a list so people can pick several options, shown as removable chips.",
+   "sets": [
+    "Multi-select / Default label",
+    "Multi-select / Floating label"
+   ]
+  },
+  {
+   "id": "masked",
+   "label": "Phone input",
+   "group": "Forms",
+   "summary": "A field for an international phone number, with a country picker for the dialling code.",
+   "sets": [
+    "Phone input / Default label",
+    "Phone input / Floating label"
+   ]
+  },
+  {
+   "id": "tooltip",
+   "label": "Tooltip",
+   "group": "Overlays",
+   "summary": "A short label that appears on hover or focus to explain an element.",
+   "sets": [
+    "Tooltip"
+   ]
+  },
+  {
+   "id": "slider",
+   "label": "Slider",
+   "group": "Forms",
+   "summary": "Picks a value or a range by dragging along a track.",
+   "sets": [
+    "Slider",
+    "Slider Range"
+   ]
+  },
+  {
+   "id": "fileupload",
+   "label": "File upload",
+   "group": "Forms",
+   "summary": "Lets people attach files by dragging them in or browsing for them.",
+   "sets": [
+    "File upload"
+   ]
+  },
+  {
+   "id": "progress",
+   "label": "Progress bar",
+   "group": "Feedback",
+   "summary": "Shows how far a task or a process has got.",
+   "sets": [
+    "Progress bar"
+   ]
+  },
+  {
+   "id": "inline-message",
+   "label": "Inline message",
+   "group": "Feedback",
+   "summary": "A message in the page that explains an error, a warning, a tip or a success.",
+   "sets": [
+    "Inline message info",
+    "Inline message warning",
+    "Inline message danger",
+    "Inline message success",
+    "Inline message neutral"
+   ]
+  },
+  {
+   "id": "toast",
+   "label": "Toast",
+   "group": "Feedback",
+   "summary": "A short message that appears for a moment above the content to confirm what just happened.",
+   "sets": [
+    "Toast info",
+    "Toast warning",
+    "Toast danger",
+    "Toast success",
+    "Toast neutral"
+   ]
+  },
+  {
+   "id": "banner",
+   "label": "Banner",
+   "group": "Feedback",
+   "summary": "An important message across the top of a page, such as an announcement or an outage.",
+   "sets": [
+    "Banner info",
+    "Banner warning",
+    "Banner danger",
+    "Banner success",
+    "Banner neutral"
+   ]
+  },
+  {
+   "id": "modal",
+   "label": "Modal",
+   "group": "Overlays",
+   "summary": "A dialog over the page for a decision or a short task that needs full attention.",
+   "sets": [
+    "Modal",
+    "Modal brand"
+   ]
+  },
+  {
+   "id": "drawer",
+   "label": "Drawer",
+   "group": "Overlays",
+   "summary": "A panel that slides in from the side for longer tasks, without leaving the page.",
+   "sets": [
+    "Drawer"
+   ]
+  },
+  {
+   "id": "accordion",
+   "label": "Accordion",
+   "group": "Navigation",
+   "summary": "Sections that expand and collapse to show or hide their content.",
+   "sets": [
+    "Accordion",
+    "Accordion group underline",
+    "Accordion group outline"
+   ]
+  },
+  {
+   "id": "segmented",
+   "label": "Segmented control",
+   "group": "Selection",
+   "summary": "A row of options where picking one switches a view or a value in place.",
+   "sets": [
+    "Segmented control"
+   ]
+  },
+  {
+   "id": "breadcrumbs",
+   "label": "Breadcrumbs",
+   "group": "Navigation",
+   "summary": "Shows where a page sits in the site and links back to the levels above it.",
+   "sets": [
+    "Breadcrumbs"
+   ]
+  },
+  {
+   "id": "table",
+   "label": "Table",
+   "group": "Data display",
+   "summary": "Data in rows and columns that people can scan, sort and act on.",
+   "sets": [
+    "Table toolbar",
+    "Table bulk actions",
+    "Table default",
+    "Table selection",
+    "Table loading",
+    "Table empty",
+    "Table error",
+    "Table mobile card"
+   ]
+  },
+  {
+   "id": "card",
+   "label": "Card",
+   "group": "Data display",
+   "summary": "A container that groups content and actions about one subject.",
+   "sets": [
+    "Card header",
+    "Card",
+    "Card image",
+    "Card reveal"
+   ]
+  },
+  {
+   "id": "navbar",
+   "label": "Navigation bar",
+   "group": "Navigation",
+   "summary": "The bar across the top of an app or a site, with the logo, the main links and the account.",
+   "sets": [
+    "Navigation bar",
+    "Navigation bar mobile menu",
+    "Navigation menu"
+   ]
+  },
+  {
+   "id": "sidebar",
+   "label": "Sidebar",
+   "group": "Navigation",
+   "summary": "The main navigation of an app, down the side of the screen.",
+   "sets": [
+    "Sidebar"
+   ]
+  },
+  {
+   "id": "stepper",
+   "label": "Stepper",
+   "group": "Navigation",
+   "summary": "Shows progress through a task split into steps, such as a checkout or a setup.",
+   "sets": [
+    "Stepper",
+    "Stepper compact"
+   ]
+  },
+  {
+   "id": "emptystate",
+   "label": "Empty state",
+   "group": "Feedback",
+   "summary": "What a page, list or table shows when there is nothing to show yet, with a way forward.",
+   "sets": [
+    "Empty state first use",
+    "Empty state no results",
+    "Empty state error",
+    "Empty state no access"
+   ]
+  },
+  {
+   "id": "sectionheader",
+   "label": "Section header",
+   "group": "Page sections",
+   "summary": "The heading that opens a page section: an eyebrow, a title, a lead and an optional action.",
+   "sets": [
+    "Section header"
+   ]
+  },
+  {
+   "id": "featureitem",
+   "label": "Feature item",
+   "group": "Page sections",
+   "summary": "One feature or benefit, with its icon, a title and a short description.",
+   "sets": [
+    "Feature item"
+   ]
+  },
+  {
+   "id": "quote",
+   "label": "Quote",
+   "group": "Page sections",
+   "summary": "Someone's words set apart from the text around them: a pull quote or a testimonial.",
+   "sets": [
+    "Quote"
+   ]
+  },
+  {
+   "id": "pricingcard",
+   "label": "Pricing card",
+   "group": "Page sections",
+   "summary": "One pricing plan: its price, what it includes and the button to choose it.",
+   "sets": [
+    "Pricing card"
+   ]
+  },
+  {
+   "id": "footer",
+   "label": "Footer",
+   "group": "Page sections",
+   "summary": "The site footer: the logo, columns of links and the legal line.",
+   "sets": [
+    "Footer"
+   ]
+  },
+  {
+   "id": "skeleton",
+   "label": "Skeleton",
+   "group": "Feedback",
+   "summary": "Placeholders that show the shape of content while it loads.",
+   "sets": [
+    "Skeleton item",
+    "Skeleton paragraph",
+    "Skeleton list item",
+    "Skeleton card"
+   ]
+  },
+  {
+   "id": "popover",
+   "label": "Popover",
+   "group": "Overlays",
+   "summary": "A small panel that opens from a button, with extra information or actions.",
+   "sets": [
+    "Popover"
+   ]
+  },
+  {
+   "id": "list",
+   "label": "List item",
+   "group": "Data display",
+   "summary": "Rows for lists of settings, contacts, notifications or results.",
+   "sets": [
+    "List item",
+    "List"
+   ]
+  },
+  {
+   "id": "loader",
+   "label": "Spinner",
+   "group": "Feedback",
+   "summary": "Shows that something is loading.",
+   "sets": [
+    "Spinner brand",
+    "Spinner neutral",
+    "Spinner inverse"
+   ]
+  },
+  {
+   "id": "divider",
+   "label": "Divider",
+   "group": "Data display",
+   "summary": "A line that separates groups of content.",
+   "sets": [
+    "Divider"
+   ]
+  },
+  {
+   "id": "link",
+   "label": "Link",
+   "group": "Navigation",
+   "summary": "Text that takes people to another page or place.",
+   "sets": [
+    "Link",
+    "Link Inverse"
+   ]
+  },
+  {
+   "id": "timepicker",
+   "label": "Time picker",
+   "group": "Forms",
+   "summary": "A field that opens a panel for picking a time.",
+   "sets": [
+    "Time panel",
+    "Time picker / Default label",
+    "Time picker / Floating label"
+   ]
+  },
+  {
+   "id": "device",
+   "label": "Device",
+   "group": "Utilities",
+   "summary": "Phone status bars and home indicators, and a browser bar, for mock-ups.",
+   "sets": [
+    "Status bar",
+    "Home indicator",
+    "Device overlay",
+    "Browser bar"
+   ]
+  },
+  {
+   "id": "keyboard",
+   "label": "Keyboard",
+   "group": "Utilities",
+   "summary": "Phone keyboards for mock-ups.",
+   "sets": [
+    "Keyboard"
+   ]
+  },
+  {
+   "id": "timeline",
+   "label": "Timeline",
+   "group": "Data display",
+   "summary": "Events shown in the order they happened.",
+   "sets": [
+    "Timeline item",
+    "Timeline"
+   ]
+  },
+  {
+   "id": "comments",
+   "label": "Comment thread",
+   "group": "Data display",
+   "summary": "A conversation about a document, a design or a record, with replies.",
+   "sets": [
+    "Comment",
+    "Comment composer",
+    "Comment thread"
+   ]
+  },
+  {
+   "id": "chat",
+   "label": "Chat",
+   "group": "Data display",
+   "summary": "Messages between people, with the time, the status, files and a box to reply, and a ready-to-use chat window.",
+   "sets": [
+    "Chat message",
+    "Chat typing indicator",
+    "Chat message box",
+    "Chat window",
+    "Chat conversation"
+   ]
+  },
+  {
+   "id": "descriptionlist",
+   "label": "Description list",
+   "group": "Data display",
+   "summary": "Pairs of labels and values for details pages and side panels.",
+   "sets": [
+    "Description list item",
+    "Description list"
+   ]
+  },
+  {
+   "id": "statcard",
+   "label": "Stat card",
+   "group": "Data display",
+   "summary": "One key number at a glance for dashboards, with how it has changed.",
+   "sets": [
+    "Stat card",
+    "Stat group"
+   ]
+  },
+  {
+   "id": "chart",
+   "label": "Chart",
+   "group": "Data display",
+   "summary": "Charts that show data, drawn in code by Apache ECharts: six of its most used types as examples, and a card to hold one with its controls.",
+   "sets": [
+    "Chart bar",
+    "Chart stacked bar",
+    "Chart line",
+    "Chart area",
+    "Chart donut",
+    "Chart heat map",
+    "Chart card"
+   ]
+  },
+  {
+   "id": "tree",
+   "label": "Tree view",
+   "group": "Data display",
+   "summary": "Nested items that people expand, collapse and select, such as folders.",
+   "sets": [
+    "Tree item",
+    "Tree"
+   ]
+  },
+  {
+   "id": "rating",
+   "label": "Rating",
+   "group": "Forms",
+   "summary": "Stars that show a score out of five, or let people give one.",
+   "sets": [
+    "Rating",
+    "Rating field"
+   ]
+  },
+  {
+   "id": "bottomsheet",
+   "label": "Bottom sheet",
+   "group": "Overlays",
+   "summary": "A panel that slides up from the bottom of a phone screen.",
+   "sets": [
+    "Bottom sheet"
+   ]
+  },
+  {
+   "id": "carousel",
+   "label": "Carousel",
+   "group": "Data display",
+   "summary": "Content that people page through sideways, such as featured stories or product cards.",
+   "sets": [
+    "Carousel hero",
+    "Carousel cards"
+   ]
+  },
+  {
+   "id": "buttongroup",
+   "label": "Button group",
+   "group": "Actions",
+   "summary": "Related buttons joined together as one control.",
+   "sets": [
+    "Button group / Brand",
+    "Button group / Accent",
+    "Button group / Neutral",
+    "Button group / Elevated"
+   ]
+  },
+  {
+   "id": "menubutton",
+   "label": "Menu button",
+   "group": "Actions",
+   "summary": "A button that opens a menu of actions.",
+   "sets": [
+    "Menu button / Brand",
+    "Menu button / Neutral"
+   ]
+  },
+  {
+   "id": "splitbutton",
+   "label": "Split button",
+   "group": "Actions",
+   "summary": "A main action next to a button that opens related actions.",
+   "sets": [
+    "Split button / Brand",
+    "Split button / Accent",
+    "Split button / Neutral",
+    "Split button / Elevated"
+   ]
+  },
+  {
+   "id": "togglegroup",
+   "label": "Toggle button",
+   "group": "Actions",
+   "summary": "Buttons that stay on when pressed, on their own or in a group, as in an editor toolbar.",
+   "sets": [
+    "Toggle button / Icon",
+    "Toggle button / Text",
+    "Toggle button group"
+   ]
+  },
+  {
+   "id": "fab",
+   "label": "Floating action button",
+   "group": "Actions",
+   "summary": "A round button that floats over the page for its main action.",
+   "sets": [
+    "Floating action button"
+   ]
+  }
+ ]
+}
