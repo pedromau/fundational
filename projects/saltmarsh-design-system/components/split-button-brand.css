@@ -259,20 +259,10 @@
   width: auto;
   min-width: 200px;
   max-width: 560px;
-  box-shadow: var(--effect-elevation-floating);
+  box-shadow: inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating);
   border-radius: var(--radius-popover);
   overflow: hidden;
   color: var(--foreground-neutral-muted);
-  position: relative;
-}
-.split-button-brand[data-state="open"] .split-button-brand__menu-wrapper-menu-container-menu-list::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  z-index: 1;
-  box-shadow: inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation);
 }
 .split-button-brand:is(:disabled, [aria-disabled="true"], :has(:disabled)) {
   position: static;

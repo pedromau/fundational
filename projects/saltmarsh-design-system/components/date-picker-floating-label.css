@@ -215,20 +215,10 @@
   align-self: stretch;
   width: auto;
   min-width: 324px;
-  box-shadow: var(--effect-elevation-floating);
+  box-shadow: inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating);
   border-radius: var(--radius-popover);
   overflow: hidden;
   color: var(--foreground-neutral-default);
-  position: relative;
-}
-.date-picker-floating-label:is([data-state="active"], :focus-within):where(:not([data-state="read-only"], [aria-readonly="true"], [data-state="disabled"], :disabled, [aria-disabled="true"])) .date-picker-floating-label__field-menu-calendar-wrapper-calendar-container-calendar::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  z-index: 1;
-  box-shadow: inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation);
 }
 .date-picker-floating-label:is([data-state="focused"], [data-focus-visible]):where(:not([data-state="read-only"], [aria-readonly="true"], [data-state="disabled"], :disabled, [aria-disabled="true"])) .date-picker-floating-label__field-menu-input-container {
   outline: var(--effect-focus-default-outline);
@@ -268,20 +258,10 @@
   align-self: stretch;
   width: auto;
   min-width: 324px;
-  box-shadow: var(--effect-elevation-floating);
+  box-shadow: inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating);
   border-radius: var(--radius-popover);
   overflow: hidden;
   color: var(--foreground-neutral-default);
-  position: relative;
-}
-.date-picker-floating-label:is([data-state="focused"], [data-focus-visible]):where(:not([data-state="read-only"], [aria-readonly="true"], [data-state="disabled"], :disabled, [aria-disabled="true"])) .date-picker-floating-label__field-menu-calendar-wrapper-calendar-container-calendar::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  z-index: 1;
-  box-shadow: inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation);
 }
 .date-picker-floating-label[data-state="read-only"] .date-picker-floating-label__field-menu-input-container {
   box-shadow: inset 0 0 0 var(--size-border-thin) var(--border-disabled);
@@ -352,20 +332,10 @@
   align-self: stretch;
   width: auto;
   min-width: 324px;
-  box-shadow: var(--effect-elevation-floating);
+  box-shadow: inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating);
   border-radius: var(--radius-popover);
   overflow: hidden;
   color: var(--foreground-neutral-default);
-  position: relative;
-}
-.date-picker-floating-label[data-state="error"] .date-picker-floating-label__field-menu-calendar-wrapper-calendar-container-calendar::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  z-index: 1;
-  box-shadow: inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation);
 }
 .date-picker-floating-label[data-state="error"] .date-picker-floating-label__feedback {
   color: var(--foreground-danger-default);
@@ -448,20 +418,10 @@
   align-self: stretch;
   width: auto;
   min-width: 324px;
-  box-shadow: var(--effect-elevation-floating);
+  box-shadow: inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating);
   border-radius: var(--radius-popover);
   overflow: hidden;
   color: var(--foreground-neutral-default);
-  position: relative;
-}
-.date-picker-floating-label[data-style="outlined"][data-filled="true"][data-state="success"] .date-picker-floating-label__field-menu-calendar-wrapper-calendar-container-calendar::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  z-index: 1;
-  box-shadow: inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation);
 }
 .date-picker-floating-label[data-style="outlined"][data-filled="true"][data-state="success"] .date-picker-floating-label__feedback {
   color: var(--foreground-success-default);
@@ -598,20 +558,10 @@
   align-self: stretch;
   width: auto;
   min-width: 324px;
-  box-shadow: var(--effect-elevation-floating);
+  box-shadow: inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating);
   border-radius: var(--radius-popover);
   overflow: hidden;
   color: var(--foreground-neutral-default);
-  position: relative;
-}
-.date-picker-floating-label[data-style="filled"][data-filled="true"][data-state="success"] .date-picker-floating-label__field-menu-calendar-wrapper-calendar-container-calendar::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  z-index: 1;
-  box-shadow: inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation);
 }
 .date-picker-floating-label[data-style="filled"][data-filled="true"][data-state="success"] .date-picker-floating-label__feedback {
   color: var(--foreground-success-default);
@@ -748,20 +698,10 @@
   align-self: stretch;
   width: auto;
   min-width: 324px;
-  box-shadow: var(--effect-elevation-floating);
+  box-shadow: inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating);
   border-radius: var(--radius-popover);
   overflow: hidden;
   color: var(--foreground-neutral-default);
-  position: relative;
-}
-.date-picker-floating-label[data-style="underlined"][data-filled="true"][data-state="success"] .date-picker-floating-label__field-menu-calendar-wrapper-calendar-container-calendar::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  z-index: 1;
-  box-shadow: inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation);
 }
 .date-picker-floating-label[data-style="underlined"][data-filled="true"][data-state="success"] .date-picker-floating-label__feedback {
   color: var(--foreground-success-default);

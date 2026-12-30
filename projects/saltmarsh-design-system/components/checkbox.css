@@ -224,7 +224,6 @@
   inset: 0;
   border-radius: inherit;
   pointer-events: none;
-  z-index: 1;
   box-shadow: inset 0 0 0 var(--size-border-thin) var(--border-disabled);
 }
 .checkbox[data-checked="checked"][data-size="medium"][data-state="read-only"] .checkbox__control-box-glyph {
@@ -243,7 +242,6 @@
   inset: 0;
   border-radius: inherit;
   pointer-events: none;
-  z-index: 1;
   box-shadow: inset 0 0 0 var(--size-border-thin) var(--border-disabled);
 }
 .checkbox[data-checked="checked"][data-size="medium"]:is(:disabled, [aria-disabled="true"], :has(:disabled)) .checkbox__control-box-glyph {
@@ -304,7 +302,6 @@
   inset: 0;
   border-radius: inherit;
   pointer-events: none;
-  z-index: 1;
   box-shadow: inset 0 0 0 var(--size-border-thin) var(--border-disabled);
 }
 .checkbox[data-checked="indeterminate"][data-size="medium"][data-state="read-only"] .checkbox__control-box-glyph {
@@ -323,7 +320,6 @@
   inset: 0;
   border-radius: inherit;
   pointer-events: none;
-  z-index: 1;
   box-shadow: inset 0 0 0 var(--size-border-thin) var(--border-disabled);
 }
 .checkbox[data-checked="indeterminate"][data-size="medium"]:is(:disabled, [aria-disabled="true"], :has(:disabled)) .checkbox__control-box-glyph {
@@ -390,7 +386,6 @@
   inset: 0;
   border-radius: inherit;
   pointer-events: none;
-  z-index: 1;
   box-shadow: inset 0 0 0 var(--size-border-thin) var(--border-disabled);
 }
 .checkbox[data-checked="checked"][data-size="small"][data-state="read-only"] .checkbox__control-box-glyph {
@@ -409,7 +404,6 @@
   inset: 0;
   border-radius: inherit;
   pointer-events: none;
-  z-index: 1;
   box-shadow: inset 0 0 0 var(--size-border-thin) var(--border-disabled);
 }
 .checkbox[data-checked="checked"][data-size="small"]:is(:disabled, [aria-disabled="true"], :has(:disabled)) .checkbox__control-box-glyph {
@@ -470,7 +464,6 @@
   inset: 0;
   border-radius: inherit;
   pointer-events: none;
-  z-index: 1;
   box-shadow: inset 0 0 0 var(--size-border-thin) var(--border-disabled);
 }
 .checkbox[data-checked="indeterminate"][data-size="small"][data-state="read-only"] .checkbox__control-box-glyph {
@@ -489,7 +482,6 @@
   inset: 0;
   border-radius: inherit;
   pointer-events: none;
-  z-index: 1;
   box-shadow: inset 0 0 0 var(--size-border-thin) var(--border-disabled);
 }
 .checkbox[data-checked="indeterminate"][data-size="small"]:is(:disabled, [aria-disabled="true"], :has(:disabled)) .checkbox__control-box-glyph {

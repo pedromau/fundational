@@ -94,7 +94,6 @@
   inset: 0;
   border-radius: inherit;
   pointer-events: none;
-  z-index: 1;
   box-shadow: inset 0 0 0 var(--size-border-thin) var(--border-neutral-subtle);
 }
 .accordion[data-style="outline"] .accordion__trigger {
@@ -164,7 +163,6 @@
   inset: 0;
   border-radius: inherit;
   pointer-events: none;
-  z-index: 1;
   box-shadow: inset 0 0 0 var(--size-border-thin) var(--border-neutral-hovered);
 }
 .accordion[data-size="medium"][data-style="outline"][data-state="active"] .accordion__content {
@@ -179,7 +177,6 @@
   inset: 0;
   border-radius: inherit;
   pointer-events: none;
-  z-index: 1;
   box-shadow: inset 0 0 0 var(--size-border-thick) var(--border-brand-default);
 }
 .accordion[data-size="medium"][data-style="outline"]:is(:disabled, [aria-disabled="true"], :has(:disabled)) .accordion__trigger-icon .lucide-icons-alignleft__vector.lucide-icons-alignleft__vector {
@@ -212,7 +209,6 @@
   inset: 0;
   border-radius: inherit;
   pointer-events: none;
-  z-index: 1;
   box-shadow: inset 0 0 0 var(--size-border-thin) var(--border-neutral-hovered);
 }
 .accordion[data-size="small"][data-style="outline"][data-state="active"] .accordion__content {
@@ -232,7 +228,6 @@
   inset: 0;
   border-radius: inherit;
   pointer-events: none;
-  z-index: 1;
   box-shadow: inset 0 0 0 var(--size-border-thick) var(--border-brand-default);
 }
 .accordion[data-size="small"][data-style="outline"]:is(:disabled, [aria-disabled="true"], :has(:disabled)) .accordion__trigger-icon .lucide-icons-alignleft__vector.lucide-icons-alignleft__vector {

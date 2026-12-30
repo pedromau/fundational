@@ -1222,7 +1222,7 @@
      "flex-shrink": "0",
      "align-self": "stretch",
      "width": "auto",
-     "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-subtle)",
+     "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-subtle)",
      "border-radius": "var(--brand-radius-card)",
      "overflow": "hidden",
      "color": "var(--foreground-neutral-muted)"
@@ -1234,7 +1234,7 @@
      "flex-shrink": "0",
      "align-self": "stretch",
      "width": "auto",
-     "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-subtle)",
+     "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-subtle)",
      "border-radius": "var(--brand-radius-card)",
      "overflow": "hidden",
      "color": "var(--foreground-neutral-muted)"
@@ -1246,7 +1246,7 @@
      "flex-shrink": "0",
      "align-self": "stretch",
      "width": "auto",
-     "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-subtle)",
+     "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-subtle)",
      "border-radius": "var(--brand-radius-card)",
      "overflow": "hidden",
      "color": "var(--foreground-neutral-muted)"
@@ -5413,8 +5413,7 @@
     "w": 246,
     "h": 88
    },
-   "css": "components/badge-glass.css",
-   "backdrop": "var(--background-brand-default)"
+   "css": "components/badge-glass.css"
   },
   {
    "name": "Badge info",
@@ -15083,8 +15082,7 @@
     "w": 1504,
     "h": 380
    },
-   "css": "components/browser-bar.css",
-   "backdrop": "var(--background-neutral-moderate)"
+   "css": "components/browser-bar.css"
   },
   {
    "name": "Button / Icon button / Accent",
@@ -26672,8 +26670,7 @@
     "w": 1696,
     "h": 120
    },
-   "css": "components/button-icon-button-glass.css",
-   "backdrop": "var(--background-brand-default)"
+   "css": "components/button-icon-button-glass.css"
   },
   {
    "name": "Button / Icon button / Inverse",
@@ -48571,8 +48568,7 @@
     "w": 3330,
     "h": 120
    },
-   "css": "components/button-text-button-glass.css",
-   "backdrop": "var(--background-brand-default)"
+   "css": "components/button-text-button-glass.css"
   },
   {
    "name": "Button / Text button / Inverse",
@@ -82412,7 +82408,7 @@
      "flex-shrink": "0",
      "width": "280px",
      "min-width": "0",
-     "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-subtle)",
+     "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-subtle)",
      "border-radius": "var(--brand-radius-card)",
      "overflow": "hidden",
      "color": "var(--foreground-neutral-default)"
@@ -82424,7 +82420,7 @@
      "flex-shrink": "0",
      "width": "280px",
      "min-width": "0",
-     "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-subtle)",
+     "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-subtle)",
      "border-radius": "var(--brand-radius-card)",
      "overflow": "hidden",
      "color": "var(--foreground-neutral-default)"
@@ -82436,7 +82432,7 @@
      "flex-shrink": "0",
      "width": "280px",
      "min-width": "0",
-     "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-subtle)",
+     "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-subtle)",
      "border-radius": "var(--brand-radius-card)",
      "overflow": "hidden",
      "color": "var(--foreground-neutral-default)"
@@ -82448,7 +82444,7 @@
      "flex-shrink": "0",
      "width": "280px",
      "min-width": "0",
-     "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-subtle)",
+     "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-subtle)",
      "border-radius": "var(--brand-radius-card)",
      "overflow": "hidden",
      "color": "var(--foreground-neutral-default)"
@@ -130601,8 +130597,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -130772,8 +130767,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -130922,8 +130916,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -131038,8 +131031,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -131454,8 +131446,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -131591,8 +131582,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -131733,8 +131723,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -132156,8 +132145,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -132359,8 +132347,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -132546,8 +132533,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -132701,8 +132687,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -133238,8 +133223,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -133412,8 +133396,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -133591,8 +133574,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -134247,8 +134229,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -134425,8 +134406,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -134584,8 +134564,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -134715,8 +134694,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -135123,8 +135101,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -135272,8 +135249,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -135426,8 +135402,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -135711,8 +135686,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -135890,8 +135864,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -136050,8 +136023,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -136182,8 +136154,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -136596,8 +136567,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -136747,8 +136717,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -136903,8 +136872,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -137194,8 +137162,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -137375,8 +137342,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -137537,8 +137503,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -137671,8 +137636,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -138090,8 +138054,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -138242,8 +138205,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -138399,8 +138361,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -143169,8 +143130,7 @@
        "align-self": "stretch",
        "width": "auto",
        "min-width": "324px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-default)"
@@ -143323,8 +143283,7 @@
        "align-self": "stretch",
        "width": "auto",
        "min-width": "324px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-default)"
@@ -143458,8 +143417,7 @@
        "align-self": "stretch",
        "width": "auto",
        "min-width": "324px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-default)"
@@ -143556,8 +143514,7 @@
        "align-self": "stretch",
        "width": "auto",
        "min-width": "324px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-default)"
@@ -143957,8 +143914,7 @@
        "align-self": "stretch",
        "width": "auto",
        "min-width": "324px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-default)"
@@ -144076,8 +144032,7 @@
        "align-self": "stretch",
        "width": "auto",
        "min-width": "324px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-default)"
@@ -144203,8 +144158,7 @@
        "align-self": "stretch",
        "width": "auto",
        "min-width": "324px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-default)"
@@ -144611,8 +144565,7 @@
        "align-self": "stretch",
        "width": "auto",
        "min-width": "324px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-default)"
@@ -144797,8 +144750,7 @@
        "align-self": "stretch",
        "width": "auto",
        "min-width": "324px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-default)"
@@ -144969,8 +144921,7 @@
        "align-self": "stretch",
        "width": "auto",
        "min-width": "324px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-default)"
@@ -145106,8 +145057,7 @@
        "align-self": "stretch",
        "width": "auto",
        "min-width": "324px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-default)"
@@ -145628,8 +145578,7 @@
        "align-self": "stretch",
        "width": "auto",
        "min-width": "324px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-default)"
@@ -145784,8 +145733,7 @@
        "align-self": "stretch",
        "width": "auto",
        "min-width": "324px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-default)"
@@ -145948,8 +145896,7 @@
        "align-self": "stretch",
        "width": "auto",
        "min-width": "324px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-default)"
@@ -146579,8 +146526,7 @@
        "align-self": "stretch",
        "width": "auto",
        "min-width": "324px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-default)"
@@ -146740,8 +146686,7 @@
        "align-self": "stretch",
        "width": "auto",
        "min-width": "324px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-default)"
@@ -146884,8 +146829,7 @@
        "align-self": "stretch",
        "width": "auto",
        "min-width": "324px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-default)"
@@ -146992,8 +146936,7 @@
        "align-self": "stretch",
        "width": "auto",
        "min-width": "324px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-default)"
@@ -147375,8 +147318,7 @@
        "align-self": "stretch",
        "width": "auto",
        "min-width": "324px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-default)"
@@ -147501,8 +147443,7 @@
        "align-self": "stretch",
        "width": "auto",
        "min-width": "324px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-default)"
@@ -147635,8 +147576,7 @@
        "align-self": "stretch",
        "width": "auto",
        "min-width": "324px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-default)"
@@ -147895,8 +147835,7 @@
        "align-self": "stretch",
        "width": "auto",
        "min-width": "324px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-default)"
@@ -148057,8 +147996,7 @@
        "align-self": "stretch",
        "width": "auto",
        "min-width": "324px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-default)"
@@ -148202,8 +148140,7 @@
        "align-self": "stretch",
        "width": "auto",
        "min-width": "324px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-default)"
@@ -148311,8 +148248,7 @@
        "align-self": "stretch",
        "width": "auto",
        "min-width": "324px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-default)"
@@ -148700,8 +148636,7 @@
        "align-self": "stretch",
        "width": "auto",
        "min-width": "324px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-default)"
@@ -148828,8 +148763,7 @@
        "align-self": "stretch",
        "width": "auto",
        "min-width": "324px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-default)"
@@ -148964,8 +148898,7 @@
        "align-self": "stretch",
        "width": "auto",
        "min-width": "324px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-default)"
@@ -149230,8 +149163,7 @@
        "align-self": "stretch",
        "width": "auto",
        "min-width": "324px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-default)"
@@ -149394,8 +149326,7 @@
        "align-self": "stretch",
        "width": "auto",
        "min-width": "324px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-default)"
@@ -149541,8 +149472,7 @@
        "align-self": "stretch",
        "width": "auto",
        "min-width": "324px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-default)"
@@ -149652,8 +149582,7 @@
        "align-self": "stretch",
        "width": "auto",
        "min-width": "324px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-default)"
@@ -150046,8 +149975,7 @@
        "align-self": "stretch",
        "width": "auto",
        "min-width": "324px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-default)"
@@ -150175,8 +150103,7 @@
        "align-self": "stretch",
        "width": "auto",
        "min-width": "324px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-default)"
@@ -150312,8 +150239,7 @@
        "align-self": "stretch",
        "width": "auto",
        "min-width": "324px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-default)"
@@ -151259,8 +151185,7 @@
     "w": 1396,
     "h": 1863
    },
-   "css": "components/device-overlay.css",
-   "backdrop": "var(--background-neutral-moderate)"
+   "css": "components/device-overlay.css"
   },
   {
    "name": "Divider",
@@ -166045,8 +165970,7 @@
     "w": 1396,
     "h": 154
    },
-   "css": "components/home-indicator.css",
-   "backdrop": "var(--background-neutral-moderate)"
+   "css": "components/home-indicator.css"
   },
   {
    "name": "Icon tile accent",
@@ -169406,8 +169330,7 @@
     "w": 912,
     "h": 128
    },
-   "css": "components/icon-tile-glass.css",
-   "backdrop": "var(--background-brand-default)"
+   "css": "components/icon-tile-glass.css"
   },
   {
    "name": "Icon tile info",
@@ -186382,8 +186305,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -186587,8 +186509,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -186796,8 +186717,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -187077,8 +186997,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -187405,8 +187324,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -187706,8 +187624,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -187987,8 +187904,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -188270,8 +188186,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -188607,8 +188522,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -188985,8 +188899,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -189306,8 +189219,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -189587,8 +189499,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -189870,8 +189781,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -190207,8 +190117,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -190585,8 +190494,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -190974,8 +190882,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -191400,8 +191307,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -191828,8 +191734,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -192257,8 +192162,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -192684,8 +192588,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -193113,8 +193016,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -193549,8 +193451,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -193987,8 +193888,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -194426,8 +194326,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -194863,8 +194762,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -195296,8 +195194,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -195732,8 +195629,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -196170,8 +196066,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -196609,8 +196504,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -197046,8 +196940,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -197614,8 +197507,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -197819,8 +197711,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -198028,8 +197919,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -198309,8 +198199,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -198610,8 +198499,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -198891,8 +198779,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -199174,8 +199061,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -199511,8 +199397,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -199832,8 +199717,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -200113,8 +199997,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -200396,8 +200279,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -200733,8 +200615,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -201106,8 +200987,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -201500,8 +201380,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -201896,8 +201775,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -202309,8 +202187,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -202722,8 +202599,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -203126,8 +203002,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -203532,8 +203407,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -203955,8 +203829,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -204372,8 +204245,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -204776,8 +204648,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -205182,8 +205053,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -205605,8 +205475,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -207777,8 +207646,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -207978,8 +207846,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -208181,8 +208048,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -208340,8 +208206,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -208913,8 +208778,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -209080,8 +208944,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -209311,8 +209174,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -209904,8 +209766,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -210130,8 +209991,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -210364,8 +210224,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -210552,8 +210411,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -211218,8 +211076,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -211414,8 +211271,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -211672,8 +211528,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -212488,8 +212343,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -212694,8 +212548,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -212906,8 +212759,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -213073,8 +212925,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -213621,8 +213472,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -213793,8 +213643,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -214028,8 +213877,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -214504,8 +214352,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -214711,8 +214558,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -214924,8 +214770,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -215092,8 +214937,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -215646,8 +215490,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -215820,8 +215663,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -216057,8 +215899,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -216539,8 +216380,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -216748,8 +216588,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -216963,8 +216802,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -217133,8 +216971,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -217692,8 +217529,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -217867,8 +217703,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -218105,8 +217940,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -232568,7 +232402,7 @@
      "max-width": "44px",
      "min-height": "44px",
      "max-height": "44px",
-     "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--component-input-border)",
+     "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--component-input-border)",
      "border-radius": "var(--radius-input)",
      "overflow": "hidden"
     },
@@ -232583,7 +232417,7 @@
      "max-width": "44px",
      "min-height": "44px",
      "max-height": "44px",
-     "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--component-input-border)",
+     "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--component-input-border)",
      "border-radius": "var(--radius-input)",
      "overflow": "hidden"
     },
@@ -232598,7 +232432,7 @@
      "max-width": "44px",
      "min-height": "44px",
      "max-height": "44px",
-     "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--component-input-border)",
+     "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--component-input-border)",
      "border-radius": "var(--radius-input)",
      "overflow": "hidden"
     },
@@ -247689,8 +247523,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -247938,8 +247771,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -248346,8 +248178,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -248603,8 +248434,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -249845,8 +249675,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -250128,8 +249957,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -250641,8 +250469,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -250930,8 +250757,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -252692,8 +252518,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -252947,8 +252772,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -253381,8 +253205,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -253644,8 +253467,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -254728,8 +254550,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -254984,8 +254805,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -255422,8 +255242,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -255687,8 +255506,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -256831,8 +256649,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -257094,8 +256911,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -257549,8 +257365,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -257817,8 +257632,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -287757,8 +287571,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -287884,8 +287697,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -288018,8 +287830,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -288147,8 +287958,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -288589,8 +288399,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -288726,8 +288535,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -288868,8 +288676,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -289269,8 +289076,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -289427,8 +289233,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -289592,8 +289397,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -289752,8 +289556,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -290309,8 +290112,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -290477,8 +290279,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -290650,8 +290451,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -291275,8 +291075,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -291412,8 +291211,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -291556,8 +291354,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -291695,8 +291492,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -292119,8 +291915,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -292263,8 +292058,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -292412,8 +292206,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -292692,8 +292485,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -292830,8 +292622,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -292975,8 +292766,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -293115,8 +292905,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -293545,8 +293334,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -293691,8 +293479,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -293842,8 +293629,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -294128,8 +293914,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -294268,8 +294053,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -294415,8 +294199,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -294557,8 +294340,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -294992,8 +294774,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -295139,8 +294920,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -295291,8 +295071,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -323213,8 +322992,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -323674,8 +323452,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -324237,8 +324014,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -324733,8 +324509,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -325318,8 +325093,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -325985,8 +325759,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -326720,8 +326493,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -327181,8 +326953,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -327744,8 +327515,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -328274,8 +328044,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -328752,8 +328521,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -329337,8 +329105,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -330004,8 +329771,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -330653,8 +330419,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -331345,8 +331110,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -331709,8 +331473,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -332343,8 +332106,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -332748,8 +332510,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -333213,8 +332974,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -333667,8 +333427,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -334196,8 +333955,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -334765,8 +334523,7 @@
        "width": "auto",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -338644,8 +338401,7 @@
     "w": 1396,
     "h": 202
    },
-   "css": "components/status-bar.css",
-   "backdrop": "var(--background-neutral-moderate)"
+   "css": "components/status-bar.css"
   },
   {
    "name": "Stepper",
@@ -368702,8 +368458,7 @@
      "flex-shrink": "0",
      "width": "224px",
      "min-width": "0",
-     "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-     "box-shadow": "var(--effect-elevation-floating)",
+     "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
      "border-radius": "var(--radius-popover)",
      "overflow": "hidden",
      "color": "var(--foreground-neutral-default)"
@@ -371042,8 +370797,7 @@
      "flex-shrink": "0",
      "width": "224px",
      "min-width": "0",
-     "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-     "box-shadow": "var(--effect-elevation-floating)",
+     "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
      "border-radius": "var(--radius-popover)",
      "overflow": "hidden",
      "color": "var(--foreground-neutral-default)"
@@ -406394,8 +406148,7 @@
        "width": "200px",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -406833,8 +406586,7 @@
        "width": "200px",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -439986,8 +439738,7 @@
        "width": "264px",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"
@@ -442684,8 +442435,7 @@
        "width": "264px",
        "min-width": "200px",
        "max-width": "560px",
-       "--stroke-over": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation)",
-       "box-shadow": "var(--effect-elevation-floating)",
+       "box-shadow": "inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating)",
        "border-radius": "var(--radius-popover)",
        "overflow": "hidden",
        "color": "var(--foreground-neutral-muted)"

@@ -236,7 +236,6 @@
   inset: 0;
   border-radius: inherit;
   pointer-events: none;
-  z-index: 1;
   box-shadow: inset 0 0 0 var(--size-border-thin) var(--component-input-border);
 }
 .search-input[data-filled="true"] .search-input__input-container-container-text-container-input-text {
@@ -297,7 +296,6 @@
   inset: 0;
   border-radius: inherit;
   pointer-events: none;
-  z-index: 1;
   box-shadow: inset 0 0 0 var(--size-border-thin) var(--border-focus);
 }
 .search-input:is([data-state="active"], :focus-within):where(:not([data-state="read-only"], [aria-readonly="true"], [data-state="disabled"], :disabled, [aria-disabled="true"])) .search-input__input-container-container-text-container-value-row {
@@ -341,7 +339,6 @@
   inset: 0;
   border-radius: inherit;
   pointer-events: none;
-  z-index: 1;
   box-shadow: inset 0 0 0 var(--size-border-thin) var(--border-focus);
 }
 .search-input[data-state="read-only"] .search-input__input-container {
@@ -590,7 +587,6 @@
   inset: 0;
   border-radius: inherit;
   pointer-events: none;
-  z-index: 1;
   box-shadow: inset 0 0 0 var(--size-border-thin) var(--component-input-border-hovered);
 }
 .search-input[data-style="outline"][data-filled="true"][data-size="medium"]:is(:hover, [data-state="hovered"]):where(:not([data-state="read-only"], [aria-readonly="true"], [data-state="disabled"], :disabled, [aria-disabled="true"])) .search-input__input-container {
@@ -606,7 +602,6 @@
   inset: 0;
   border-radius: inherit;
   pointer-events: none;
-  z-index: 1;
   box-shadow: inset 0 0 0 var(--size-border-thin) var(--component-input-border-hovered);
 }
 .search-input[data-style="outline"][data-filled="true"][data-size="medium"]:is([data-state="active"], :focus-within):where(:not([data-state="read-only"], [aria-readonly="true"], [data-state="disabled"], :disabled, [aria-disabled="true"])) .search-input__input-container-container-text-container-value-row {
@@ -643,7 +638,6 @@
   inset: 0;
   border-radius: inherit;
   pointer-events: none;
-  z-index: 1;
   box-shadow: inset 0 0 0 var(--size-border-thin) var(--border-disabled);
 }
 .search-input[data-style="outline"][data-filled="false"][data-size="medium"][data-state="read-only"] .search-input__input-container-container-leading-icon .lucide-icons-search__vector.lucide-icons-search__vector {
@@ -664,7 +658,6 @@
   inset: 0;
   border-radius: inherit;
   pointer-events: none;
-  z-index: 1;
   box-shadow: inset 0 0 0 var(--size-border-thin) var(--border-disabled);
 }
 .search-input[data-style="outline"][data-filled="true"][data-size="medium"][data-state="read-only"] .search-input__input-container-container-leading-icon .lucide-icons-search__vector.lucide-icons-search__vector {
@@ -685,7 +678,6 @@
   inset: 0;
   border-radius: inherit;
   pointer-events: none;
-  z-index: 1;
   box-shadow: inset 0 0 0 var(--size-border-thin) var(--border-disabled);
 }
 .search-input[data-style="outline"][data-filled="false"][data-size="medium"]:is(:disabled, [aria-disabled="true"], :has(:disabled)) .search-input__label .parts-input-label__text-container-label-group-label.parts-input-label__text-container-label-group-label {
@@ -721,7 +713,6 @@
   inset: 0;
   border-radius: inherit;
   pointer-events: none;
-  z-index: 1;
   box-shadow: inset 0 0 0 var(--size-border-thin) var(--border-disabled);
 }
 .search-input[data-style="outline"][data-filled="true"][data-size="medium"]:is(:disabled, [aria-disabled="true"], :has(:disabled)) .search-input__label .parts-input-label__text-container-label-group-label.parts-input-label__text-container-label-group-label {
@@ -761,7 +752,6 @@
   inset: 0;
   border-radius: inherit;
   pointer-events: none;
-  z-index: 1;
   box-shadow: inset 0 0 0 var(--size-border-thin) var(--component-input-border-hovered);
 }
 .search-input[data-style="outline"][data-filled="true"][data-size="small"]:is(:hover, [data-state="hovered"]):where(:not([data-state="read-only"], [aria-readonly="true"], [data-state="disabled"], :disabled, [aria-disabled="true"])) .search-input__input-container {
@@ -777,7 +767,6 @@
   inset: 0;
   border-radius: inherit;
   pointer-events: none;
-  z-index: 1;
   box-shadow: inset 0 0 0 var(--size-border-thin) var(--component-input-border-hovered);
 }
 .search-input[data-style="outline"][data-filled="false"][data-size="small"]:is([data-state="active"], :focus-within):where(:not([data-state="read-only"], [aria-readonly="true"], [data-state="disabled"], :disabled, [aria-disabled="true"])) .search-input__input-container-container-text-container-value-row-input-text {
@@ -822,7 +811,6 @@
   inset: 0;
   border-radius: inherit;
   pointer-events: none;
-  z-index: 1;
   box-shadow: inset 0 0 0 var(--size-border-thin) var(--border-disabled);
 }
 .search-input[data-style="outline"][data-filled="false"][data-size="small"][data-state="read-only"] .search-input__input-container-container-leading-icon .lucide-icons-search__vector.lucide-icons-search__vector {
@@ -843,7 +831,6 @@
   inset: 0;
   border-radius: inherit;
   pointer-events: none;
-  z-index: 1;
   box-shadow: inset 0 0 0 var(--size-border-thin) var(--border-disabled);
 }
 .search-input[data-style="outline"][data-filled="true"][data-size="small"][data-state="read-only"] .search-input__input-container-container-leading-icon .lucide-icons-search__vector.lucide-icons-search__vector {
@@ -864,7 +851,6 @@
   inset: 0;
   border-radius: inherit;
   pointer-events: none;
-  z-index: 1;
   box-shadow: inset 0 0 0 var(--size-border-thin) var(--border-disabled);
 }
 .search-input[data-style="outline"][data-filled="false"][data-size="small"]:is(:disabled, [aria-disabled="true"], :has(:disabled)) .search-input__label .parts-input-label__text-container-label-group-label.parts-input-label__text-container-label-group-label {
@@ -900,7 +886,6 @@
   inset: 0;
   border-radius: inherit;
   pointer-events: none;
-  z-index: 1;
   box-shadow: inset 0 0 0 var(--size-border-thin) var(--border-disabled);
 }
 .search-input[data-style="outline"][data-filled="true"][data-size="small"]:is(:disabled, [aria-disabled="true"], :has(:disabled)) .search-input__label .parts-input-label__text-container-label-group-label.parts-input-label__text-container-label-group-label {
