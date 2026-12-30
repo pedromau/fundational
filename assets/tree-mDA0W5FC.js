@@ -1,0 +1,36 @@
+import{n as e,r as t}from"./rolldown-runtime-sJBDdmOt.js";import{J as n,Y as r,d as i,l as a,p as o,u as s}from"./iframe-CFLqkbxt.js";var c=t({Counts:()=>_,Overview:()=>g,Picking:()=>v,Small:()=>y,Teams:()=>x,docs:()=>p,page:()=>m,playground:()=>h}),l,u,d,f,p,m,h,g,_,v,y,b,x;function S(){return(S=e((()=>{r(),i(),l=(e,...t)=>s(e,...t),u=[{label:`src`,icon:`FolderOpen`,open:!0,children:[{label:`components`,icon:`Folder`,children:[{label:`Basket.js`,icon:`Code`},{label:`Payment.js`,icon:`Code`}]},{label:`pages`,icon:`Folder`,children:[{label:`checkout.js`,icon:`Code`}]},{label:`index.js`,icon:`Code`}]},{label:`public`,icon:`Folder`,children:[{label:`favicon.svg`,icon:`File`}]},{label:`package.json`,icon:`File`},{label:`README.md`,icon:`File`}],d=[{label:`Contracts`,icon:`Folder`,meta:`18 files`,open:!0,children:[{label:`Suppliers`,icon:`Folder`,meta:`11 files`,children:[{label:`Coffee roaster 2026.pdf`,icon:`File`}]},{label:`Leases`,icon:`Folder`,meta:`7 files`,children:[{label:`Rua das Flores shop.pdf`,icon:`File`}]}]},{label:`Invoices`,icon:`Folder`,meta:`240 files`,children:[{label:`2026`,icon:`Folder`,meta:`96 files`},{label:`2025`,icon:`Folder`,meta:`144 files`}]},{label:`Archive`,icon:`Archive`,meta:`Read only`}],f=[{label:`Getting started`,icon:`Folder`,open:!0,children:[{label:`Create an account`,icon:`File`},{label:`Invite your team`,icon:`File`}]},{label:`Payments`,icon:`Folder`,children:[{label:`Refunds`,icon:`File`},{label:`Card payments`,icon:`File`}]},{label:`Shipping`,icon:`Folder`,children:[{label:`Delivery times`,icon:`File`},{label:`Returns`,icon:`File`}]}],p={usage:`import { Tree } from 'src/components/Composite.js';
+
+Tree({ label: 'Files', items: [{ label: 'src', icon: 'Folder', children: [{ label: 'index.js', icon: 'Code' }] }] });`},m={editorial:`tree`,usage:`import { Tree } from 'src/components/Composite.js';
+
+Tree({
+  label: 'Project files',
+  items: [
+    { label: 'src', icon: 'FolderOpen', open: true, children: [   // open at first (top level only)
+      { label: 'components', icon: 'Folder', meta: '12 files', children: [...] },
+      { label: 'index.js', icon: 'Code' },
+    ] },
+    { label: 'package.json', icon: 'File' },
+  ],
+  onSelect: (item) => openFile(item),   // without it, a click on a folder opens or closes it
+});`,when:`- **Tree view**: a hierarchy people open level by level and pick one item from: files and folders, a help centre's sections, an organisation's teams.
+- Keep it to four levels at most; deeper trees are hard to follow, so split them into pages.
+- **Small** in a dense side panel, **Medium** by default.
+- **Not a tree:** one level of items is a **List**; a site's main sections are the **Sidebar**; sections that show their content in place are an **Accordion**.`,a11y:'| Key | What it does |\n|---|---|\n| Tab | Moves into the tree (one stop) and out of it |\n| Up · Down | The previous or next visible item |\n| Right | Opens a closed folder; on an open one, goes to its first child |\n| Left | Closes an open folder; otherwise goes to its parent |\n| Home · End | The first or the last visible item |\n| Enter · Space | Selects the item |\n\n- `role="tree"` named by its `label`; each row a `treeitem` with its level (`aria-level`), whether it is open (`aria-expanded`, folders only) and whether it is selected (`aria-selected`).\n- The chevron turns as a folder opens; a click on it opens or closes the folder, a click on the name selects it (when `onSelect` is set).\n- A row\'s `meta` ("18 files") is part of its name, so it is read too.',api:[[`label`,`string`,`Tree`,`The tree's name for screen readers.`,``],[`items`,`Array<{ label, icon?, meta?, open?, children? }>`,`[]`,`The top level; each item's children are the next level (up to 4 drawn).`,`Items slot (Tree item, Level 1 to 4)`],[`items[].icon`,`icon name`,`File`,`The icon before the name: Folder, FolderOpen, File, Code ...`,`Leading Icon, ↳ Leading Icon`],[`items[].meta`,`string`,``,`A short note at the end of the row: a count, "Read only".`,`Meta, ✏️ Meta`],[`items[].open`,`boolean`,`false`,`A top-level folder open at first.`,`Disclosure: Open`],[`onSelect`,`(item) => void`,``,`Runs when an item is selected. With it, a click on a folder's name selects it and the chevron opens it.`,`Selected`],[`Size`,`'Medium' | 'Small'`,`Medium`,`Row height: Small for dense side panels.`,`Size`]]},h={render:({Size:e})=>l(360,n({label:`Project files`,items:u,Size:e})),args:{Size:`Medium`},argTypes:{Size:{control:`inline-radio`,options:[`Medium`,`Small`]}}},g={name:`Overview`,...a(`A project's files: open folders with the chevron or the arrow keys.`,()=>l(360,n({label:`Project files`,items:u})),`Tree({ label: 'Project files', items: [
+  { label: 'src', icon: 'FolderOpen', open: true, children: [
+    { label: 'components', icon: 'Folder', children: [{ label: 'Basket.js', icon: 'Code' }] },
+    { label: 'index.js', icon: 'Code' },
+  ] },
+  { label: 'package.json', icon: 'File' },
+] });`,{parameters:{ds:{kind:`overview`}}})},_={name:`Counts beside folders`,...a(`A short note at the end of a row says what is inside before you open it.`,()=>l(360,n({label:`Documents`,items:d})),`Tree({ label: 'Documents', items: [
+  { label: 'Contracts', icon: 'Folder', meta: '18 files', open: true, children: [
+    { label: 'Suppliers', icon: 'Folder', meta: '11 files', children: [...] },
+  ] },
+  { label: 'Archive', icon: 'Archive', meta: 'Read only' },
+] });`)},v={name:`Picking an article`,...a(`With onSelect, a click on a name selects it; the line under the tree shows what was picked.`,()=>{let e=o(`Pick an article`,`text-body-sm`);return e.setAttribute(`aria-live`,`polite`),l(320,n({label:`Help centre`,items:f,onSelect:t=>{e.textContent=`Showing: ${t.label}`}}),e)},`Tree({ label: 'Help centre', items: [
+  { label: 'Getting started', icon: 'Folder', open: true, children: [{ label: 'Create an account', icon: 'File' }] },
+  { label: 'Payments', icon: 'Folder', children: [{ label: 'Refunds', icon: 'File' }] },
+], onSelect: (article) => showArticle(article) });`)},y={name:`Small, in a side panel`,...a(`Shorter rows for a panel next to the content.`,()=>l(320,n({label:`Help centre`,items:f,Size:`Small`})),`Tree({ label: 'Help centre', Size: 'Small', items });`)},b=[{label:`Operations`,icon:`Folder`,meta:`42 people`,open:!0,children:[{label:`Ground crew`,icon:`User`,meta:`18`},{label:`Baggage`,icon:`Luggage`,meta:`14`},{label:`Cabin`,icon:`Armchair`,meta:`10`}]},{label:`Customer care`,icon:`Folder`,meta:`16 people`,children:[{label:`Phone`,icon:`MessageSquare`,meta:`9`},{label:`Chat`,icon:`MessageSquare`,meta:`7`}]},{label:`Finance`,icon:`Folder`,meta:`8 people`,children:[{label:`Payroll`,icon:`CreditCard`,meta:`3`}]}],x={name:`Teams in an organisation`,...a(`Departments and their teams, each with how many people it has.`,()=>l(360,n({label:`Teams`,items:b})),`Tree({ label: 'Teams', items: [
+  { label: 'Operations', icon: 'Folder', meta: '42 people', open: true, children: [
+    { label: 'Ground crew', icon: 'User', meta: '18' }, { label: 'Baggage', icon: 'Luggage', meta: '14' },
+  ] },
+] });`)}})))()}export{x as a,m as c,y as i,h as l,g as n,p as o,v as r,S as s,_ as t,c as u};

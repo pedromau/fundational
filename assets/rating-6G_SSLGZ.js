@@ -1,0 +1,32 @@
+import{n as e,r as t}from"./rolldown-runtime-sJBDdmOt.js";import{m as n,u as r}from"./render-CnfqwJ8i.js";import{a as i,s as a}from"./Field-CIBXKsJr.js";import{f as o,m as s}from"./Controls-CmQaPDk3.js";import{r as c,t as l}from"./Button-DgrdMu4Y.js";import{_ as u,a as d,d as f,f as p,l as m,m as h,p as g,u as _}from"./iframe-CFLqkbxt.js";var v=t({InList:()=>D,Needed:()=>k,Overview:()=>T,Review:()=>A,ShowScore:()=>E,Sizes:()=>O,docs:()=>y,page:()=>C,playground:()=>w}),y,b,x,S,C,w,T,E,D,O,k,A;function j(){return(j=e((()=>{s(),a(),c(),r(),f(),y={usage:`import { RatingField } from 'src/components/Controls.js';
+import { render } from 'src/render.js';
+
+RatingField({ label: 'Your rating', value: 0, onChange: (stars) => {} });          // to give a rating
+render('Rating', { Value: '4.5', 'Value text': true, Count: true, '✏️ Count': '(128 reviews)' });   // to show one`,notes:`## Keyboard and screen readers
+
+- The field is a radio group of five stars ("3 stars"): click one, or use the arrow keys. Pointing at a star previews that rating.
+- The Rating that only shows a score is not interactive; give it the score in text too (its value text does).`},b=320,x=e=>n(`Rating`,e),S=(e,t,n,r)=>{let i=_(360,u(e,`text-body-md-strong`),g(t),x({Value:n,Size:`Small`,"Value text":!0,Count:!0,"✏️ Count":r}));return i.style.gap=`var(--space-4)`,i},C={editorial:`rating`,usage:`import { RatingField } from 'src/components/Controls.js';
+import { render } from 'src/render.js';
+
+// to give a rating
+RatingField({ label: 'Your rating', value: 0, onChange: (stars) => {} });
+
+// to show one (not interactive)
+render('Rating', { Value: '4.5', 'Value text': true, Count: true, '✏️ Count': '(128 reviews)' });`,when:`- **Rating field**: asks for a score from 1 to 5 stars, in a review or after a service. Whole stars only.
+- **Rating**: shows a score that has been given, with halves (4.5), next to what it rates. Add the number (Value text) and how many reviews it comes from (Count): a score from 3 reviews means little.
+- A rating is an opinion. For a level or a measure use a **Progress bar**; for a choice between named options a **Radio group** or **Segmented control**.
+- Ask for the stars first and the words after: a review form leads with the Rating field and the text is optional.`,a11y:`| Key | What it does |
+|---|---|
+| Tab | Moves to the chosen star (the stars are one stop) |
+| ← → · ↑ ↓ | One star less or more, chosen at once |
+| Space · Enter | Chooses the star with the focus |
+
+- The Rating field is a \`role="radiogroup"\` named by its label; each star is a radio named "1 star", "2 stars" ... with \`aria-checked\`.
+- Pointing at a star previews that score; leaving shows the chosen one again. Nothing is chosen until a click or a key.
+- Read Only and Disabled stars are \`aria-disabled\` and can't change.
+- The Rating that shows a score is a picture: keep its value text on, or put the score in text next to it ("Rated 4.5 out of 5"), as stars alone aren't read.`,api:[[`label`,`string`,`Rating`,`What is rated: shown above the stars and names the group.`,`the label part's text`],[`value`,`number (0 to 5)`,`0`,`The stars chosen; 0 = none yet.`,``],[`message`,`string`,``,`Help text under the stars, or the error when State is Error.`,`Feedback Message + its text`],[`State`,`'Enabled' | 'Error' | 'Read Only' | 'Disabled'`,`Enabled`,`Read Only shows a rating already given; Error when one is needed.`,`State`],[`onChange`,`(stars) => void`,``,`Runs when a star is chosen.`,``],[`render('Rating', ...)`,`{ Value, Size, 'Value text', Count, '✏️ Count' }`,``,`Shows a score: Value from 0 to 5 in halves, the number beside it, and the review count.`,`Rating: Value, Size, Value text, Count, ✏️ Count`]]},w={render:({label:e,value:t,state:n})=>_(b,o({label:e,value:t,State:n===`Default`?void 0:n})),args:{label:`How was your stay?`,value:4,state:`Default`},argTypes:{label:{control:`text`},value:{control:{type:`number`,min:0,max:5}},state:{control:`inline-radio`,options:[`Default`,`Error`]}}},T={name:`Overview`,...m(`Five stars to give a score; point at one to preview it, click to choose.`,()=>_(b,o({label:`How was your stay?`})),`RatingField({ label: 'How was your stay?', onChange: (stars) => {} });`,{parameters:{ds:{kind:`overview`}}})},E={name:`Showing a score`,...m(`A score that was given, in halves, with the number and how many reviews.`,()=>_(b,x({Value:`4.5`,"Value text":!0,Count:!0,"✏️ Count":`(128 reviews)`})),`render('Rating', { Value: '4.5', 'Value text': true, Count: true, '✏️ Count': '(128 reviews)' });`)},D={name:`In a list of results`,...m(`Small, under the name: enough to compare at a glance.`,()=>{let e=_(360,S(`Casa do Rio`,`Ribeira, Porto`,`4.5`,`(312 reviews)`),S(`Hotel Infante`,`Baixa, Porto`,`4`,`(87 reviews)`),S(`Quinta da Ponte`,`Gaia, 3 km from the centre`,`3.5`,`(24 reviews)`));return e.style.gap=`var(--space-24)`,e},`render('Rating', { Value: '4.5', Size: 'Small', 'Value text': true, Count: true, '✏️ Count': '(312 reviews)' });`)},O={name:`Sizes`,...m(`Small in lists and cards; Medium on a page; Large where the score leads.`,()=>_(b,...[`Small`,`Medium`,`Large`].map(e=>x({Value:`4`,Size:e,"Value text":!0}))),`render('Rating', { Value: '4', Size: 'Small', 'Value text': true });
+render('Rating', { Value: '4', 'Value text': true });                    // Medium
+render('Rating', { Value: '4', Size: 'Large', 'Value text': true });`)},k={name:`When a rating is needed`,...m(`Say it in the message; the stars alone don't explain what is missing.`,()=>_(b,o({label:`Rate the driver`,State:`Error`,message:`Choose from 1 to 5 stars to send your review.`})),`RatingField({ label: 'Rate the driver', State: 'Error', message: 'Choose from 1 to 5 stars to send your review.' });`)},A={name:`A review form`,...m(`The stars first, the words optional, one action to send.`,()=>h(400,p(`Rate your stay`,`Casa do Rio, 12 to 15 March`),o({label:`Overall`}),i({label:`What stood out?`,placeholder:`The room, the breakfast, the people...`,message:`Optional. Shown with your first name.`}),d(l({Label:`Send review`}),l({Label:`Not now`,Color:`Neutral`,Style:`Ghost`}))),`RatingField({ label: 'Overall', onChange: (stars) => {} });
+TextArea({ label: 'What stood out?', message: 'Optional. Shown with your first name.' });
+Button({ Label: 'Send review' });
+Button({ Label: 'Not now', Color: 'Neutral', Style: 'Ghost' });`)}})))()}export{E as a,j as c,v as d,A as i,C as l,k as n,O as o,T as r,y as s,D as t,w as u};

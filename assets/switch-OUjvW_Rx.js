@@ -1,0 +1,27 @@
+import{n as e,r as t}from"./rolldown-runtime-sJBDdmOt.js";import{c as n,l as r,s as i}from"./Choice-Iew4w31J.js";import{d as a,f as o,l as s,m as c,u as l}from"./iframe-CFLqkbxt.js";import{r as u,t as d}from"./_choice-DSK6yR2S.js";var f=t({Cards:()=>w,Disabled:()=>S,Off:()=>x,Overview:()=>y,Settings:()=>C,WithDescription:()=>b,docs:()=>g,page:()=>_,playground:()=>v}),p,m,h,g,_,v,y,b,x,S,C,w;function T(){return(T=e((()=>{r(),a(),u(),p=320,m=(e,...t)=>l(e,...t),h=(...e)=>{let t=l(360,...e);return t.style.gap=`var(--space-12)`,t},g={usage:`import { Switch } from 'src/components/Choice.js';
+
+Switch({ label: 'Notifications' });`,notes:d},_={editorial:`switch`,usage:`import { Switch, SwitchCard } from 'src/components/Choice.js';
+
+Switch({
+  label: 'Notifications',
+  description: 'Payments and security alerts.',
+  checked: true,
+  onChange: (on) => save({ notifications: on }),   // takes effect at once: no Save button
+});`,when:`- **Switch**: a setting that takes effect the moment it changes: notifications, dark mode, location.
+- **Checkbox** for a yes / no that is sent with a form and confirmed by a button ("I accept the terms").
+- **Radio group** or **Segmented control** when the choice is between named options, not on / off.
+- Name the setting, not the action: "Notifications", not "Turn on notifications". The switch says on or off.
+- If changing it can fail (it saves to a server), show the result: put it back and say why when it fails.`,a11y:`| Key | What it does |
+|---|---|
+| Tab | Moves to the switch |
+| Space | Turns it on or off |
+
+- A real \`<input type="checkbox" role="switch">\`, visually hidden, inside a \`<label>\`: screen readers say "switch, on" or "off".
+- The label names the setting; the description is read with it.
+- Its look changes at once and the thumb slides; with reduced motion it moves without the slide.
+- Disabled switches are skipped by Tab: say why next to them.`,api:[[`label`,`string`,`Label`,`The setting's name, beside the switch; clicking it switches.`,`✏️ Label`],[`description`,`string`,``,`A second line: what it changes.`,`Description + ✏️ Description`],[`checked`,`boolean`,`false`,`On.`,`Selected: On`],[`State`,`'Enabled' | 'Error' | 'Read Only' | 'Disabled'`,`Enabled`,`Hovered and Focused come from the pointer and the keyboard.`,`State`],[`onChange`,`(on) => void`,``,`Runs as soon as it is switched.`,``],[`SwitchCard`,`{ label, description, checked, Value, '✏️ Value', Icon, '↳ Icon', Style }`,``,`A setting as a card: a title, a line, an icon; the whole card switches.`,`Switch card`]]},v={render:({label:e,description:t,checked:n,state:r})=>m(p,i({label:e,description:t||void 0,checked:n,State:r===`Default`?void 0:r})),args:{label:`Notifications`,description:``,checked:!0,state:`Default`},argTypes:{label:{control:`text`},description:{control:`text`},checked:{control:`boolean`},state:{control:`inline-radio`,options:[`Default`,`Error`,`Read Only`,`Disabled`]}}},y={name:`Overview`,...s(`A setting and its switch; it takes effect at once.`,()=>m(p,i({label:`Notifications`,checked:!0})),`Switch({ label: 'Notifications', checked: true, onChange: (on) => {} });`,{parameters:{ds:{kind:`overview`}}})},b={name:`With a description`,...s(`A second line says what the setting changes.`,()=>m(p,i({label:`Location`,description:`Shows branches and cash machines near you.`,checked:!0})),`Switch({ label: 'Location', description: 'Shows branches and cash machines near you.', checked: true });`)},x={name:`On and off`,...s(`Both positions, side by side in a list.`,()=>m(p,i({label:`Payments`,checked:!0}),i({label:`Statements`})),`Switch({ label: 'Payments', checked: true });
+Switch({ label: 'Statements' });`)},S={name:`Read only and disabled`,...s(`A setting someone else controls, and one that is not available; say why.`,()=>m(p,i({label:`Two-step sign in`,description:`Required by your company.`,checked:!0,State:`Read Only`}),i({label:`Contactless`,description:`Turn your card on first.`,State:`Disabled`})),`Switch({ label: 'Two-step sign in', description: 'Required by your company.', checked: true, State: 'Read Only' });
+Switch({ label: 'Contactless', description: 'Turn your card on first.', State: 'Disabled' });`)},C={name:`A settings list`,...s(`Settings that save themselves, grouped under a title.`,()=>c(360,o(`Notifications`,`Changes save as you make them.`),i({label:`Payments`,description:`Every payment in and out.`,checked:!0}),i({label:`Security alerts`,description:`New devices and sign-ins.`,checked:!0}),i({label:`Offers`,description:`At most one a month.`})),`Switch({ label: 'Payments', description: 'Every payment in and out.', checked: true });
+Switch({ label: 'Security alerts', description: 'New devices and sign-ins.', checked: true });
+Switch({ label: 'Offers', description: 'At most one a month.' });`)},w={name:`Switch cards`,...s(`A setting that needs more room: an icon, a title and what it does.`,()=>h(n({label:`Round-ups`,description:`Save the change from every card payment`,checked:!0,Icon:!0,"↳ Icon":`TrendingUp`}),n({label:`Travel mode`,description:`No foreign fees while you are abroad`,Icon:!0,"↳ Icon":`Plane`})),`SwitchCard({ label: 'Round-ups', description: 'Save the change from every card payment', checked: true, Icon: true, '↳ Icon': 'TrendingUp' });
+SwitchCard({ label: 'Travel mode', description: 'No foreign fees while you are abroad', Icon: true, '↳ Icon': 'Plane' });`)}})))()}export{C as a,T as c,f as d,y as i,_ as l,S as n,b as o,x as r,g as s,w as t,v as u};
