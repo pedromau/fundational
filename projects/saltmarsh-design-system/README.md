@@ -1,6 +1,6 @@
 # Saltmarsh design system: design tokens
 
-Exported from the Figma file by the Fundational plugin (version 1, 2026-12-29). Every name is the Figma name: `background/brand/default` in Figma is `--background-brand-default` here and `{mode.background.brand.default}` in tokens.json.
+Exported from the Figma file by the Fundational plugin (version 2, 2026-12-30). Every name is the Figma name: `background/brand/default` in Figma is `--background-brand-default` here and `{mode.background.brand.default}` in tokens.json.
 
 ## Files
 - `tokens.css`: CSS custom properties, text style classes, effects and gradients. Import it once, at the root of the app.

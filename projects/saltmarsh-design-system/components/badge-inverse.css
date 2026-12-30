@@ -13,11 +13,6 @@
   background-image: linear-gradient(var(--ds-over), var(--ds-over));
   --ds-over: transparent;
 }
-.badge-inverse .badge-inverse__round-start {
-  flex-shrink: 0;
-  width: var(--space-2);
-  height: 1px;
-}
 .badge-inverse .badge-inverse__content {
   display: flex;
   align-items: center;
@@ -46,11 +41,6 @@
   text-overflow: ellipsis;
   white-space: nowrap;
   overflow-clip-margin: 0.25em;
-}
-.badge-inverse .badge-inverse__round-end {
-  flex-shrink: 0;
-  width: var(--space-2);
-  height: 1px;
 }
 .badge-inverse[data-style="moderate"] {
   background-color: var(--background-inverse-moderate);
@@ -87,7 +77,6 @@
   color: var(--foreground-inverse-default);
 }
 .badge-inverse[data-size="small"] {
-  padding: var(--space-2) var(--space-6);
   min-height: 20px;
   max-height: 20px;
 }

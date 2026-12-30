@@ -37,7 +37,6 @@
   right: 0px;
   top: 0px;
   bottom: 0px;
-  box-shadow: var(--effect-button-highlight);
   border-radius: var(--radius-full);
   background-color: var(--background-transparent);
   background-image: linear-gradient(var(--ds-over), var(--ds-over));

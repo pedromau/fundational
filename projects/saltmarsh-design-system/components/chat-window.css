@@ -277,7 +277,6 @@
   padding: var(--space-12) var(--space-16);
   flex-shrink: 0;
   min-height: 44px;
-  box-shadow: var(--effect-button-highlight);
   border-radius: var(--radius-button);
   overflow: hidden;
   color: var(--foreground-brand-on-brand);

@@ -161,7 +161,6 @@
   color: var(--foreground-success-on-success);
 }
 .toast-success[data-style="solid"] .toast-success__action {
-  box-shadow: var(--effect-button-highlight);
   backdrop-filter: none;
 }
 .toast-success[data-style="solid"] .toast-success__dismiss-target-close {

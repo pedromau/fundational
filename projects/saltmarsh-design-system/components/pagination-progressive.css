@@ -32,8 +32,5 @@
   color: var(--foreground-neutral-on-strong);
 }
 .pagination-progressive .pagination-progressive__load-more.pagination-progressive__load-more {
-  box-shadow: var(--effect-button-highlight);
-}
-.pagination-progressive .pagination-progressive__load-more.pagination-progressive__load-more {
   min-height: 44px;
 }

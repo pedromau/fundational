@@ -106,7 +106,7 @@
 .parts-listbox-option .parts-listbox-option__badge {
   display: flex;
   align-items: center;
-  padding: var(--space-2) var(--space-6);
+  padding: var(--space-2) var(--space-8);
   border-radius: var(--radius-badge);
   overflow: hidden;
   color: var(--foreground-neutral-default);

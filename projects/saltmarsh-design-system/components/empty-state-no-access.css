@@ -72,9 +72,6 @@
   color: var(--foreground-brand-on-brand);
 }
 .empty-state-no-access .empty-state-no-access__actions-primary-action.empty-state-no-access__actions-primary-action {
-  box-shadow: var(--effect-button-highlight);
-}
-.empty-state-no-access .empty-state-no-access__actions-primary-action.empty-state-no-access__actions-primary-action {
   min-height: 44px;
 }
 .empty-state-no-access .empty-state-no-access__actions-secondary-action {

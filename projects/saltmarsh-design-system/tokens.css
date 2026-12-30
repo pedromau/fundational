@@ -1381,8 +1381,7 @@
   --effect-elevation-floating: 0px 16px 32px 0px var(--fx-shadow-color), 0px 2px 8px 0px var(--fx-shadow-color);
   --effect-elevation-overlay-drop: drop-shadow(0px 24px 48px var(--fx-shadow-color)) drop-shadow(0px 8px 16px var(--fx-shadow-color));
   --effect-elevation-overlay: 0px 24px 48px 0px var(--fx-shadow-color), 0px 8px 16px 0px var(--fx-shadow-color);
-  --effect-button-highlight-drop: drop-shadow(0px 2px 2px var(--fx-shadow-color));
-  --effect-button-highlight: inset 0px 1px 0px 0px var(--color-white-3), inset 0px 2px 8px 0px var(--color-white-5), inset 0px -1px 0px 0px var(--fx-edge-shade), 0px 2px 2px 0px var(--fx-shadow-color);
+  --effect-button-highlight: none;
   --effect-blur-subtle-backdrop: blur(var(--blur-subtle));
   --effect-blur-default-backdrop: blur(var(--blur-default));
   --effect-blur-strong-backdrop: blur(var(--blur-strong));

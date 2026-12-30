@@ -70,9 +70,6 @@
   color: var(--foreground-brand-on-brand);
 }
 .sidebar .sidebar__primary-primary-action.sidebar__primary-primary-action {
-  box-shadow: var(--effect-button-highlight);
-}
-.sidebar .sidebar__primary-primary-action.sidebar__primary-primary-action {
   width: auto;
   min-height: 36px;
 }

@@ -15,11 +15,6 @@
   background-image: linear-gradient(var(--ds-over), var(--ds-over));
   --ds-over: transparent;
 }
-.badge-glass .badge-glass__round-start {
-  flex-shrink: 0;
-  width: var(--space-2);
-  height: 1px;
-}
 .badge-glass .badge-glass__content {
   display: flex;
   align-items: center;
@@ -49,13 +44,7 @@
   white-space: nowrap;
   overflow-clip-margin: 0.25em;
 }
-.badge-glass .badge-glass__round-end {
-  flex-shrink: 0;
-  width: var(--space-2);
-  height: 1px;
-}
 .badge-glass[data-size="small"] {
-  padding: var(--space-2) var(--space-6);
   min-height: 20px;
   max-height: 20px;
 }

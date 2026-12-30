@@ -13,11 +13,6 @@
   background-image: linear-gradient(var(--ds-over), var(--ds-over));
   --ds-over: transparent;
 }
-.badge-info .badge-info__round-start {
-  flex-shrink: 0;
-  width: var(--space-2);
-  height: 1px;
-}
 .badge-info .badge-info__content {
   display: flex;
   align-items: center;
@@ -46,11 +41,6 @@
   text-overflow: ellipsis;
   white-space: nowrap;
   overflow-clip-margin: 0.25em;
-}
-.badge-info .badge-info__round-end {
-  flex-shrink: 0;
-  width: var(--space-2);
-  height: 1px;
 }
 .badge-info .badge-info__content-leading .lucide-icons-boxselect__vector.lucide-icons-boxselect__vector {
   color: var(--foreground-info-on-info);
@@ -90,7 +80,6 @@
   color: var(--foreground-info-default);
 }
 .badge-info[data-size="small"] {
-  padding: var(--space-2) var(--space-6);
   min-height: 20px;
   max-height: 20px;
 }

@@ -260,7 +260,6 @@
   color: var(--foreground-danger-on-danger);
 }
 .banner-danger[data-style="solid"] .banner-danger__container-content-actions-action-1 {
-  box-shadow: var(--effect-button-highlight);
   backdrop-filter: none;
 }
 .banner-danger[data-style="solid"] .banner-danger__container-content-actions-action-2 {

@@ -84,9 +84,6 @@
   color: var(--foreground-brand-on-brand);
 }
 .carousel-hero .carousel-hero__stage-slide-bottom-action.carousel-hero__stage-slide-bottom-action {
-  box-shadow: var(--effect-button-highlight);
-}
-.carousel-hero .carousel-hero__stage-slide-bottom-action.carousel-hero__stage-slide-bottom-action {
   min-height: 44px;
 }
 .carousel-hero .carousel-hero__stage-slide-bottom-controls {

@@ -92,10 +92,18 @@
   flex-direction: column;
   align-items: flex-start;
   flex-shrink: 0;
-  box-shadow: inset 0 0 0 var(--size-border-thin) var(--border-neutral-subtle);
   border-radius: var(--brand-radius-card);
   overflow: hidden;
   color: var(--foreground-neutral-default);
+  position: relative;
+}
+.carousel-cards .carousel-cards__slides-getting-started::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 var(--size-border-thin) var(--border-neutral-subtle);
 }
 .carousel-cards .carousel-cards__slides-getting-started.carousel-cards__slides-getting-started {
   width: 280px;
@@ -106,10 +114,18 @@
   flex-direction: column;
   align-items: flex-start;
   flex-shrink: 0;
-  box-shadow: inset 0 0 0 var(--size-border-thin) var(--border-neutral-subtle);
   border-radius: var(--brand-radius-card);
   overflow: hidden;
   color: var(--foreground-neutral-default);
+  position: relative;
+}
+.carousel-cards .carousel-cards__slides-what-s-new::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 var(--size-border-thin) var(--border-neutral-subtle);
 }
 .carousel-cards .carousel-cards__slides-what-s-new.carousel-cards__slides-what-s-new {
   width: 280px;
@@ -120,10 +136,18 @@
   flex-direction: column;
   align-items: flex-start;
   flex-shrink: 0;
-  box-shadow: inset 0 0 0 var(--size-border-thin) var(--border-neutral-subtle);
   border-radius: var(--brand-radius-card);
   overflow: hidden;
   color: var(--foreground-neutral-default);
+  position: relative;
+}
+.carousel-cards .carousel-cards__slides-best-practices::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 var(--size-border-thin) var(--border-neutral-subtle);
 }
 .carousel-cards .carousel-cards__slides-best-practices.carousel-cards__slides-best-practices {
   width: 280px;
@@ -134,10 +158,18 @@
   flex-direction: column;
   align-items: flex-start;
   flex-shrink: 0;
-  box-shadow: inset 0 0 0 var(--size-border-thin) var(--border-neutral-subtle);
   border-radius: var(--brand-radius-card);
   overflow: hidden;
   color: var(--foreground-neutral-default);
+  position: relative;
+}
+.carousel-cards .carousel-cards__slides-customer-stories::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 var(--size-border-thin) var(--border-neutral-subtle);
 }
 .carousel-cards .carousel-cards__slides-customer-stories.carousel-cards__slides-customer-stories {
   width: 280px;
@@ -150,16 +182,4 @@
   flex-shrink: 0;
   border-radius: 0;
   color: var(--foreground-neutral-default);
-}
-.carousel-cards .carousel-cards__slides-getting-started {
-  box-shadow: inset 0 0 0 var(--size-border-thin) var(--border-neutral-subtle) !important;
-}
-.carousel-cards .carousel-cards__slides-what-s-new {
-  box-shadow: inset 0 0 0 var(--size-border-thin) var(--border-neutral-subtle) !important;
-}
-.carousel-cards .carousel-cards__slides-best-practices {
-  box-shadow: inset 0 0 0 var(--size-border-thin) var(--border-neutral-subtle) !important;
-}
-.carousel-cards .carousel-cards__slides-customer-stories {
-  box-shadow: inset 0 0 0 var(--size-border-thin) var(--border-neutral-subtle) !important;
 }

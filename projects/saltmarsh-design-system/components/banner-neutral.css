@@ -257,7 +257,6 @@
   color: var(--foreground-neutral-on-strong);
 }
 .banner-neutral[data-style="solid"] .banner-neutral__container-content-actions-action-1 {
-  box-shadow: var(--effect-button-highlight);
   backdrop-filter: none;
 }
 .banner-neutral[data-style="solid"] .banner-neutral__container-content-actions-action-2 {

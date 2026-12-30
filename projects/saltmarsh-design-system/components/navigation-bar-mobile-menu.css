@@ -158,9 +158,6 @@
   color: var(--foreground-brand-on-brand);
 }
 .navigation-bar-mobile-menu .navigation-bar-mobile-menu__primary-action.navigation-bar-mobile-menu__primary-action {
-  box-shadow: var(--effect-button-highlight);
-}
-.navigation-bar-mobile-menu .navigation-bar-mobile-menu__primary-action.navigation-bar-mobile-menu__primary-action {
   width: auto;
   min-height: 44px;
 }
@@ -173,7 +170,6 @@
   align-self: stretch;
   width: auto;
   min-height: 44px;
-  box-shadow: var(--effect-button-highlight);
   border-radius: var(--radius-button);
   overflow: hidden;
   color: var(--foreground-brand-on-brand);

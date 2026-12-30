@@ -260,7 +260,6 @@
   color: var(--foreground-info-on-info);
 }
 .banner-info[data-style="solid"] .banner-info__container-content-actions-action-1 {
-  box-shadow: var(--effect-button-highlight);
   backdrop-filter: none;
 }
 .banner-info[data-style="solid"] .banner-info__container-content-actions-action-2 {

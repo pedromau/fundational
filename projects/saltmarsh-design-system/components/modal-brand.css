@@ -226,9 +226,6 @@
   color: var(--foreground-brand-on-brand);
 }
 .modal-brand .modal-brand__dialog-body-footer-actions-primary-action.modal-brand__dialog-body-footer-actions-primary-action {
-  box-shadow: var(--effect-button-highlight);
-}
-.modal-brand .modal-brand__dialog-body-footer-actions-primary-action.modal-brand__dialog-body-footer-actions-primary-action {
   min-height: 44px;
 }
 .modal-brand[data-size="large"] .modal-brand__dialog {

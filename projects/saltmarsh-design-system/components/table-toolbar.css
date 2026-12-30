@@ -40,7 +40,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: var(--space-8);
+  gap: var(--space-4);
   padding: var(--space-8) var(--space-12);
   flex-shrink: 0;
   border-radius: var(--radius-chip);
@@ -55,7 +55,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: var(--space-8);
+  gap: var(--space-4);
   padding: var(--space-8) var(--space-12);
   flex-shrink: 0;
   border-radius: var(--radius-chip);
@@ -70,7 +70,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: var(--space-8);
+  gap: var(--space-4);
   padding: var(--space-8) var(--space-12);
   flex-shrink: 0;
   border-radius: var(--radius-chip);
@@ -139,9 +139,6 @@
   border-radius: var(--radius-button);
   overflow: hidden;
   color: var(--foreground-brand-on-brand);
-}
-.table-toolbar .table-toolbar__end-primary-action.table-toolbar__end-primary-action {
-  box-shadow: var(--effect-button-highlight);
 }
 .table-toolbar .table-toolbar__end-primary-action.table-toolbar__end-primary-action {
   min-height: 36px;

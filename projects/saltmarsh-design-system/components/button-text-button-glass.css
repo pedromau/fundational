@@ -23,7 +23,7 @@
 .button-text-button-glass .button-text-button-glass__content {
   display: flex;
   align-items: center;
-  gap: var(--space-8);
+  gap: var(--space-4);
   flex-shrink: 0;
 }
 .button-text-button-glass .button-text-button-glass__content-icon-leading {
@@ -39,6 +39,7 @@
 .button-text-button-glass .button-text-button-glass__content-label-container {
   display: flex;
   align-items: center;
+  padding: 0px var(--space-4);
   flex-shrink: 0;
 }
 .button-text-button-glass .button-text-button-glass__content-label-container-button {
@@ -49,10 +50,7 @@
   font-size: var(--typography-font-size-button-md);
   line-height: var(--typography-line-height-button-md);
   letter-spacing: var(--typography-letter-spacing-button-md);
-  overflow: clip;
-  text-overflow: ellipsis;
   white-space: nowrap;
-  overflow-clip-margin: 0.25em;
 }
 .button-text-button-glass .button-text-button-glass__content-icon-trailing {
   border-radius: 0;

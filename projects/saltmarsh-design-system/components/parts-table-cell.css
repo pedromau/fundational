@@ -126,7 +126,7 @@
 .parts-table-cell[data-type="badge"] .parts-table-cell__badge {
   display: flex;
   align-items: center;
-  padding: var(--space-2) var(--space-6);
+  padding: var(--space-2) var(--space-8);
   flex-shrink: 0;
   min-height: 20px;
   max-height: 20px;
@@ -355,7 +355,6 @@
   padding: var(--space-6) var(--space-16);
 }
 .parts-table-cell[data-type="badge"][data-size="large"] .parts-table-cell__badge {
-  padding: var(--space-2) var(--space-8);
   min-height: 24px;
   max-height: 24px;
 }

@@ -130,9 +130,6 @@
   color: var(--foreground-brand-on-brand);
 }
 .bottom-sheet .bottom-sheet__sheet-footer-apply.bottom-sheet__sheet-footer-apply {
-  box-shadow: var(--effect-button-highlight);
-}
-.bottom-sheet .bottom-sheet__sheet-footer-apply.bottom-sheet__sheet-footer-apply {
   width: auto;
   min-width: 0;
   min-height: 44px;

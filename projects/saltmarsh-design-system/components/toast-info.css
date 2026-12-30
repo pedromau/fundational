@@ -161,7 +161,6 @@
   color: var(--foreground-info-on-info);
 }
 .toast-info[data-style="solid"] .toast-info__action {
-  box-shadow: var(--effect-button-highlight);
   backdrop-filter: none;
 }
 .toast-info[data-style="solid"] .toast-info__dismiss-target-close {

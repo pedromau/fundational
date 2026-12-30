@@ -64,7 +64,7 @@
 .parts-segmented-item .parts-segmented-item__content-badge {
   display: flex;
   align-items: center;
-  padding: var(--space-2) var(--space-6);
+  padding: var(--space-2) var(--space-8);
   border-radius: var(--radius-badge);
   overflow: hidden;
   color: var(--foreground-neutral-default);
@@ -186,7 +186,7 @@
   color: var(--foreground-disabled);
 }
 .parts-segmented-item[data-style="brand"][data-shape="default"][data-size="medium"][data-state="active"] {
-  box-shadow: var(--effect-button-highlight);
+  box-shadow: none;
   background-color: var(--background-brand-default);
   background-image: linear-gradient(var(--ds-over), var(--ds-over));
   --ds-over: transparent;
@@ -225,7 +225,7 @@
   color: var(--foreground-disabled);
 }
 .parts-segmented-item[data-style="brand"][data-shape="pill"][data-size="medium"][data-state="active"] {
-  box-shadow: var(--effect-button-highlight);
+  box-shadow: none;
   background-color: var(--background-brand-default);
   background-image: linear-gradient(var(--ds-over), var(--ds-over));
   --ds-over: transparent;
@@ -264,7 +264,7 @@
   color: var(--foreground-disabled);
 }
 .parts-segmented-item[data-style="brand"][data-shape="default"][data-size="small"][data-state="active"] {
-  box-shadow: var(--effect-button-highlight);
+  box-shadow: none;
   background-color: var(--background-brand-default);
   background-image: linear-gradient(var(--ds-over), var(--ds-over));
   --ds-over: transparent;
@@ -303,7 +303,7 @@
   color: var(--foreground-disabled);
 }
 .parts-segmented-item[data-style="brand"][data-shape="pill"][data-size="small"][data-state="active"] {
-  box-shadow: var(--effect-button-highlight);
+  box-shadow: none;
   background-color: var(--background-brand-default);
   background-image: linear-gradient(var(--ds-over), var(--ds-over));
   --ds-over: transparent;

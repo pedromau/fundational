@@ -161,7 +161,6 @@
   color: var(--foreground-warning-on-warning);
 }
 .toast-warning[data-style="solid"] .toast-warning__action {
-  box-shadow: var(--effect-button-highlight);
   backdrop-filter: none;
 }
 .toast-warning[data-style="solid"] .toast-warning__dismiss-target-close {

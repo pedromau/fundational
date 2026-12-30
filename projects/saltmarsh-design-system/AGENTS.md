@@ -1,6 +1,6 @@
 # Saltmarsh design system: guide for AI agents
 
-Generated from the Figma file by the Fundational plugin (export version 1, 2026-12-30). Read it before you build a screen, a component or a page with this design system, in Figma (Plugin API, MCP) or in code. Every name below is the exact name in the file; the CSS names are the ones in `tokens.css`. Export again after the file changes: this guide follows it.
+Generated from the Figma file by the Fundational plugin (export version 2, 2026-12-30). Read it before you build a screen, a component or a page with this design system, in Figma (Plugin API, MCP) or in code. Every name below is the exact name in the file; the CSS names are the ones in `tokens.css`. Export again after the file changes: this guide follows it.
 
 Files next to this one: `tokens.css` (CSS custom properties and `.text-*` classes), `tokens.json` (DTCG tokens with every mode), `components.json` (every component: properties, anatomy, variants), `components/<name>.css`, `manifest.json` (brands, themes, breakpoints, selectors).
 

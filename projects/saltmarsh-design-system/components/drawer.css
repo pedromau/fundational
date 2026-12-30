@@ -150,9 +150,6 @@
   color: var(--foreground-brand-on-brand);
 }
 .drawer .drawer__panel-footer-primary-action.drawer__panel-footer-primary-action {
-  box-shadow: var(--effect-button-highlight);
-}
-.drawer .drawer__panel-footer-primary-action.drawer__panel-footer-primary-action {
   min-height: 44px;
 }
 .drawer[data-size="large"] .drawer__panel {

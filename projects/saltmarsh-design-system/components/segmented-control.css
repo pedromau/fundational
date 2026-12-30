@@ -99,8 +99,10 @@
   color: var(--foreground-neutral-muted);
 }
 .segmented-control[data-style="brand"] .segmented-control__items-segment-1 {
-  box-shadow: var(--effect-button-highlight);
   color: var(--foreground-brand-on-brand);
+}
+.segmented-control[data-style="brand"] .segmented-control__items-segment-1 {
+  box-shadow: none !important;
 }
 .segmented-control[data-shape="pill"] {
   border-radius: var(--radius-full);

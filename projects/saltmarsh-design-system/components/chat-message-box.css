@@ -64,9 +64,6 @@
   color: var(--foreground-brand-on-brand);
 }
 .chat-message-box .chat-message-box__send.chat-message-box__send {
-  box-shadow: var(--effect-button-highlight);
-}
-.chat-message-box .chat-message-box__send.chat-message-box__send {
   min-width: 44px;
   max-width: 44px;
   min-height: 44px;
@@ -80,7 +77,4 @@
 }
 .chat-message-box:is(:disabled, [aria-disabled="true"], :has(:disabled)) .chat-message-box__send {
   color: var(--foreground-disabled);
-}
-.chat-message-box:is(:disabled, [aria-disabled="true"], :has(:disabled)) .chat-message-box__send {
-  box-shadow: none !important;
 }

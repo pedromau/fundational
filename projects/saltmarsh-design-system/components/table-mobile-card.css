@@ -80,7 +80,7 @@
 .table-mobile-card .table-mobile-card__header-status {
   display: flex;
   align-items: center;
-  padding: var(--space-2) var(--space-6);
+  padding: var(--space-2) var(--space-8);
   flex-shrink: 0;
   border-radius: var(--radius-badge);
   overflow: hidden;

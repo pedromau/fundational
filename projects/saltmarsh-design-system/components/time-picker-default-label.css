@@ -123,10 +123,21 @@
   flex-direction: column;
   align-items: flex-start;
   flex-shrink: 0;
-  box-shadow: inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating);
   border-radius: var(--radius-popover);
   overflow: hidden;
   color: var(--foreground-neutral-default);
+  position: relative;
+}
+.time-picker-default-label .time-picker-default-label__field-panel-panel-wrapper-panel-container-time-panel::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation);
+}
+.time-picker-default-label .time-picker-default-label__field-panel-panel-wrapper-panel-container-time-panel.time-picker-default-label__field-panel-panel-wrapper-panel-container-time-panel {
+  box-shadow: var(--effect-elevation-floating);
 }
 .time-picker-default-label .time-picker-default-label__field-panel-panel-wrapper-panel-container-time-panel.time-picker-default-label__field-panel-panel-wrapper-panel-container-time-panel {
   width: 224px;
@@ -436,7 +447,4 @@
 }
 .time-picker-default-label[data-filled="true"][data-size="small"][data-state="error"]:focus-within .time-picker-default-label__field-panel-input-container {
   box-shadow: inset 0 0 0 var(--size-border-thin) var(--component-input-border-error), var(--effect-field-error, 0 0 0 0 transparent);
-}
-.time-picker-default-label .time-picker-default-label__field-panel-panel-wrapper-panel-container-time-panel {
-  box-shadow: inset 0 0 0 var(--size-border-thin) var(--border-neutral-elevation), var(--effect-elevation-floating) !important;
 }

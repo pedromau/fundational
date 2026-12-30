@@ -146,7 +146,6 @@
   color: var(--foreground-neutral-on-strong);
 }
 .toast-neutral[data-style="solid"] .toast-neutral__action {
-  box-shadow: var(--effect-button-highlight);
   backdrop-filter: none;
 }
 .toast-neutral[data-style="solid"] .toast-neutral__dismiss-target-close {

@@ -111,9 +111,11 @@
 }
 .tab[data-style="pill"] .tab__tab-1 {
   padding: var(--space-12) var(--space-20);
-  box-shadow: var(--effect-button-highlight);
   border-radius: var(--radius-full);
   color: var(--foreground-brand-on-brand);
+}
+.tab[data-style="pill"] .tab__tab-1 {
+  box-shadow: none !important;
 }
 .tab[data-style="pill"] .tab__tab-2 {
   padding: var(--space-12) var(--space-20);

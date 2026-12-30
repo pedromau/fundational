@@ -194,7 +194,7 @@
 }
 .parts-tab-item[data-style="pill"][data-size="small"][data-current="true"] {
   padding: var(--space-10) var(--space-16);
-  box-shadow: var(--effect-button-highlight);
+  box-shadow: none;
   background-color: var(--background-brand-default);
   background-image: linear-gradient(var(--ds-over), var(--ds-over));
   --ds-over: transparent;
@@ -215,7 +215,7 @@
   color: var(--foreground-brand-on-brand);
 }
 .parts-tab-item[data-style="pill"][data-size="medium"][data-current="true"] {
-  box-shadow: var(--effect-button-highlight);
+  box-shadow: none;
   background-color: var(--background-brand-default);
   background-image: linear-gradient(var(--ds-over), var(--ds-over));
   --ds-over: transparent;
@@ -240,7 +240,7 @@
 }
 .parts-tab-item[data-style="pill"][data-size="large"][data-current="true"] {
   padding: var(--space-16) var(--space-24);
-  box-shadow: var(--effect-button-highlight);
+  box-shadow: none;
   background-color: var(--background-brand-default);
   background-image: linear-gradient(var(--ds-over), var(--ds-over));
   --ds-over: transparent;
@@ -469,7 +469,6 @@
 }
 .parts-tab-item[data-style="pill"][data-size="small"][data-current="true"]:is(:focus-visible, :has(:focus-visible:not(:is([role="menu"], [role="listbox"], [role="dialog"], [role="grid"], [role="tree"]) *)), [data-state="focused"]):where(:not([data-state="disabled"], :disabled, [aria-disabled="true"])) {
   border-radius: var(--radius-full);
-  box-shadow: none;
 }
 .parts-tab-item[data-style="pill"][data-size="small"][data-current="true"]:is(:focus-visible, :has(:focus-visible:not(:is([role="menu"], [role="listbox"], [role="dialog"], [role="grid"], [role="tree"]) *)), [data-state="focused"]):where(:not([data-state="disabled"], :disabled, [aria-disabled="true"])) .parts-tab-item__leading-icon-lucide-icons-boxselect .lucide-icons-boxselect__vector.lucide-icons-boxselect__vector {
   color: var(--foreground-brand-on-brand);
@@ -484,7 +483,6 @@
   color: var(--foreground-disabled);
 }
 .parts-tab-item[data-style="pill"][data-size="small"][data-current="true"]:is(:disabled, [aria-disabled="true"], :has(:disabled)) {
-  box-shadow: none;
   background-color: transparent;
   background-image: linear-gradient(var(--ds-over), var(--ds-over));
   --ds-over: transparent;
@@ -521,7 +519,6 @@
 }
 .parts-tab-item[data-style="pill"][data-size="medium"][data-current="true"]:is(:focus-visible, :has(:focus-visible:not(:is([role="menu"], [role="listbox"], [role="dialog"], [role="grid"], [role="tree"]) *)), [data-state="focused"]):where(:not([data-state="disabled"], :disabled, [aria-disabled="true"])) {
   border-radius: var(--radius-full);
-  box-shadow: none;
 }
 .parts-tab-item[data-style="pill"][data-size="medium"][data-current="true"]:is(:focus-visible, :has(:focus-visible:not(:is([role="menu"], [role="listbox"], [role="dialog"], [role="grid"], [role="tree"]) *)), [data-state="focused"]):where(:not([data-state="disabled"], :disabled, [aria-disabled="true"])) .parts-tab-item__leading-icon-lucide-icons-boxselect .lucide-icons-boxselect__vector.lucide-icons-boxselect__vector {
   color: var(--foreground-brand-on-brand);
@@ -536,7 +533,6 @@
   color: var(--foreground-disabled);
 }
 .parts-tab-item[data-style="pill"][data-size="medium"][data-current="true"]:is(:disabled, [aria-disabled="true"], :has(:disabled)) {
-  box-shadow: none;
   background-color: transparent;
   background-image: linear-gradient(var(--ds-over), var(--ds-over));
   --ds-over: transparent;
@@ -573,7 +569,6 @@
 }
 .parts-tab-item[data-style="pill"][data-size="large"][data-current="true"]:is(:focus-visible, :has(:focus-visible:not(:is([role="menu"], [role="listbox"], [role="dialog"], [role="grid"], [role="tree"]) *)), [data-state="focused"]):where(:not([data-state="disabled"], :disabled, [aria-disabled="true"])) {
   border-radius: var(--radius-full);
-  box-shadow: none;
 }
 .parts-tab-item[data-style="pill"][data-size="large"][data-current="true"]:is(:focus-visible, :has(:focus-visible:not(:is([role="menu"], [role="listbox"], [role="dialog"], [role="grid"], [role="tree"]) *)), [data-state="focused"]):where(:not([data-state="disabled"], :disabled, [aria-disabled="true"])) .parts-tab-item__leading-icon-lucide-icons-boxselect .lucide-icons-boxselect__vector.lucide-icons-boxselect__vector {
   color: var(--foreground-brand-on-brand);
@@ -588,7 +583,6 @@
   color: var(--foreground-disabled);
 }
 .parts-tab-item[data-style="pill"][data-size="large"][data-current="true"]:is(:disabled, [aria-disabled="true"], :has(:disabled)) {
-  box-shadow: none;
   background-color: transparent;
   background-image: linear-gradient(var(--ds-over), var(--ds-over));
   --ds-over: transparent;

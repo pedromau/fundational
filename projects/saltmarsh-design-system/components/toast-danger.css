@@ -161,7 +161,6 @@
   color: var(--foreground-danger-on-danger);
 }
 .toast-danger[data-style="solid"] .toast-danger__action {
-  box-shadow: var(--effect-button-highlight);
   backdrop-filter: none;
 }
 .toast-danger[data-style="solid"] .toast-danger__dismiss-target-close {

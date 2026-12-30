@@ -75,8 +75,5 @@
   color: var(--foreground-brand-on-brand);
 }
 .comment-composer .comment-composer__field-actions-comment.comment-composer__field-actions-comment {
-  box-shadow: var(--effect-button-highlight);
-}
-.comment-composer .comment-composer__field-actions-comment.comment-composer__field-actions-comment {
   min-height: 36px;
 }

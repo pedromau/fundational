@@ -142,9 +142,6 @@
   color: var(--foreground-brand-on-brand);
 }
 .popover .popover__surface-body-actions-primary-action.popover__surface-body-actions-primary-action {
-  box-shadow: var(--effect-button-highlight);
-}
-.popover .popover__surface-body-actions-primary-action.popover__surface-body-actions-primary-action {
   min-height: 36px;
 }
 .popover .popover__arrow {

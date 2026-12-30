@@ -260,7 +260,6 @@
   color: var(--foreground-warning-on-warning);
 }
 .banner-warning[data-style="solid"] .banner-warning__container-content-actions-action-1 {
-  box-shadow: var(--effect-button-highlight);
   backdrop-filter: none;
 }
 .banner-warning[data-style="solid"] .banner-warning__container-content-actions-action-2 {

@@ -10,7 +10,6 @@
   max-width: 44px;
   min-height: 44px;
   max-height: 44px;
-  box-shadow: var(--effect-button-highlight);
   border-radius: var(--radius-button);
   overflow: hidden;
   background-color: var(--background-neutral-default);
@@ -29,7 +28,6 @@
 }
 .button-icon-button-inverse[data-style="tonal"] {
   backdrop-filter: var(--effect-glass-backdrop);
-  box-shadow: none;
   background-color: var(--background-inverse-alpha-default);
   background-image: linear-gradient(var(--ds-over), var(--ds-over));
   --ds-over: transparent;
@@ -38,7 +36,6 @@
   color: var(--foreground-inverse-default);
 }
 .button-icon-button-inverse[data-style="ghost"] {
-  box-shadow: none;
   background-color: transparent;
   background-image: linear-gradient(var(--ds-over), var(--ds-over));
   --ds-over: transparent;
@@ -105,7 +102,6 @@
   border-radius: 0;
 }
 .button-icon-button-inverse:is(:disabled, [aria-disabled="true"], :has(:disabled)) {
-  box-shadow: none;
   background-color: var(--background-inverse-disabled);
   background-image: linear-gradient(var(--ds-over), var(--ds-over));
   --ds-over: transparent;
@@ -116,7 +112,6 @@
 .button-icon-button-inverse:is(:focus-visible, :has(:focus-visible:not(:is([role="menu"], [role="listbox"], [role="dialog"], [role="grid"], [role="tree"]) *)), [data-state="focused"]):where(:not([data-state="disabled"], :disabled, [aria-disabled="true"])) {
   outline: var(--effect-focus-inverse-outline);
   outline-offset: var(--effect-focus-inverse-offset);
-  box-shadow: none;
 }
 .button-icon-button-inverse[data-style="tonal"][data-size="medium"] .button-icon-button-inverse__icon .lucide-icons-boxselect__vector.lucide-icons-boxselect__vector {
   color: var(--foreground-inverse-default);
@@ -519,9 +514,6 @@
 .button-icon-button-inverse[data-style="outline"][data-size="medium"]:is(:disabled, [aria-disabled="true"], :has(:disabled)) .button-icon-button-inverse__icon .lucide-icons-boxselect__vector.lucide-icons-boxselect__vector {
   color: var(--foreground-inverse-disabled);
 }
-.button-icon-button-inverse[data-style="outline"][data-size="medium"]:is(:focus-visible, :has(:focus-visible:not(:is([role="menu"], [role="listbox"], [role="dialog"], [role="grid"], [role="tree"]) *)), [data-state="focused"]):where(:not([data-state="disabled"], :disabled, [aria-disabled="true"])) {
-  box-shadow: inset 0 0 0 var(--size-border-thin) var(--border-inverse-default);
-}
 .button-icon-button-inverse[data-style="outline"][data-size="medium"]:is(:focus-visible, :has(:focus-visible:not(:is([role="menu"], [role="listbox"], [role="dialog"], [role="grid"], [role="tree"]) *)), [data-state="focused"]):where(:not([data-state="disabled"], :disabled, [aria-disabled="true"])) .button-icon-button-inverse__icon .lucide-icons-boxselect__vector.lucide-icons-boxselect__vector {
   color: var(--foreground-inverse-default);
 }
@@ -572,9 +564,6 @@
 .button-icon-button-inverse[data-style="outline"][data-size="small"]:is(:disabled, [aria-disabled="true"], :has(:disabled)) .button-icon-button-inverse__icon .lucide-icons-boxselect__vector.lucide-icons-boxselect__vector {
   color: var(--foreground-inverse-disabled);
 }
-.button-icon-button-inverse[data-style="outline"][data-size="small"]:is(:focus-visible, :has(:focus-visible:not(:is([role="menu"], [role="listbox"], [role="dialog"], [role="grid"], [role="tree"]) *)), [data-state="focused"]):where(:not([data-state="disabled"], :disabled, [aria-disabled="true"])) {
-  box-shadow: inset 0 0 0 var(--size-border-thin) var(--border-inverse-default);
-}
 .button-icon-button-inverse[data-style="outline"][data-size="small"]:is(:focus-visible, :has(:focus-visible:not(:is([role="menu"], [role="listbox"], [role="dialog"], [role="grid"], [role="tree"]) *)), [data-state="focused"]):where(:not([data-state="disabled"], :disabled, [aria-disabled="true"])) .button-icon-button-inverse__icon .lucide-icons-boxselect__vector.lucide-icons-boxselect__vector {
   color: var(--foreground-inverse-default);
 }
@@ -624,9 +613,6 @@
 }
 .button-icon-button-inverse[data-style="outline"][data-size="large"]:is(:disabled, [aria-disabled="true"], :has(:disabled)) .button-icon-button-inverse__icon .lucide-icons-boxselect__vector.lucide-icons-boxselect__vector {
   color: var(--foreground-inverse-disabled);
-}
-.button-icon-button-inverse[data-style="outline"][data-size="large"]:is(:focus-visible, :has(:focus-visible:not(:is([role="menu"], [role="listbox"], [role="dialog"], [role="grid"], [role="tree"]) *)), [data-state="focused"]):where(:not([data-state="disabled"], :disabled, [aria-disabled="true"])) {
-  box-shadow: inset 0 0 0 var(--size-border-thin) var(--border-inverse-default);
 }
 .button-icon-button-inverse[data-style="outline"][data-size="large"]:is(:focus-visible, :has(:focus-visible:not(:is([role="menu"], [role="listbox"], [role="dialog"], [role="grid"], [role="tree"]) *)), [data-state="focused"]):where(:not([data-state="disabled"], :disabled, [aria-disabled="true"])) .button-icon-button-inverse__icon .lucide-icons-boxselect__vector.lucide-icons-boxselect__vector {
   color: var(--foreground-inverse-default);

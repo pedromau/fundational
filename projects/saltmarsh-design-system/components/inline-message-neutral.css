@@ -155,7 +155,6 @@
   color: var(--foreground-neutral-on-strong);
 }
 .inline-message-neutral[data-style="solid"] .inline-message-neutral__body-actions-action-1 {
-  box-shadow: var(--effect-button-highlight);
   backdrop-filter: none;
 }
 .inline-message-neutral[data-style="solid"] .inline-message-neutral__body-actions-action-2 {

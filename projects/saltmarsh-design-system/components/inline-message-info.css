@@ -161,7 +161,6 @@
   color: var(--foreground-info-on-info);
 }
 .inline-message-info[data-style="solid"] .inline-message-info__body-actions-action-1 {
-  box-shadow: var(--effect-button-highlight);
   backdrop-filter: none;
 }
 .inline-message-info[data-style="solid"] .inline-message-info__body-actions-action-2 {
